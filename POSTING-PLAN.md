@@ -138,3 +138,18 @@ Aktuelle Teaser-IDs 1–5: 445785571, 445785605, 445785649, 445785691, 445785745
 - Folge 1 + Teaser 1 liefen schon am 29.11. mit v1-Mix (nicht mehr änderbar).
 - Ab Folge 6: v2 verwenden; Cliffhanger-Zeit = Start der END-Karte aus timeline.json, Stinger = Shots mit cut 'hard'/sfx 'hit'.
 - 29.11.: Nutzer hat die Hörprobe als „Perfekt“ bestätigt → Sounddesign v2 (add_music_v2.sh) ist FESTER STANDARD für alle Folgen und Teaser ab 6.
+
+## Bindung & Reichweite ab Folge 6 (Nutzer via MysteryLost-Chat, 29.11.)
+Im Video:
+1. Stärkstes Schockbild in den ersten 2 s (nicht die Titelkarte).
+2. Rückblick ~3 s am Anfang („Bisher: …“, 1–2 Sätze Erzähler).
+3. Jede Folge steigert: neue Info / neues Opfer / neue Regel – nie dieselbe Spannung wiederholen.
+4. Roter Faden: Zählen + „Wer ist der Sechste?“ in jeder Folge.
+5. Easter Egg: Der Sechste 1–2× kurz (<1 s) im Hintergrund/Spiegel/Fenster, unerklärt.
+6. Letztes Bild führt optisch zum ersten zurück (Loop).
+Beim Posten:
+7. Jede Beschreibung endet mit konkreter Kommentar-Frage („Wo hast du den Sechsten gesehen?“, „Wer stirbt als Nächstes?“).
+8. Zusätzlich Instagram Reels – Instagram ist in Metricool NOCH NICHT verbunden (Stand 29.11.) → Nutzer muss verbinden.
+9. Nach Folge 3–4: beste Theorien aus Kommentaren sammeln (api.scrapecreators.com) → 1–2 Antwort-Videos (10–15 s) vorschlagen.
+10. Wöchentlich (Mo): Aufrufe Folge N+1 / Folge N aus Metricool prüfen und Nutzer melden.
+Nutzer legt selbst TikTok-Playlist „WEISSE STILLE“ an und pinnt Folge 1, neueste Folge, besten Teaser.
