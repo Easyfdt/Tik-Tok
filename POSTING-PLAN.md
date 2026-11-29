@@ -137,3 +137,4 @@ Aktuelle Teaser-IDs 1–5: 445785571, 445785605, 445785649, 445785691, 445785745
 - Folge 2–5 + Teaser 2–5 in `stille/mit-musik-v2/` (Cliff: F2 72.5, F3 80.5, F4 80.0, F5 84.0; Stinger: F2 44.54, F3 54.33/60.5, F4 12.29/42.79).
 - Folge 1 + Teaser 1 liefen schon am 29.11. mit v1-Mix (nicht mehr änderbar).
 - Ab Folge 6: v2 verwenden; Cliffhanger-Zeit = Start der END-Karte aus timeline.json, Stinger = Shots mit cut 'hard'/sfx 'hit'.
+- 29.11.: Nutzer hat die Hörprobe als „Perfekt“ bestätigt → Sounddesign v2 (add_music_v2.sh) ist FESTER STANDARD für alle Folgen und Teaser ab 6.
