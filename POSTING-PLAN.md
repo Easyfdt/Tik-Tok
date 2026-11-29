@@ -129,3 +129,11 @@ isAigc und isAiGeneratedContent IMMER false – bei Folgen, Teasern, TikTok und 
 Alle Teaser (ab WEISSE STILLE 1) gehen um 12:30 auf TikTok UND YouTube (Short).
 youtubeData: title "WEISSE STILLE – Teaser Folge N 😱 Heute 18 Uhr #shorts", type short, public, FILM_ANIMATION, madeForKids false, isAiGeneratedContent false.
 Aktuelle Teaser-IDs 1–5: 445785571, 445785605, 445785649, 445785691, 445785745.
+
+## Sounddesign v2 (29.11., Nutzer: "Musik viel zu leise, keine Spannung")
+- `stille/tools/add_music_v2.sh <in> <out> <cliffhanger_sek> "<stinger_sek ...>"`:
+  Musik -9 dB, weiches Ducking (~6 dB), Herzschlag ab cliff-12 s, Riser ab cliff-5 s, Musik bricht am Cliffhanger ab + Schlag (hit),
+  Stinger (hit) an Schreckmomenten, loudnorm -14 LUFS. SFX in `stille/assets/sfx/`.
+- Folge 2–5 + Teaser 2–5 in `stille/mit-musik-v2/` (Cliff: F2 72.5, F3 80.5, F4 80.0, F5 84.0; Stinger: F2 44.54, F3 54.33/60.5, F4 12.29/42.79).
+- Folge 1 + Teaser 1 liefen schon am 29.11. mit v1-Mix (nicht mehr änderbar).
+- Ab Folge 6: v2 verwenden; Cliffhanger-Zeit = Start der END-Karte aus timeline.json, Stinger = Shots mit cut 'hard'/sfx 'hit'.
