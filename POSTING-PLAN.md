@@ -187,3 +187,12 @@ Kalender: Folge 6 Fr 04.12., 7 Sa 05.12., 8 So 06.12., 9 Mo 07.12., 10 Di 08.12.
 5. Teaser: teaser/make_teaser.sh (3–4 Schnitte, Twist nicht verraten) → add_music_v2.sh auf Folge (Cliff = t0 black-Shot) und Teaser (D-2).
 6. Dateien nach stille/mit-musik-v2/, pushen, YouTube einplanen (isAiGeneratedContent false), Dateien per SendUserFile an Nutzer + Pfade/TikTok-Texte an MysteryLost-Chat.
 Folge 13 = Staffelfinale: Endkarte "STAFFEL 2 – BALD".
+
+## CTA ab sofort in jeder Folge (Nutzer via MysteryLost-Chat, 01.12.)
+- Nach dem Rendern: `stille/tools/add_cta.sh <render.mp4> <tmp.mp4> <cliff> <N+1> <cta.mp3>` → dann add_music_v2.sh (gleiches cliff).
+  Ersetzt die Endkarte durch CTA-Karte („FOLGE N+1 – MORGEN 18 UHR“ + ❤️ Liken · 💬 Kommentieren · ➕ Folgen, Pop-in) mit gesprochenem CTA
+  (Erzähler DoHz70qrC3ss60PDk9cg, eleven_v3, kurz und düster, z. B. „Folg uns. Sonst bist du der Nächste …“; Datei atempo 1.14 + Stille trimmen),
+  plus bei 50 % für 2 s Overlay „Folge für Teil N+1 ➕“ (unter dem Serienlabel).
+- Teaser: `stille/tools/make_teaser_cta.sh` statt teaser/make_teaser.sh (Endkarte mit „+ Folgen, um 18 Uhr nichts zu verpassen“).
+- Metricool-Medien immer per Commit-SHA-Raw-URL (nicht Branch-URL), sonst liefert der CDN-Cache alte Dateien.
+- Folge 13: CTA „Staffel 2 kommt bald – folgen!“.
