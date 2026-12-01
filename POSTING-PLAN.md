@@ -164,3 +164,9 @@ Nutzer legt selbst TikTok-Playlist „WEISSE STILLE“ an und pinnt Folge 1, neu
 ## Vorfall 30.11.
 Folge 2 TikTok-Autopost fehlgeschlagen ("Tiktok refresh token unknown error") – YouTube lief. Nutzer hat Folge 2 selbst auf TikTok gepostet.
 → TikTok-Verbindung in Metricool muss evtl. neu verbunden werden. Vor jedem Posttag Status prüfen.
+
+## TikTok postet der Nutzer SELBST (ab 01.12.)
+- Metricool postet NUR noch YouTube (Folgen 18:00, Teaser 12:30). TikTok-Provider bei Folge 3–5 + Teaser 3–5 entfernt.
+- Ab Folge 6: fertige Folge + Teaser in `stille/mit-musik-v2/` ablegen, pushen, Pfad + TikTok-Beschreibungstext an den MysteryLost-Chat
+  (session_01B5z7n11ngrFsaeXsbFXrok) schicken UND dem Nutzer die Dateien hier per SendUserFile geben. Nur YouTube in Metricool einplanen.
+- TikTok-Reconnect in Metricool ist damit nicht mehr nötig.
