@@ -170,3 +170,10 @@ Folge 2 TikTok-Autopost fehlgeschlagen ("Tiktok refresh token unknown error") �
 - Ab Folge 6: fertige Folge + Teaser in `stille/mit-musik-v2/` ablegen, pushen, Pfad + TikTok-Beschreibungstext an den MysteryLost-Chat
   (session_01B5z7n11ngrFsaeXsbFXrok) schicken UND dem Nutzer die Dateien hier per SendUserFile geben. Nur YouTube in Metricool einplanen.
 - TikTok-Reconnect in Metricool ist damit nicht mehr nötig.
+
+## Stand 01.12.: Folge 6 fertig
+- Folge 6 (76,6 s) + Teaser 6 in stille/mit-musik-v2/, YouTube eingeplant Fr 04.12. (12:30 Teaser, 18:00 Folge). Dateien + TikTok-Texte an Nutzer und MysteryLost-Chat.
+- Render: Branch claude/blissful-cannon-5pfjdt + Patch stille/pipeline/render-patch-ab-folge6.diff, Drehbuch stille/pipeline/folge-06.json,
+  `SERIE=stille ECHO_SFX=1 ECHO_WORKERS=4 VOICE_TEMPO=1.14 node echo/build.js N` (pip install scipy für lipsync).
+  Danach: make_teaser.sh (bc nötig) → add_music_v2.sh (Cliff = t0 des black-Shots aus timeline.json).
+- BLOCKER: ElevenLabs-Credits aufgebraucht (Quote 169.008). Folge 7–13 erst nach Nachkauf/Erneuerung. Nutzer entscheidet.
