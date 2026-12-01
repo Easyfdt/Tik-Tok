@@ -1,0 +1,29 @@
+diff --git a/echo/build.js b/echo/build.js
+index 941bbab..199375a 100644
+--- a/echo/build.js
++++ b/echo/build.js
+@@ -38,7 +38,7 @@ const VOICE_FX = {
+   radio: 'aresample=44100,highpass=f=400,lowpass=f=3000,acrusher=bits=10:mix=0.35,aecho=0.6:0.4:20:0.2,volume=1.6',
+ };
+ // Nachbearbeitung für ElevenLabs-Aufnahmen (schon 44,1 kHz, nur Raum/Charakter)
+-const CLEAN = 'aresample=44100';
++const CLEAN = 'aresample=44100' + (process.env.VOICE_TEMPO ? `,atempo=${process.env.VOICE_TEMPO}` : '');
+ const EL_FX = { // saubere Stimmen: kein Hall, keine Tonhöhen-Verschiebung
+   erz: CLEAN, lena: CLEAN, maedchen: CLEAN, altmats: CLEAN, stimme: CLEAN, mats: CLEAN, jakob: CLEAN,
+   uhrmacher: CLEAN, jonas: CLEAN, mia: CLEAN, ben: CLEAN, lara: CLEAN, tim: CLEAN, larakind: CLEAN, wirt: CLEAN,
+diff --git a/echo/engine.html b/echo/engine.html
+index f1db4b3..e140dcb 100644
+--- a/echo/engine.html
++++ b/echo/engine.html
+@@ -781,9 +781,9 @@ function subtitle(s, t) {
+   const [label, col] = SPK[s.who] || SPK.erz; const italic = s.who === 'erz' ? 'italic ' : '';
+   out.font = `${italic}800 64px "DejaVu Sans", Arial, sans-serif`;
+   const words = s.text.split(' '); const shown = Math.max(1, Math.ceil(words.length * Math.min(1, p * 1.25 + 0.05)));
+-  const lines = wrap(s.text, W * 0.82); let count = 0; const lh = 80, y0 = H * 0.715 - ((lines.length - 1) * lh) / 2;
++  const ST = TL.serie === 'stille'; if (ST) out.font = `${italic}800 72px "DejaVu Sans", Arial, sans-serif`; const lines = wrap(s.text, W * 0.82); let count = 0; const lh = ST ? 88 : 80, y0 = H * (ST ? 0.62 : 0.715) - ((lines.length - 1) * lh) / 2;
+   if (label) { out.font = '800 34px "DejaVu Sans", Arial, sans-serif'; out.letterSpacing = '6px'; out.lineWidth = 8; out.strokeStyle = 'rgba(0,0,0,.85)'; out.strokeText(label, W / 2, y0 - 72); out.fillStyle = col; out.fillText(label, W / 2, y0 - 72); out.letterSpacing = '0px'; }
+-  out.font = `${italic}800 64px "DejaVu Sans", Arial, sans-serif`;
++  out.font = `${italic}800 ${ST ? 72 : 64}px "DejaVu Sans", Arial, sans-serif`;
+   const n = words.length, dur = s.t1 - s.t0, spring = x => x <= 0 ? 0 : 1 - Math.exp(-7 * x) * Math.cos(11 * x);
+   const space = out.measureText(' ').width; let wi = 0;
+   lines.forEach((ln, i) => {
