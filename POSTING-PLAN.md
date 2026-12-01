@@ -153,3 +153,14 @@ Beim Posten:
 9. Nach Folge 3–4: beste Theorien aus Kommentaren sammeln (api.scrapecreators.com) → 1–2 Antwort-Videos (10–15 s) vorschlagen.
 10. Wöchentlich (Mo): Aufrufe Folge N+1 / Folge N aus Metricool prüfen und Nutzer melden.
 Nutzer legt selbst TikTok-Playlist „WEISSE STILLE“ an und pinnt Folge 1, neueste Folge, besten Teaser.
+
+## Zusatz-Tipps ab Folge 6 (Nutzer via MysteryLost-Chat, 01.12.)
+1. Regel/Regelbruch als Anker in den ersten 3–5 s. 2. Früh Belohnung andeuten (6. Platz, Fenster …), keine lange Vorgeschichte.
+3. Tempo: Zähl-/Reaktionsphasen straffen, keine leeren Pausen; dunkle Zwischenschnitte nur kurz vor Schock.
+4. Wichtigstes Detail (Löffel, Stuhl, Spiegelung) mit mehr Licht/Kontrast oder Nahaufnahme. 5. Schlüsselmomente nah (Gesichter, Blicke).
+6. Große Untertitel + klare Serienkennung oben. 7. Kommentar-Trigger als Mitrate-Frage.
+8. Vor jedem Posten prüfen: In 3 s klar, worum es geht? Wichtigster Hinweis auf dem Handy sofort erkennbar?
+
+## Vorfall 30.11.
+Folge 2 TikTok-Autopost fehlgeschlagen ("Tiktok refresh token unknown error") – YouTube lief. Nutzer hat Folge 2 selbst auf TikTok gepostet.
+→ TikTok-Verbindung in Metricool muss evtl. neu verbunden werden. Vor jedem Posttag Status prüfen.
