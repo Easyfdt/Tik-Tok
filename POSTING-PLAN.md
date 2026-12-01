@@ -177,3 +177,13 @@ Folge 2 TikTok-Autopost fehlgeschlagen ("Tiktok refresh token unknown error") �
   `SERIE=stille ECHO_SFX=1 ECHO_WORKERS=4 VOICE_TEMPO=1.14 node echo/build.js N` (pip install scipy für lipsync).
   Danach: make_teaser.sh (bc nötig) → add_music_v2.sh (Cliff = t0 des black-Shots aus timeline.json).
 - BLOCKER: ElevenLabs-Credits aufgebraucht (Quote 169.008). Folge 7–13 erst nach Nachkauf/Erneuerung. Nutzer entscheidet.
+
+## Ablauf pro Folge (ab Folge 7, täglicher Auftrag)
+Kalender: Folge 6 Fr 04.12., 7 Sa 05.12., 8 So 06.12., 9 Mo 07.12., 10 Di 08.12., 11 Mi 09.12., 12 Do 10.12., 13 Fr 11.12. (Teaser 12:30, Folge 18:00, nur YouTube via Metricool).
+1. Render-Checkout /home/user/Tik-Tok, Branch render6 (= claude/blissful-cannon-5pfjdt + Patch stille/pipeline/render-patch-ab-folge6.diff). Falls Container neu: Branch auschecken, Patch anwenden, npm install, pip install scipy, apt bc.
+2. stille/folgen/NN.json nach Regeln umbauen (wie stille/pipeline/folge-07.json): Schock-Shot mit hook + Ein-Satz-Warnung, "Bisher: …"-Rückblick, Easter Egg (sechster alpha 0.35–0.5), END-Satz auf letzten Shot, END-Karte stumm "FOLGE N+1 – MORGEN" (min 1.8), pre/post/gap straffen.
+3. `SERIE=stille node echo/build.js N --lines` → Stimmen über ElevenLabs-MCP (eleven_v3, generations_count 1) → out/el-cache/.
+4. `SERIE=stille ECHO_SFX=1 ECHO_WORKERS=4 VOICE_TEMPO=1.14 node echo/build.js N` (~40–55 min, im Hintergrund).
+5. Teaser: teaser/make_teaser.sh (3–4 Schnitte, Twist nicht verraten) → add_music_v2.sh auf Folge (Cliff = t0 black-Shot) und Teaser (D-2).
+6. Dateien nach stille/mit-musik-v2/, pushen, YouTube einplanen (isAiGeneratedContent false), Dateien per SendUserFile an Nutzer + Pfade/TikTok-Texte an MysteryLost-Chat.
+Folge 13 = Staffelfinale: Endkarte "STAFFEL 2 – BALD".
