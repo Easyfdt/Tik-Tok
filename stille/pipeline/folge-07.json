@@ -1,0 +1,577 @@
+{
+ "nr": 7,
+ "titel": "Ben ist weg",
+ "shots": [
+  {
+   "set": "huette",
+   "cam": "creep",
+   "focus": "sechster",
+   "angle": 0,
+   "d0": 3.0,
+   "d1": 1.8,
+   "chars": [
+    {
+     "who": "sechster",
+     "pos": [
+      1.1,
+      -1.15
+     ],
+     "face": 0,
+     "pose": "sit",
+     "headY": 0
+    }
+   ],
+   "fx": [
+    "dunkel"
+   ],
+   "hook": "Zähl nicht laut.",
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 1.6,
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Einer von euch wird vergessen.",
+     "tone": "[harsh whisper]",
+     "gap": 0.1
+    }
+   ]
+  },
+  {
+   "set": "keller",
+   "cam": "close",
+   "focus": "ben",
+   "angle": -60,
+   "pre": 0.2,
+   "post": 0.2,
+   "sfx": [
+    "drip",
+    "hum"
+   ],
+   "chars": [
+    {
+     "who": "ben",
+     "pos": [
+      0.6,
+      -0.5
+     ],
+     "face": 200,
+     "pose": "stand"
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Bisher: Zwei Bens. Nur einer war echt.",
+     "tone": "[fast, low, tense]",
+     "gap": 0.1
+    }
+   ],
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cut": "hard",
+   "pre": 0.2,
+   "cam": "creep",
+   "focus": "main",
+   "angle": 160,
+   "d0": 5,
+   "d1": 2,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.6,
+      1.4
+     ],
+     "face": 180,
+     "pose": "down"
+    }
+   ],
+   "sfx": [
+    "room",
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Am Morgen ist ein Schlafsack leer. Kalt. Als hätte nie jemand darin gelegen.",
+     "tone": "[whispering, ominous]",
+     "gap": 0.1
+    }
+   ],
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "close",
+   "focus": "jonas",
+   "angle": 150,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.6,
+      1.4
+     ],
+     "face": 150,
+     "pose": "stand"
+    }
+   ],
+   "lines": [
+    {
+     "who": "jonas",
+     "text": "Ben? Ben!",
+     "tone": "[calling, worried]",
+     "gap": 0.1
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "aussen",
+   "fx": [
+    "sturm"
+   ],
+   "cam": "wide",
+   "focus": "main",
+   "angle": -10,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      0,
+      -1.5
+     ],
+     "face": 180,
+     "pose": "look"
+    },
+    {
+     "who": "mia",
+     "pos": [
+      -1,
+      -1.8
+     ],
+     "face": 200,
+     "pose": "filmen"
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Draußen nur Wind. Keine Spuren. Nicht eine.",
+     "tone": "[slow, tense]",
+     "gap": 0.1
+    }
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "ots",
+   "over": "mia",
+   "focus": "buch",
+   "side": 1,
+   "chars": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      -1.15
+     ],
+     "face": 0,
+     "pose": "down",
+     "sit": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mia",
+     "text": "Das Gästebuch. Fünf Personen. Ben ist durchgestrichen.",
+     "tone": "[whispering, shaking]",
+     "gap": 0.1
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "close",
+   "focus": "tim",
+   "angle": 180,
+   "chars": [
+    {
+     "who": "tim",
+     "pos": [
+      0,
+      0.55
+     ],
+     "face": 180,
+     "pose": "sit"
+    }
+   ],
+   "cut": "hard",
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "who": "tim",
+     "text": "Wer ist Ben?",
+     "tone": "[innocent, curious]",
+     "gap": 0.1
+    }
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "dutch",
+   "focus": "jonas",
+   "angle": 20,
+   "roll": 12,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -1.1,
+      -1.15
+     ],
+     "face": 0,
+     "pose": "point",
+     "sit": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "jonas",
+     "text": "Was? Ben! Unser Freund! Er sitzt jeden Abend da!",
+     "tone": "[angry, desperate]",
+     "gap": 0.1
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "close",
+   "focus": "mia",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      -1.15
+     ],
+     "face": 0,
+     "pose": "filmen",
+     "sit": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mia",
+     "text": "Jonas … er ist auf keinem Video mehr.",
+     "tone": "[voice breaking]",
+     "gap": 0.1
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "orbit",
+   "focus": "tisch",
+   "angle": 40,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -1.1,
+      -1.15
+     ],
+     "face": 0,
+     "pose": "sit"
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      -1.15
+     ],
+     "face": 0,
+     "pose": "sit"
+    },
+    {
+     "who": "lara",
+     "pos": [
+      -1.1,
+      0.55
+     ],
+     "face": 180,
+     "pose": "sit"
+    },
+    {
+     "who": "tim",
+     "pos": [
+      0,
+      0.55
+     ],
+     "face": 180,
+     "pose": "sit"
+    },
+    {
+     "who": "sechster",
+     "pos": [
+      1.1,
+      -1.15
+     ],
+     "face": 0,
+     "pose": "sit",
+     "alpha": 0.35
+    }
+   ],
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Mia spult zurück. Der Abend am Tisch. Lachen. Suppe. Und an Bens Platz: ein leerer Stuhl.",
+     "tone": "[slow, ominous]",
+     "gap": 0.1
+    }
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "extreme",
+   "focus": "lara",
+   "angle": 170,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      -1.1,
+      0.55
+     ],
+     "face": 180,
+     "pose": "down",
+     "sit": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "lara",
+     "text": "Bei mir fängt es auch an. Ich weiß nicht mehr, wie er gelacht hat.",
+     "tone": "[crying softly]",
+     "gap": 0.1
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "push",
+   "focus": "jonas",
+   "angle": 0,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -1.1,
+      -1.15
+     ],
+     "face": 0,
+     "pose": "sit"
+    }
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "jonas",
+     "text": "Ich erinnere mich an ihn. Noch.",
+     "tone": "[determined whisper]",
+     "gap": 0.1
+    }
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "creep",
+   "focus": "tisch",
+   "angle": 150,
+   "d0": 6,
+   "d1": 3.2,
+   "fx": [
+    "dunkel"
+   ],
+   "trans": "fade",
+   "sfx": [
+    "hum",
+    "clock"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "In der Nacht wird Jonas wach. Am Tisch klappert ein Löffel.",
+     "tone": "[very slow, whispering]",
+     "gap": 0.1
+    }
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "ots",
+   "over": "jonas",
+   "focus": "sechster",
+   "side": 1,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -1.8,
+      2.0
+     ],
+     "face": 140,
+     "pose": "stand"
+    },
+    {
+     "who": "sechster",
+     "pos": [
+      1.1,
+      -1.15
+     ],
+     "face": 0,
+     "pose": "sit",
+     "headY": 0
+    }
+   ],
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "heartbeat",
+    "riser"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Jemand isst. Im Dunkeln. Auf Bens Platz.",
+     "tone": "[slow, chilling]",
+     "gap": 0.1
+    }
+   ],
+   "pre": 0.2,
+   "post": 0.4,
+   "min": 1.6
+  },
+  {
+   "set": "huette",
+   "cam": "close",
+   "focus": "sechster",
+   "angle": 0,
+   "chars": [
+    {
+     "who": "sechster",
+     "pos": [
+      1.1,
+      -1.15
+     ],
+     "face": 0,
+     "pose": "turn",
+     "sit": true,
+     "head0": -150,
+     "t0": 0.1,
+     "dur": 0.6
+    }
+   ],
+   "fill": 1.5,
+   "cut": "hard",
+   "sfx": [
+    "hit"
+   ],
+   "post": 0.4,
+   "lines": [
+    {
+     "who": "sechster",
+     "text": "Jetzt sind wir wieder fünf.",
+     "tone": "[deep, slow, whispering]",
+     "gap": 0.1
+    },
+    {
+     "who": "erz",
+     "text": "Wer vergessen wird, ist nicht tot. Er ist nur … draußen.",
+     "tone": "[quiet, ominous]",
+     "gap": 0.1
+    }
+   ],
+   "pre": 0.2,
+   "min": 1.6
+  },
+  {
+   "set": "leere",
+   "black": true,
+   "title": "WEISSE STILLE",
+   "sub": "FOLGE 8 – MORGEN",
+   "cut": "hard",
+   "pre": 0.1,
+   "post": 0.1,
+   "min": 1.8,
+   "sfx": []
+  }
+ ]
+}
