@@ -12,7 +12,7 @@ read HB RS <<<"$(python3 -c "c=$CUT; print(max(0,c-12), max(0,c-5))")"
 ms(){ python3 -c "print(int($1*1000))"; }
 F="[0:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[voice][sc];"
 F+="[1:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=-9dB,atrim=0:$D,afade=t=in:d=1,volume=enable='gte(t,$CUT)':volume=0[mus0];"
-F+="[mus0][sc]sidechaincompress=threshold=0.06:ratio=2.2:attack=15:release=150:makeup=1[mus];"
+F+="[mus0][sc]sidechaincompress=threshold=0.06:ratio=2:attack=30:release=550:makeup=1[mus];"
 F+="[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=-6dB,atrim=0:$(python3 -c "print($CUT-$HB)"),afade=t=in:d=2,adelay=$(ms $HB):all=1[hb];"
 F+="[3:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=-4dB,atrim=0:$(python3 -c "print($CUT-$RS)"),adelay=$(ms $RS):all=1[rs];"
 F+="[4:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0dB,adelay=$(ms $CUT):all=1[hit];"
