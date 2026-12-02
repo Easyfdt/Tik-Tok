@@ -30,7 +30,7 @@ index 941bbab..fd1261a 100644
        const L = `s${n++}`, vol = SFX_VOL[name] ?? 0.6;
        if (fs.existsSync(file)) {
 diff --git a/echo/engine.html b/echo/engine.html
-index f1db4b3..70d2dc9 100644
+index f1db4b3..1721477 100644
 --- a/echo/engine.html
 +++ b/echo/engine.html
 @@ -18,6 +18,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -45,7 +45,7 @@ index f1db4b3..70d2dc9 100644
  const camera = new THREE.PerspectiveCamera(42, W / H, 0.05, 400);
  const composer = new EffectComposer(renderer);
  composer.addPass(new RenderPass(scene, camera));
-+let gtao = null; if (TL.serie === 'stille' && TL.look2) { gtao = new GTAOPass(scene, camera, W, H); gtao.output = GTAOPass.OUTPUT.Default; gtao.blendIntensity = 0.85; gtao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1.0, scale: 1.0, samples: 16 }); gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 }); gtao.overrideVisibility = function () { const c = this._visibilityCache; this.scene.traverse(o => { c.set(o, o.visible); if (o.isPoints || o.isLine || o.isSprite || o.userData.noAO) o.visible = false; }); }; composer.addPass(gtao); }
++let gtao = null; if (TL.serie === 'stille' && TL.look2) { gtao = new GTAOPass(scene, camera, W, H); gtao.output = GTAOPass.OUTPUT.Default; gtao.blendIntensity = 0.85; gtao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1.0, scale: 1.0, samples: 8 }); gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 }); gtao.overrideVisibility = function () { const c = this._visibilityCache; this.scene.traverse(o => { c.set(o, o.visible); if (o.isPoints || o.isLine || o.isSprite || o.userData.noAO) o.visible = false; }); }; composer.addPass(gtao); }
  const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0.0015, maxblur: 0.006 });
  composer.addPass(bokeh);
  const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.7, 0.5, 0.6);
@@ -254,9 +254,9 @@ index f1db4b3..70d2dc9 100644
 +    out.textAlign = 'center'; out.globalAlpha = 1; }
 +  if (shot.premise && hd.praemisse) { const parts = hd.praemisse.split(/(?<=\.)\s+/), sub = TL.subs.find(s => s.t0 >= shot.t0 - 0.01 && s.t0 < shot.t1), s0 = sub ? sub.t0 : shot.t0, dur = sub ? sub.t1 - sub.t0 : 4;
 +    parts.forEach((ln, k) => { const tw = s0 + dur * 0.92 * (k / parts.length), kk = springK((t - tw) / 0.4); if (t < tw) return; out.save(); out.translate(W / 2, H * 0.64 + k * 84); out.scale(0.6 + 0.4 * kk, 0.6 + 0.4 * kk); out.globalAlpha = Math.min(1, (t - tw) / 0.15);
-+      out.font = '900 62px "DejaVu Sans", sans-serif'; out.lineWidth = 14; out.strokeStyle = 'rgba(0,0,0,.9)'; out.strokeText(ln, 0, 0); out.fillStyle = k === parts.length - 1 ? '#ffd23a' : '#ffffff'; out.fillText(ln, 0, 0); out.restore(); }); }
++      out.font = '900 62px "DejaVu Sans", sans-serif'; { const mw = out.measureText(ln).width; if (mw > W * 0.88) out.scale(W * 0.88 / mw, W * 0.88 / mw); } out.lineWidth = 14; out.strokeStyle = 'rgba(0,0,0,.9)'; out.strokeText(ln, 0, 0); out.fillStyle = k === parts.length - 1 ? '#ffd23a' : '#ffffff'; out.fillText(ln, 0, 0); out.restore(); }); }
 +  if (shot.regeln && hd.regeln) { const at = shot.regelnAt ?? 0.3, rt = lt - at, D = 2.2; if (rt > 0 && rt < D) { const a = Math.min(1, rt / 0.2, (D - rt) / 0.3), hi = shot.regeln === true ? 0 : shot.regeln;
-+      out.globalAlpha = a; const bw = 760, bh = 110 + hd.regeln.length * 74, bx = W / 2 - bw / 2, by = 270 - 30 * (1 - springK(rt / 0.4));
++      out.globalAlpha = a; const bw = 760, bh = 110 + hd.regeln.length * 74, bx = W / 2 - bw / 2, by = 360 - 30 * (1 - springK(rt / 0.4));
 +      out.fillStyle = 'rgba(8,10,16,.82)'; out.beginPath(); out.roundRect(bx, by, bw, bh, 28); out.fill(); out.strokeStyle = 'rgba(255,210,58,.8)'; out.lineWidth = 4; out.stroke();
 +      out.font = '900 44px "DejaVu Sans", sans-serif'; out.letterSpacing = '8px'; out.fillStyle = '#ffd23a'; out.fillText('DIE REGELN', W / 2, by + 56); out.letterSpacing = '0px';
 +      hd.regeln.forEach((r, k) => { const y = by + 130 + k * 74, on = k + 1 === hi, pulse = on ? 1 + 0.06 * Math.sin(rt * 9) : 1; out.save(); out.translate(W / 2, y); out.scale(pulse, pulse); out.font = `${on ? 900 : 700} ${on ? 50 : 44}px "DejaVu Sans", sans-serif`;
