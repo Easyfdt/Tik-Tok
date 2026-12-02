@@ -14,6 +14,9 @@
 "shots": [
 {
 "set": "schneewald",
+"cut": "hard",
+"pre": 0.08,
+"post": 0.12,
 "cam": "extreme",
 "focus": "sechster",
 "angle": 0,
@@ -31,43 +34,201 @@
 ],
 "key": 0.7,
 "rim": 6,
+"fill": 0,
 "sfx": [
 "hit",
 "wind"
 ],
 "hook": "Zähl nicht laut.",
-"cut": "hard",
-"pre": 0.15,
-"post": 0.25,
-"min": 1.8,
+"min": 1.5,
 "lines": [
 {
 "who": "erz",
 "text": "Zähl nicht laut.",
 "tone": "[harsh whisper]",
-"gap": 0.1
+"gap": 0.05
 }
-],
-"fill": 0
+]
 },
 {
 "set": "schneewald",
-"cam": "tief",
+"cut": "hard",
+"pre": 0.08,
+"post": 0.12,
+"cam": "frosch",
 "focus": "main",
 "angle": 0,
-"dist": 3.6,
-"push": 0.9,
-"h": -0.75,
-"fg": "ast",
-"fgSide": 1,
-"premise": true,
-"cut": "hard",
-"pre": 0.2,
-"post": 0.3,
+"dist": 2.6,
+"chars": [
+{
+"who": "jonas",
+"pos": [
+-0.45,
+-0.6
+],
+"face": 0,
+"pose": "walk",
+"move": [
+0,
+0.4
+],
+"lamp": false,
+"scared": true
+},
+{
+"who": "mia",
+"pos": [
+0.5,
+-0.9
+],
+"face": -8,
+"pose": "walk",
+"move": [
+0,
+0.4
+],
+"scared": true
+},
+{
+"who": "lara",
+"pos": [
+-1.3,
+-1.7
+],
+"face": 10,
+"pose": "walk",
+"move": [
+0,
+0.4
+],
+"scared": true
+},
+{
+"who": "tim",
+"pos": [
+1.25,
+-1.9
+],
+"face": -12,
+"pose": "walk",
+"move": [
+0,
+0.4
+],
+"scared": true
+}
+],
+"premise": 0,
 "sfx": [
 "wind",
 "steps"
 ],
+"min": 1.3,
+"lines": [
+{
+"who": "erz",
+"text": "Fünf Freunde.",
+"tone": "[low, tense, clear]",
+"gap": 0.05
+}
+]
+},
+{
+"set": "schneewald",
+"cut": "hard",
+"pre": 0.08,
+"post": 0.12,
+"cam": "high",
+"focus": "main",
+"angle": 0,
+"chars": [
+{
+"who": "jonas",
+"pos": [
+-0.45,
+-0.6
+],
+"face": 0,
+"pose": "walk",
+"move": [
+0,
+0.4
+],
+"lamp": false,
+"scared": true
+},
+{
+"who": "mia",
+"pos": [
+0.5,
+-0.9
+],
+"face": -8,
+"pose": "walk",
+"move": [
+0,
+0.4
+],
+"scared": true
+},
+{
+"who": "lara",
+"pos": [
+-1.3,
+-1.7
+],
+"face": 10,
+"pose": "walk",
+"move": [
+0,
+0.4
+],
+"scared": true
+},
+{
+"who": "tim",
+"pos": [
+1.25,
+-1.9
+],
+"face": -12,
+"pose": "walk",
+"move": [
+0,
+0.4
+],
+"scared": true
+}
+],
+"premise": 1,
+"sfx": [
+"wind",
+"steps"
+],
+"min": 1.3,
+"lines": [
+{
+"who": "erz",
+"text": "Eingeschneit.",
+"tone": "[low, tense, clear]",
+"gap": 0.05
+}
+]
+},
+{
+"set": "schneewald",
+"cut": "hard",
+"pre": 0.08,
+"post": 0.12,
+"cam": "tief",
+"focus": "main",
+"angle": 0,
+"dist": 3.8,
+"push": 0.9,
+"h": 0.15,
+"arc": 0.5,
+"fg": "ast",
+"fgSide": 1,
 "chars": [
 {
 "who": "jonas",
@@ -80,7 +241,9 @@
 "move": [
 0,
 0.5
-]
+],
+"lamp": true,
+"scared": true
 },
 {
 "who": "mia",
@@ -93,7 +256,8 @@
 "move": [
 0,
 0.5
-]
+],
+"scared": true
 },
 {
 "who": "lara",
@@ -106,7 +270,8 @@
 "move": [
 0,
 0.5
-]
+],
+"scared": true
 },
 {
 "who": "tim",
@@ -119,84 +284,163 @@
 "move": [
 0,
 0.5
-]
+],
+"scared": true
 }
 ],
+"premise": 2,
+"key": 0.25,
+"fill": 0.4,
+"sfx": [
+"wind"
+],
+"min": 1.6,
 "lines": [
 {
 "who": "erz",
-"text": "Fünf Freunde. Eingeschneit. Ein Sechster ist bei ihnen. Wer gezählt wird, verschwindet.",
+"text": "Ein Sechster ist bei ihnen.",
 "tone": "[low, tense, clear]",
-"gap": 0.1
+"gap": 0.05
 }
 ]
 },
 {
 "set": "schneewald",
-"cam": "tief",
+"cut": "hard",
+"pre": 0.08,
+"post": 0.12,
+"cam": "extreme",
+"focus": "lara",
+"angle": -15,
+"chars": [
+{
+"who": "lara",
+"pos": [
+0,
+0
+],
+"face": 0,
+"pose": "stand",
+"scared": true,
+"warm": true
+}
+],
+"premise": 3,
+"sfx": [
+"wind",
+"heartbeat"
+],
+"min": 1.6,
+"lines": [
+{
+"who": "erz",
+"text": "Wer gezählt wird, verschwindet.",
+"tone": "[low, tense, clear]",
+"gap": 0.05
+}
+]
+},
+{
+"set": "schneewald",
+"cut": "hard",
+"pre": 0.08,
+"post": 0.12,
+"cam": "ots",
 "focus": "jonas",
-"angle": 25,
+"over": "mia",
+"angle": 0,
 "dist": 2.4,
 "push": 0.35,
 "h": 0.0,
 "arc": 0.25,
-"fg": "stamm",
-"fgSide": -1,
-"regeln": 1,
-"regelnAt": 0.9,
-"pre": 0.2,
-"post": 0.2,
-"sfx": [
-"wind"
-],
 "chars": [
 {
 "who": "jonas",
 "pos": [
 0,
-0
+-0.7
 ],
-"face": 15,
+"face": 30,
 "pose": "stand",
-"warm": true
+"warm": true,
+"lamp": true,
+"move": [
+0.25,
+0.15
+]
 },
 {
 "who": "mia",
 "pos": [
-1.0,
--1.2
+0.9,
+0.9
 ],
-"face": 0,
-"pose": "frieren"
+"face": 210,
+"pose": "stand",
+"warm": true
 }
 ],
+"sfx": [
+"wind"
+],
+"premise": false,
 "lines": [
 {
 "who": "jonas",
-"text": "Wir finden Ben. Aber keiner zählt. Egal, was passiert.",
+"text": "Wir finden Ben.",
 "tone": "[whispering, tense]",
-"gap": 0.1
+"gap": 0.05
 }
 ]
 },
 {
 "set": "schneewald",
-"cam": "tief",
-"focus": "mia",
-"angle": -20,
-"dist": 2.2,
-"push": 0.3,
-"h": 0.0,
-"arc": -0.2,
-"fg": "ast",
-"fgSide": -1,
 "cut": "hard",
-"pre": 0.1,
-"post": 0.35,
+"pre": 0.08,
+"post": 0.12,
+"cam": "dutch",
+"focus": "jonas",
+"angle": 25,
+"roll": -10,
+"chars": [
+{
+"who": "jonas",
+"pos": [
+0,
+0
+],
+"face": 10,
+"pose": "stand",
+"lamp": true,
+"scared": true
+}
+],
+"regeln": 1,
+"regelnAt": 0.15,
 "sfx": [
-"hit",
 "wind"
 ],
+"premise": false,
+"lines": [
+{
+"who": "jonas",
+"text": "Aber keiner zählt.",
+"tone": "[whispering, terrified]",
+"gap": 0.05
+}
+]
+},
+{
+"set": "schneewald",
+"cut": "hard",
+"pre": 0.08,
+"post": 0.12,
+"cam": "track",
+"focus": "mia",
+"angle": 165,
+"dist": 3.0,
+"h": 0.15,
+"travel": 1.8,
 "chars": [
 {
 "who": "mia",
@@ -204,28 +448,96 @@
 0,
 0
 ],
-"face": -10,
+"face": 195,
 "pose": "stand",
-"warm": true
+"warm": true,
+"scared": true
 },
 {
 "who": "jonas",
 "pos": [
--0.9,
--0.8
+-1.1,
+0.35
 ],
-"face": 30,
-"pose": "point"
+"face": 160,
+"pose": "point",
+"lamp": true,
+"scared": true
+},
+{
+"who": "lara",
+"pos": [
+1.2,
+1.6
+],
+"face": 200,
+"pose": "stand",
+"scared": true
 }
 ],
+"sfx": [
+"hit",
+"wind"
+],
+"premise": false,
 "lines": [
 {
 "who": "jonas",
-"text": "Da! An dem Ast! Bens Jacke!",
-"tone": "[shouting]",
-"gap": 0.1
+"text": "Da! An dem Ast!",
+"tone": "[shouting, panic]",
+"gap": 0.05
 }
 ]
+},
+{
+"set": "schneewald",
+"cut": "hard",
+"pre": 0.08,
+"post": 0.12,
+"cam": "close",
+"focus": "jacke",
+"angle": 20,
+"key": 1.2,
+"sfx": [
+"wind",
+"hum"
+],
+"premise": false,
+"min": 1.4,
+"lines": [
+{
+"who": "jonas",
+"text": "Bens Jacke!",
+"tone": "[shouting, terrified]",
+"gap": 0.05
+}
+]
+},
+{
+"set": "schneewald",
+"cut": "hard",
+"pre": 0.08,
+"post": 0.12,
+"cam": "extreme",
+"focus": "mia",
+"angle": 10,
+"chars": [
+{
+"who": "mia",
+"pos": [
+0,
+0
+],
+"face": 0,
+"pose": "fear",
+"scared": true
+}
+],
+"sfx": [
+"heartbeat"
+],
+"premise": false,
+"min": 1.1
 },
 {
 "set": "leere",
@@ -235,7 +547,7 @@
 "cut": "hard",
 "pre": 0.1,
 "post": 0.1,
-"min": 1.8,
+"min": 1.6,
 "sfx": []
 }
 ],
