@@ -1,12 +1,12 @@
 diff --git a/echo/build.js b/echo/build.js
-index 199375a..fd1261a 100644
+index 941bbab..fd1261a 100644
 --- a/echo/build.js
 +++ b/echo/build.js
 @@ -38,7 +38,7 @@ const VOICE_FX = {
    radio: 'aresample=44100,highpass=f=400,lowpass=f=3000,acrusher=bits=10:mix=0.35,aecho=0.6:0.4:20:0.2,volume=1.6',
  };
  // Nachbearbeitung für ElevenLabs-Aufnahmen (schon 44,1 kHz, nur Raum/Charakter)
--const CLEAN = 'aresample=44100' + (process.env.VOICE_TEMPO ? `,atempo=${process.env.VOICE_TEMPO}` : '');
+-const CLEAN = 'aresample=44100';
 +const CLEAN = 'aresample=44100' + (process.env.VOICE_TEMPO ? `,atempo=${process.env.VOICE_TEMPO}` : '') + (process.env.VOICE_CLEAR === '1' ? ',highpass=f=80,equalizer=f=3500:t=q:w=1.2:g=2.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150:makeup=2' : '');
  const EL_FX = { // saubere Stimmen: kein Hall, keine Tonhöhen-Verschiebung
    erz: CLEAN, lena: CLEAN, maedchen: CLEAN, altmats: CLEAN, stimme: CLEAN, mats: CLEAN, jakob: CLEAN,
@@ -30,7 +30,7 @@ index 199375a..fd1261a 100644
        const L = `s${n++}`, vol = SFX_VOL[name] ?? 0.6;
        if (fs.existsSync(file)) {
 diff --git a/echo/engine.html b/echo/engine.html
-index e140dcb..32d0015 100644
+index f1db4b3..70d2dc9 100644
 --- a/echo/engine.html
 +++ b/echo/engine.html
 @@ -18,6 +18,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -176,11 +176,11 @@ index e140dcb..32d0015 100644
 -  ben: { skin: 0xc89068, shirt: 0xc0392b, kind: 'parka', pants: 0x2a3a2a, shoes: 0x1a1a1a, hair: 0x2a1a10, size: 1.03 },
 -  lara: { skin: 0xf4d2b8, shirt: 0xe8e4dc, kind: 'jacket', pants: 0x3a3040, shoes: 0x5a3a2a, hair: 0xd8b050, long: true, size: 0.92 },
 -  tim: { skin: 0xf2c9a8, shirt: 0x3a8a6a, kind: 'parka', pants: 0x2a2a3a, shoes: 0x3a2a1a, beanie: 0xd06a20, size: 0.68 },
-+  jonas: { skin: 0xe8b48e, shirt: 0x2f4f7f, kind: 'parka', style: 'quilt', pants: 0x2a2a30, shoes: 0x3a2a1a, hair: 0x3a2414, hairStyle: 'side' },
-+  mia: { skin: 0xf2c9a8, shirt: 0xd0a030, kind: 'jacket', style: 'knit', pants: 0x22324a, shoes: 0x2a1a10, hair: 0x1a120c, hairStyle: 'bob', scarf: 0x7a1a3a, cam: true, size: 0.94 },
-+  ben: { skin: 0xc89068, shirt: 0xc0392b, kind: 'parka', style: 'ski', pants: 0x2a3a2a, shoes: 0x1a1a1a, beanie: 0xb02a22, size: 1.03 },
-+  lara: { skin: 0xf4d2b8, shirt: 0x8a6aa0, kind: 'jacket', style: 'fleece', pants: 0x3a3040, shoes: 0x5a3a2a, hair: 0xd8b050, hairStyle: 'braid', size: 0.92 },
-+  tim: { skin: 0xf2c9a8, shirt: 0x3a8a6a, kind: 'parka', style: 'fur', pants: 0x2a2a3a, shoes: 0x3a2a1a, hair: 0x7a4a20, hairStyle: 'messy', size: 0.68 },
++  jonas: { skin: 0xe8b48e, shirt: 0xb8642a, kind: 'parka', style: 'quilt', pants: 0x2a2a30, shoes: 0x3a2a1a, hair: 0x3a2414, hairStyle: 'side' },
++  mia: { skin: 0xf2c9a8, shirt: 0x7a3fa8, kind: 'jacket', style: 'knit', pants: 0x22324a, shoes: 0x2a1a10, hair: 0x1a120c, hairStyle: 'bob', scarf: 0xe8d8f0, cam: true, size: 0.94 },
++  ben: { skin: 0xc89068, shirt: 0xd8281e, kind: 'parka', style: 'ski', pants: 0x2a3a2a, shoes: 0x1a1a1a, beanie: 0xb02a22, size: 1.03 },
++  lara: { skin: 0xf4d2b8, shirt: 0x7ab8e8, kind: 'jacket', style: 'fleece', pants: 0x3a3040, shoes: 0x5a3a2a, hair: 0xd8b050, hairStyle: 'braid', size: 0.92 },
++  tim: { skin: 0xf2c9a8, shirt: 0x2fa84a, kind: 'parka', style: 'fur', pants: 0x2a2a3a, shoes: 0x3a2a1a, hair: 0x7a4a20, hairStyle: 'messy', size: 0.68 },
    jonasx: { skin: 0xe8b48e, shirt: 0x2f4f7f, kind: 'parka', pants: 0x2a2a30, shoes: 0x3a2a1a, beanie: 0x3a3a40, faceless: true, still: true },
    sechster: { skin: 0xd8dce0, shirt: 0x2a2e34, kind: 'coat', pants: 0x1e2024, shoes: 0x101010, coat: true, hood: 0x2a2e34, faceless: true, still: true, size: 1.08 },
    larakind: { skin: 0xf4d2b8, shirt: 0xc06a8a, kind: 'jacket', pants: 0x5a4030, shoes: 0x5a3a2a, hair: 0xd8b050, long: true, scarf: 0xf0d040, size: 0.6 },
@@ -210,7 +210,7 @@ index e140dcb..32d0015 100644
      case 'orbit': dist = 6; height = 0.6; az = ang + (e - 0.5) * 1.1; break;
      case 'crane': dist = 9 - 2 * e; height = 7 - 6.5 * e; break;
      case 'high': dist = 4; height = 6; az = ang + e * 0.4; break;
-@@ -766,7 +824,7 @@ function placeCamera(shot, lt, p, t) {
+@@ -766,14 +824,14 @@ function placeCamera(shot, lt, p, t) {
    camera.rotation.y += (Math.sin(t * 1.3 + 1) + Math.sin(t * 2.9) * 0.5) * shake;
    camera.fov = shot.fov ?? fov; camera.updateProjectionMatrix();
    bokeh.uniforms.focus.value = shot.rack ? shot.rack[0] + (shot.rack[1] - shot.rack[0]) * ease(Math.min(1, Math.max(0, (p - 0.3) / 0.4))) : cam === 'pov' ? 8 : (focusD ?? camera.position.distanceTo(tgt));
@@ -219,6 +219,26 @@ index e140dcb..32d0015 100644
  }
  
  // ---------- Overlay (2D) ----------
+ const out = document.getElementById('out').getContext('2d');
+ const grain = document.createElement('canvas'); grain.width = grain.height = 256;
+ { const g = grain.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = rnd() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+-const SPK = { jonas: ['JONAS', '#7fb2ff'], mia: ['MIA', '#ffd23a'], ben: ['BEN', '#ff7a6a'], lara: ['LARA', '#f0e6d0'], tim: ['TIM', '#7fe0a0'], sechster: ['DER SECHSTE', '#9aa4b0'], wirt: ['DER HÜTTENWIRT', '#d8b080'], larakind: ['LARA (8)', '#f0e6d0'], lena: ['LENA', '#ff6b6b'], mats: ['MATS', '#8fd18a'], jakob: ['JAKOB', '#7fb2ff'], maedchen: ['DAS MÄDCHEN', '#ff4a4a'], altmats: ['DER ALTE MATS', '#c0c0c0'], stimme: ['STIMME AUS 2063', '#9fd0ff'], uhrmacher: ['DER UHRMACHER', '#ffd27a'], erz: [null, '#ffffff'] };
++const SPK = { jonas: ['JONAS', '#ff9a4a'], mia: ['MIA', '#c890ff'], ben: ['BEN', '#ff7a6a'], lara: ['LARA', '#8fd0ff'], tim: ['TIM', '#7fe0a0'], sechster: ['DER SECHSTE', '#9aa4b0'], wirt: ['DER HÜTTENWIRT', '#d8b080'], larakind: ['LARA (8)', '#f0e6d0'], lena: ['LENA', '#ff6b6b'], mats: ['MATS', '#8fd18a'], jakob: ['JAKOB', '#7fb2ff'], maedchen: ['DAS MÄDCHEN', '#ff4a4a'], altmats: ['DER ALTE MATS', '#c0c0c0'], stimme: ['STIMME AUS 2063', '#9fd0ff'], uhrmacher: ['DER UHRMACHER', '#ffd27a'], erz: [null, '#ffffff'] };
+ function wrap(text, maxW) { const words = text.split(' '), lines = []; let l = ''; for (const w of words) { const t = l ? l + ' ' + w : w; if (out.measureText(t).width > maxW && l) { lines.push(l); l = w; } else l = t; } lines.push(l); return lines; }
+ function subtitle(s, t) {
+   const p = (t - s.t0) / (s.t1 - s.t0), a = Math.min(1, (t - s.t0) / 0.15, (s.t1 - t) / 0.15);
+@@ -781,9 +839,9 @@ function subtitle(s, t) {
+   const [label, col] = SPK[s.who] || SPK.erz; const italic = s.who === 'erz' ? 'italic ' : '';
+   out.font = `${italic}800 64px "DejaVu Sans", Arial, sans-serif`;
+   const words = s.text.split(' '); const shown = Math.max(1, Math.ceil(words.length * Math.min(1, p * 1.25 + 0.05)));
+-  const lines = wrap(s.text, W * 0.82); let count = 0; const lh = 80, y0 = H * 0.715 - ((lines.length - 1) * lh) / 2;
++  const ST = TL.serie === 'stille'; if (ST) out.font = `${italic}800 72px "DejaVu Sans", Arial, sans-serif`; const lines = wrap(s.text, W * 0.82); let count = 0; const lh = ST ? 88 : 80, y0 = H * (ST ? 0.62 : 0.715) - ((lines.length - 1) * lh) / 2;
+   if (label) { out.font = '800 34px "DejaVu Sans", Arial, sans-serif'; out.letterSpacing = '6px'; out.lineWidth = 8; out.strokeStyle = 'rgba(0,0,0,.85)'; out.strokeText(label, W / 2, y0 - 72); out.fillStyle = col; out.fillText(label, W / 2, y0 - 72); out.letterSpacing = '0px'; }
+-  out.font = `${italic}800 64px "DejaVu Sans", Arial, sans-serif`;
++  out.font = `${italic}800 ${ST ? 72 : 64}px "DejaVu Sans", Arial, sans-serif`;
+   const n = words.length, dur = s.t1 - s.t0, spring = x => x <= 0 ? 0 : 1 - Math.exp(-7 * x) * Math.cos(11 * x);
+   const space = out.measureText(' ').width; let wi = 0;
+   lines.forEach((ln, i) => {
 @@ -881,6 +939,37 @@ const skyTex = (top, mid, bot, stars) => canvasTex(64, 512, c => { const gr = c.
  const SKY = { aussen: skyTex('#03050c', '#0e1630', '#2a3a5e', true), schneewald: skyTex('#03050c', '#0c1428', '#1e2a48', true), gipfel: skyTex('#02040a', '#101a3a', '#3a4a78', true), wald: skyTex('#0b1440', '#2a3a8a', '#6a5aa0', true), hoehle: skyTex('#101a50', '#34408a', '#7a68a8', true), uhrturm: skyTex('#1a1450', '#6a3a9a', '#f08a5a'), strasse1989: skyTex('#2a1a3a', '#8a4a5a', '#f0a060') };
  const shotAt = t => TL.shots.find(s => t >= s.t0 && t < s.t1) || TL.shots[TL.shots.length - 1];
