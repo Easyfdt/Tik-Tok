@@ -5,7 +5,7 @@
 set -e
 IN=$1; OUT=$2; CUT=$3; NXT=$4; VO=$5
 HERE=$(cd "$(dirname "$0")" && pwd); T=$(mktemp -d)
-python3 "$HERE/cta_images.py" $T "FOLGE $NXT – MORGEN 18 UHR" "Folge für Teil $NXT"
+python3 "$HERE/cta_images.py" $T "FOLGE $NXT – MORGEN" "Folge für Teil $NXT"
 VD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VO"); CD=$(python3 -c "print(max(2.8, $VD+0.9))")
 MID=$(python3 -c "print(round($CUT*0.5,2))")
 # Hauptteil bis zum Cliffhanger, mit Mid-Overlay
