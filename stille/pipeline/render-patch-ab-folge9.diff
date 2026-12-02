@@ -48,7 +48,7 @@ index 941bbab..bf50225 100644
      console.log('FERTIG', outFile, `${((Date.now() - t0) / 60000).toFixed(1)} min`);
    }
 diff --git a/echo/engine.html b/echo/engine.html
-index f1db4b3..7ff1d43 100644
+index f1db4b3..a381ed0 100644
 --- a/echo/engine.html
 +++ b/echo/engine.html
 @@ -18,6 +18,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -137,8 +137,8 @@ index f1db4b3..7ff1d43 100644
 +    for (const lg of [legL, legR]) { const so = box(1.08, 0.16, 1.18, plastic(0xe8e4dc, { roughness: 0.6 }), 0.06); so.position.set(0, -1.98, 0.06); lg.add(so); const sm = box(0.05, 1.3, 1.02, plastic(new THREE.Color(d.pants).multiplyScalar(0.7).getHex()), 0.02); sm.position.set(lg === legL ? -0.5 : 0.5, -0.9, 0); lg.add(sm); } }
 +  let torch = null; if (d.style && TL.look2) { torch = new THREE.Group(); const tb = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.9, 12), plastic(0x2a2a2a, { roughness: 0.5 })); tb.rotation.x = Math.PI / 2; torch.add(tb);
 +    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.17, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff4d8).multiplyScalar(3) })); lens.position.z = 0.46; torch.add(lens);
-+    const coneTex = canvasTex(64, 256, c => { const gr = c.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,244,216,0)'); gr.addColorStop(0.15, 'rgba(255,244,216,.08)'); gr.addColorStop(1, 'rgba(255,244,216,.3)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 256); });
-+    const cone = new THREE.Mesh(new THREE.ConeGeometry(4.2, 22, 24, 1, true), new THREE.MeshBasicMaterial({ map: coneTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
++    const coneTex = canvasTex(64, 256, c => { const gr = c.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,244,216,0)'); gr.addColorStop(0.15, 'rgba(255,244,216,.08)'); gr.addColorStop(1, 'rgba(255,244,216,.14)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 256); });
++    const cone = new THREE.Mesh(new THREE.ConeGeometry(3.0, 22, 24, 1, true), new THREE.MeshBasicMaterial({ map: coneTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
 +    cone.rotation.x = -Math.PI / 2; cone.position.z = 0.46 + 11; cone.userData.noAO = true; torch.add(cone); torch.position.set(0, -2.0, 0.45); torch.rotation.x = Math.PI / 2; armR.add(torch); torch.visible = false; }
    const head = new THREE.Group(); head.position.y = 4.65; rig.add(head);
    const skull = box(1.25, 1.25, 1.25, skin, 0.38); head.add(skull);
@@ -186,7 +186,7 @@ index f1db4b3..7ff1d43 100644
        if (pose === 'sit' || spec.sit) { legL.rotation.x = legR.rotation.x = -1.5; rig.position.y = -0.66 * STUD * (d.size || 1); armL.rotation.x = armR.rotation.x = -0.75; }
        if (pose === 'point') { armR.rotation.set(-1.55, 0, 0); }
        if (pose === 'count') { armR.rotation.set(-1.45, Math.sin(t * 1.6) * 0.5, 0); head.rotation.y = Math.sin(t * 1.6) * 0.45; }
-@@ -645,32 +688,47 @@ function makeBlocky(name, d) {
+@@ -645,32 +688,48 @@ function makeBlocky(name, d) {
        if (pose === 'hide') { armL.rotation.set(-2.2, 0, 0.5); armR.rotation.set(-2.2, 0, -0.5); head.rotation.x = 0.4; }
        if (pose === 'stare') { armL.rotation.set(0, 0, -0.04); armR.rotation.set(0, 0, 0.04); head.rotation.set(0, 0, 0.12); rig.position.y = 0; rig.rotation.z = 0; }
        if (pose === 'turn') { const e = Math.min(1, Math.max(0, (sp_p - (spec.t0 ?? 0.15)) / (spec.dur ?? 0.6))); const k = e * e * (3 - 2 * e); head.rotation.y = (spec.head0 ?? 160) * (1 - k) * Math.PI / 180; head.rotation.z = 0.12 * k; }
@@ -196,9 +196,10 @@ index f1db4b3..7ff1d43 100644
 +        const tn = moodAt(name, t), afraid = /scared|afraid|terrified|frightened|shocked|desperate|trembling|panic|horrified|whisper|shaking|crying/.test(tn) || pose === 'fear';
 +        if ((afraid || spec.cold) && !TL.look2) { const tr = (afraid ? 0.012 : 0.007); rig.rotation.z += Math.sin(t * 31 + seed) * tr; head.rotation.x += Math.sin(t * 27 + seed) * tr * 1.5; armL.rotation.z += Math.sin(t * 29) * tr * 2; armR.rotation.z -= Math.sin(t * 33) * tr * 2; }
 +        if (afraid) { armL.position.y = 4.12; armR.position.y = 4.12; } else { armL.position.y = 4; armR.position.y = 4; } // Schultern hoch
-+        head.rotation.y += (hash(Math.floor((t + seed) / 1.9) + seed) - 0.5) * 0.35; // ruckartige Blickwechsel
-+        if (!HITS) HITS = TL.shots.filter(s => (s.sfx || []).includes('hit') || s.cut === 'hard').map(s => s.t0);
++        if (TL.look2) head.rotation.y += Math.sin(t * 0.6 + seed) * 0.12; else head.rotation.y += (hash(Math.floor((t + seed) / 1.9) + seed) - 0.5) * 0.35; // ruckartige Blickwechsel
++        if (!HITS) HITS = TL.look2 ? [] : TL.shots.filter(s => (s.sfx || []).includes('hit') || s.cut === 'hard').map(s => s.t0);
 +        for (const h0 of HITS) { const dt = t - h0; if (dt > 0 && dt < 0.9) { const k = dt < 0.12 ? dt / 0.12 : Math.max(0, 1 - (dt - 0.12) / 0.78); rig.position.z = -0.12 * k; rig.position.y += 0.08 * k; if (pose !== 'sit' && !spec.sit && !d.lamp && !d.cam) { armL.rotation.x = -2.2 * k + armL.rotation.x * (1 - k); armR.rotation.x = -2.0 * k + armR.rotation.x * (1 - k); armL.rotation.z += 0.5 * k; armR.rotation.z -= 0.5 * k; } head.rotation.x -= 0.18 * k; } }
++        if (spec.closeup && !spec.lamp) for (const am of [armL, armR]) { am.rotation.x = Math.max(-0.26, Math.min(0.26, am.rotation.x)); am.rotation.z = Math.max(-0.26, Math.min(0.26, am.rotation.z)); }
 +      }
 +      if (TL.look2 && !d.still && !walk && !['sit', 'point', 'filmen', 'fear', 'hide', 'reach'].includes(pose) && !spec.sit) { const spk = speaking(name, t);
 +        if (spk > 0.05) { const g1 = Math.sin(t * 3.1 + seed), g2 = Math.sin(t * 2.3 + seed * 2); armR.rotation.x = Math.max(-0.8, armR.rotation.x * 0.4 + (-0.6 + g1 * 0.15) * 0.6); armR.rotation.z = -0.3 + g2 * 0.06; armL.rotation.x = Math.max(-0.6, armL.rotation.x * 0.6 + (-0.3 + g2 * 0.1) * 0.4); head.rotation.x += Math.sin(t * 2.1) * 0.02 * spk; head.rotation.z += g2 * 0.05; }
@@ -246,7 +247,7 @@ index f1db4b3..7ff1d43 100644
    larakind: { skin: 0xf4d2b8, shirt: 0xc06a8a, kind: 'jacket', pants: 0x5a4030, shoes: 0x5a3a2a, hair: 0xd8b050, long: true, scarf: 0xf0d040, size: 0.6 },
    wirt: { skin: 0xd8a888, shirt: 0x5a3a24, kind: 'coat', pants: 0x2a2018, shoes: 0x1a1008, coat: true, beanie: 0x6a2a1a, size: 1.05 },
    m74a: { skin: 0xf0c8a0, shirt: 0xc07a2a, kind: 'jacket', pants: 0x5a4030, shoes: 0x3a2a1a, hair: 0x6a3a1a, size: 0.98 },
-@@ -702,6 +760,18 @@ const chars = Object.fromEntries(Object.entries(BLOCKY).map(([n, d]) => [n, make
+@@ -702,6 +761,18 @@ const chars = Object.fromEntries(Object.entries(BLOCKY).map(([n, d]) => [n, make
  Object.values(chars).forEach(c => { c.visible = false; scene.add(c); });
  const COLD = ['aussen', 'schneewald', 'gipfel', 'keller'];
  const camFill = new THREE.PointLight(0xc8d4ff, 0, 6, 2); scene.add(camFill);
@@ -265,7 +266,7 @@ index f1db4b3..7ff1d43 100644
  const breath = Object.fromEntries(Object.keys(chars).map(n => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: breathTex, transparent: true, depthWrite: false, opacity: 0 })); sp.visible = false; scene.add(sp); return [n, sp]; }));
  
  // ---------- Kamera ----------
-@@ -721,6 +791,8 @@ function placeCamera(shot, lt, p, t) {
+@@ -721,6 +792,8 @@ function placeCamera(shot, lt, p, t) {
      case 'push': dist = 8 - 5 * Math.pow(p, 1.6); height = 0.15; break;
      case 'close': dist = 2.6 - 0.4 * e; height = 0.08; fov = 38; break;
      case 'extreme': dist = 1.7 - 0.25 * e; height = 0.1; fov = 36; break;
@@ -274,7 +275,7 @@ index f1db4b3..7ff1d43 100644
      case 'orbit': dist = 6; height = 0.6; az = ang + (e - 0.5) * 1.1; break;
      case 'crane': dist = 9 - 2 * e; height = 7 - 6.5 * e; break;
      case 'high': dist = 4; height = 6; az = ang + e * 0.4; break;
-@@ -761,19 +833,19 @@ function placeCamera(shot, lt, p, t) {
+@@ -761,19 +834,19 @@ function placeCamera(shot, lt, p, t) {
      camera.position.lerp(tgt, 1 - k);
    }
    // Handkamera-Wackeln
@@ -297,7 +298,7 @@ index f1db4b3..7ff1d43 100644
  function wrap(text, maxW) { const words = text.split(' '), lines = []; let l = ''; for (const w of words) { const t = l ? l + ' ' + w : w; if (out.measureText(t).width > maxW && l) { lines.push(l); l = w; } else l = t; } lines.push(l); return lines; }
  function subtitle(s, t) {
    const p = (t - s.t0) / (s.t1 - s.t0), a = Math.min(1, (t - s.t0) / 0.15, (s.t1 - t) / 0.15);
-@@ -781,9 +853,9 @@ function subtitle(s, t) {
+@@ -781,9 +854,9 @@ function subtitle(s, t) {
    const [label, col] = SPK[s.who] || SPK.erz; const italic = s.who === 'erz' ? 'italic ' : '';
    out.font = `${italic}800 64px "DejaVu Sans", Arial, sans-serif`;
    const words = s.text.split(' '); const shown = Math.max(1, Math.ceil(words.length * Math.min(1, p * 1.25 + 0.05)));
@@ -309,7 +310,7 @@ index f1db4b3..7ff1d43 100644
    const n = words.length, dur = s.t1 - s.t0, spring = x => x <= 0 ? 0 : 1 - Math.exp(-7 * x) * Math.cos(11 * x);
    const space = out.measureText(' ').width; let wi = 0;
    lines.forEach((ln, i) => {
-@@ -878,11 +950,43 @@ function glitch(strength, t) {
+@@ -878,11 +951,43 @@ function glitch(strength, t) {
  
  // ---------- Frame ----------
  const skyTex = (top, mid, bot, stars) => canvasTex(64, 512, c => { const gr = c.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, top); gr.addColorStop(0.55, mid); gr.addColorStop(1, bot); c.fillStyle = gr; c.fillRect(0, 0, 64, 512); if (stars) { c.fillStyle = '#fff'; for (let i = 0; i < 60; i++) c.fillRect(rnd() * 64, rnd() * 260, 1, 1); } });
@@ -355,16 +356,16 @@ index f1db4b3..7ff1d43 100644
    for (const [n, s] of Object.entries(sets)) s.g.visible = n === shot.set;
    // Kein Flackern/Glitch/Blitz mehr (Wunsch: ruhiges, normales Bild)
    const fx = (shot.fx || []).filter(f => !['flicker', 'glitch', 'glitch-end', 'lightning'].includes(f));
-@@ -892,7 +996,7 @@ window.renderFrame = (i) => {
+@@ -892,7 +997,7 @@ window.renderFrame = (i) => {
      const [x, z] = spec.pos || [0, 0], [dx, dz] = spec.move || [0, 0];
      c.position.set(x + dx * ease(p), 0, z + dz * ease(p));
      c.rotation.y = (spec.face ?? 0) * Math.PI / 180;
 -    poseChar(c, spec.pose || 'stand', t + (spec.dt || 0), { ...spec, cold: COLD.includes(shot.set) || spec.cold }, p);
-+    poseChar(c, spec.pose || 'stand', t + (spec.dt || 0), { ...spec, cold: (COLD.includes(shot.set) || spec.cold) && !spec.warm }, p);
++    poseChar(c, spec.pose || 'stand', t + (spec.dt || 0), { ...spec, cold: (COLD.includes(shot.set) || spec.cold) && !spec.warm, closeup: TL.look2 && ['close', 'extreme', 'dutch', 'frosch', 'ots'].includes(shot.cam) && shot.focus === n }, p);
      if (spec.y != null) c.position.y = spec.y; if (spec.alpha != null) c.traverse(o => { if (o.material && !o.material.userData.a0) { o.material = o.material.clone(); o.material.userData.a0 = 1; } if (o.material) { o.material.transparent = spec.alpha < 1; o.material.opacity = spec.alpha; } });
      if (c.userData.lamp) c.userData.lamp.intensity = 40 * (fx.includes('flicker') && hash(Math.floor(t * 18)) < 0.25 ? 0.15 : 1);
    }
-@@ -900,13 +1004,13 @@ window.renderFrame = (i) => {
+@@ -900,13 +1005,13 @@ window.renderFrame = (i) => {
    const storm = fx.includes('sturm');
    const fogCol = { wald: 0x2a3a6a, hoehle: 0x25305a, stollen: 0x0a1030, uhrturm: 0x3a3570, zimmer: 0x1d2033, strasse1989: 0x5a3a3a, leere: 0x05050a, huette: 0x140c08, keller: 0x080706, aussen: storm ? 0x7c8aa2 : 0x2a3650, schneewald: storm ? 0x6a7890 : 0x1e2840, gipfel: storm ? 0x8090aa : 0x24304a }[shot.set];
    const fogD = { huette: 0.03, keller: 0.06, aussen: storm ? 0.075 : 0.03, schneewald: storm ? 0.085 : 0.05, gipfel: storm ? 0.07 : 0.02 }[shot.set];
@@ -380,7 +381,7 @@ index f1db4b3..7ff1d43 100644
    sharedRain.visible = fx.includes('rain');
    if (sharedRain.visible) { const a = sharedRain.geometry.attributes.position, b = sharedRain.userData.base; for (let k = 0; k < a.count; k++) { let y = b[k * 3 + 1] - t * 9; y = ((y % 18) + 18) % 18; a.setXYZ(k, b[k * 3] + camera.position.x, y, b[k * 3 + 2] + camera.position.z); } a.needsUpdate = true; }
    sharedDust.visible = ['zimmer', 'stollen', 'leere'].includes(shot.set);
-@@ -925,6 +1029,18 @@ window.renderFrame = (i) => {
+@@ -925,6 +1030,18 @@ window.renderFrame = (i) => {
    renderer.toneMappingExposure = TL.serie === 'stille' ? (shot.exp ?? (['huette', 'keller'].includes(shot.set) ? 0.85 : 1.0)) : 1.35;
    placeCamera(shot, lt, p, t);
    camFill.position.copy(camera.position); camFill.intensity = TL.serie === 'stille' ? (shot.fill ?? 0.6) : 0;
@@ -399,7 +400,7 @@ index f1db4b3..7ff1d43 100644
    if (sharedSnow.visible) updateSnow(t, storm);
    bloom.strength = fx.includes('dream') ? 1.3 : 0.7;
    composer.render();
-@@ -941,10 +1057,10 @@ window.renderFrame = (i) => {
+@@ -941,10 +1058,10 @@ window.renderFrame = (i) => {
    if (fx.includes('glitch')) glitch(hash(Math.floor(t * 12)) < 0.45 ? 1 : 0.15, t);
    if (fx.includes('glitch-end') && p > 0.82) glitch(1.4, t);
    // Vignette + Korn + Letterbox-Gefühl
@@ -412,7 +413,7 @@ index f1db4b3..7ff1d43 100644
    const TD = 0.55, tp = Math.min(1, lt / TD), te = ease(tp);
    if (tp < 1) {
      if (trans === 'fade') { out.fillStyle = `rgba(0,0,0,${1 - te})`; out.fillRect(0, 0, W, H); }
-@@ -960,7 +1076,7 @@ window.renderFrame = (i) => {
+@@ -960,7 +1077,7 @@ window.renderFrame = (i) => {
        const g = out.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(${c},${la})`); g.addColorStop(1, `rgba(${c},0)`); out.fillStyle = g; out.fillRect(0, 0, W, H); }
      out.restore();
    }
@@ -421,7 +422,7 @@ index f1db4b3..7ff1d43 100644
    if (shot.black) { out.fillStyle = '#000'; out.fillRect(0, 0, W, H); }
    if (shot.photo) photoCard(shot.photo, t, shot.t0, shot.t1);
    if (shot.diary) diaryCard(shot.diary, t, shot.t0, shot.t1);
-@@ -968,11 +1084,20 @@ window.renderFrame = (i) => {
+@@ -968,11 +1085,20 @@ window.renderFrame = (i) => {
    if (shot.hook && t - shot.t0 < (shot.hookDur ?? 2.6)) hookText(shot.hook, t, shot.t0, shot.t0 + (shot.hookDur ?? 2.6));
    // Kopfzeile: Serie + Folge
    out.save(); out.globalAlpha = 0.8; out.textAlign = 'center'; out.font = '700 30px "DejaVu Sans", sans-serif'; out.letterSpacing = '10px'; out.fillStyle = '#e8e2d6';
