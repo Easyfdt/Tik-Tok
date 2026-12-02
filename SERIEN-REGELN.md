@@ -27,3 +27,18 @@
 - TikTok postet der Nutzer selbst: pro Folge + Teaser (~10 s) die Datei + fertige TikTok-Beschreibung (Spannungsfrage, Kommentarfrage, Hashtags) in den Chat.
 - YouTube (Shorts) über Metricool mit Titel + richtiger Beschreibung (Inhalt, Spannungsfrage, „Neue Folge jeden Tag“, Kommentarfrage, Hashtags inkl. #shorts).
 - NIE ein KI-Label (isAigc / isAiGeneratedContent immer false).
+
+## Jede Folge sofort verständlich (Zuschauer-Feedback, Pflicht)
+- Feste Prämissen-Zeile in den ersten 3–5 s jeder Folge, immer gleich (Erzähler + Text): z. B. „Fünf Freunde. Eingeschneit. Ein Sechster ist bei ihnen. Wer gezählt wird, verschwindet.“
+- Dauer-Overlay mit dem Einsatz: z. B. „ÜBRIG: 4/5“ (oben, klein, immer sichtbar).
+- Regel-Tafel: Die bekannten Regeln sammeln sich als kurze Liste (z. B. „1. Zähl dich nicht 2. Dreh dich nicht um“) und blinken 2 s auf, wenn eine Regel wichtig wird.
+- Namensschild beim ersten Auftritt jeder Figur in jeder Folge (Name + Farbe), jede Figur mit eigener Farbe/Kleidung.
+- Jede Folge hat eine eigene Mini-Geschichte: eine Frage wird IN der Folge gestellt und beantwortet + eine neue offene Frage als Cliffhanger.
+- Folgentitel als Frage („Wer klopft am Fenster?“).
+
+## Weitere Punkte aus dem Zuschauer-Feedback
+- Länge 50–65 s, nur was die Geschichte braucht.
+- Hell genug fürs Handy: wichtigster Hinweis immer klar beleuchtet/nah.
+- Weniger „KI-Look“: Fehler/Unruhe zulassen (Handkamera, Atmer, Pausen beim Sprechen, natürliche Betonung), keine perfekt glatten Flächen.
+- CTA mit Grund: „Folg, um zu erfahren, wer der Sechste ist.“
+- Community: angepinnter Kommentar mit Theorie-Frage; alle 3–4 Folgen ein kurzes Antwortvideo auf die beste Zuschauer-Theorie; beste Theorien gelegentlich in der Folge erwähnen.
