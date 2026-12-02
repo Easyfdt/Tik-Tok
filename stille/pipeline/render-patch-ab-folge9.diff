@@ -1,5 +1,5 @@
 diff --git a/echo/build.js b/echo/build.js
-index 941bbab..0704b02 100644
+index 941bbab..bf50225 100644
 --- a/echo/build.js
 +++ b/echo/build.js
 @@ -11,7 +11,7 @@ const clipArg = process.argv.indexOf('--clip'); const CLIP = clipArg > 0 ? { sta
@@ -43,12 +43,12 @@ index 941bbab..0704b02 100644
      const outFile = path.join(ROOT, 'out', CLIP ? `${SERIE}-folge-${id}-ausschnitt.mp4` : `${SERIE}-folge-${id}.mp4`);
      sh('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-i', path.join(FR, '%05d.jpg'), ...(CLIP ? ['-ss', String(CLIP.start), '-t', String(CLIP.dur)] : []), '-i', audio,
 -      '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outFile]);
-+      ...(ep.look2 ? ['-vf', 'tmix=frames=2:weights=2 1'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outFile]);
++      ...(ep.look2 ? ['-vf', "curves=r='0/0.075 0.5/0.53 1/1':g='0/0.095 0.5/0.54 1/1':b='0/0.15 0.5/0.58 1/1'"] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outFile]);
      fs.rmSync(FR, { recursive: true, force: true });
      console.log('FERTIG', outFile, `${((Date.now() - t0) / 60000).toFixed(1)} min`);
    }
 diff --git a/echo/engine.html b/echo/engine.html
-index f1db4b3..49a0afd 100644
+index f1db4b3..7ff1d43 100644
 --- a/echo/engine.html
 +++ b/echo/engine.html
 @@ -18,6 +18,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -120,7 +120,7 @@ index f1db4b3..49a0afd 100644
  function makeBlocky(name, d) {
    const g = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(STUD * (d.size || 1)); g.add(rig);
 -  const skin = plastic(d.skin), shirt = plastic(0xffffff, { map: shirtTex(d.shirt, d.kind) }), pants = plastic(d.pants), shoe = plastic(d.shoes);
-+  if (TL.look2 && d.style) d = { ...d, pants: { jonas: 0x3e4a66, mia: 0x4a4a62, lara: 0x46526e, tim: 0x4c5466, ben: 0x404c5e }[name] ?? d.pants };
++  if (TL.look2 && d.style) d = { ...d, pants: { jonas: 0x5a7aa8, mia: 0x80808c, lara: 0x6a86b4, tim: 0x7a5c40, ben: 0x5a6e98 }[name] ?? d.pants, shoes: { jonas: 0x7a5434, mia: 0x8a8a90, lara: 0xd8d4cc, tim: 0x6a4a30, ben: 0x7a7a80 }[name] ?? d.shoes };
 +  const skin = plastic(d.skin), shirt = plastic(0xffffff, { map: d.style ? clothTex(d.shirt, d.style) : shirtTex(d.shirt, d.kind), roughness: d.style ? 0.85 : 0.38 }), pants = plastic(d.pants), shoe = plastic(d.shoes);
    const box = (w, h, dd, m, r = 0.12) => { const mm = new THREE.Mesh(new RoundedBoxGeometry(w, h, dd, 3, r), m); mm.castShadow = true; mm.receiveShadow = true; return mm; };
    const torso = box(2, 2, 1, shirt); torso.position.y = 3; rig.add(torso);
@@ -169,7 +169,7 @@ index f1db4b3..49a0afd 100644
    g.userData = { name, head, faceGroup: head, k: 1, seed,
      animate(pose, t, spec = {}, sp_p = 0) {
        const run = pose === 'run', walk = pose === 'walk' || run, a = run ? 1.0 : 0.65, sw = Math.sin(t * (run ? 10 : 7));
-@@ -631,7 +673,8 @@ function makeBlocky(name, d) {
+@@ -631,13 +673,14 @@ function makeBlocky(name, d) {
        armL.rotation.z = -0.06; armR.rotation.z = 0.06;
        if (pose === 'fear') { armL.rotation.x = -1.1 + Math.sin(t * 9) * 0.05; armR.rotation.x = -1.1 + Math.sin(t * 9.5) * 0.05; armL.rotation.z = 0.35; armR.rotation.z = -0.35; }
        if (pose === 'reach') armR.rotation.x = -1.5;
@@ -179,6 +179,13 @@ index f1db4b3..49a0afd 100644
        rig.position.y = walk ? Math.abs(Math.cos(t * (run ? 10 : 7))) * 0.12 : Math.sin(t * 1.8 + seed) * 0.02;
        head.rotation.set(pose === 'down' ? 0.35 : (pose === 'fear' ? -0.1 : 0), pose === 'look' ? Math.sin(t * 0.9) * 0.6 : Math.sin(t * 0.5 + seed) * 0.08, 0);
        // Atmen, Frieren, Sitzen, Zeigen, langsames Kopfdrehen (WEISSE STILLE)
+       torso.scale.set(1, d.still ? 1 : 1 + Math.sin(t * 2.1 + seed) * 0.018, d.still ? 1 : 1 + Math.sin(t * 2.1 + seed) * 0.03); rig.position.x = 0;
+       if (!walk && !d.still) { rig.rotation.z = Math.sin(t * 0.37 + seed) * 0.02; }
+-      if (pose === 'frieren' || (spec.cold && !walk && !['sit', 'point', 'filmen', 'fear'].includes(pose))) { const tr = Math.sin(t * 23 + seed) * 0.03; armL.rotation.set(-1.15 + tr, 0, 0.75); armR.rotation.set(-1.1 - tr, 0, -0.75); head.rotation.x += 0.05; }
++      if (pose === 'frieren' || (spec.cold && !walk && !['sit', 'point', 'filmen', 'fear'].includes(pose))) { const tr = TL.look2 ? 0 : Math.sin(t * 23 + seed) * 0.03; armL.rotation.set(-1.15 + tr, 0, 0.75); armR.rotation.set(-1.1 - tr, 0, -0.75); head.rotation.x += 0.05; }
+       if (pose === 'sit' || spec.sit) { legL.rotation.x = legR.rotation.x = -1.5; rig.position.y = -0.66 * STUD * (d.size || 1); armL.rotation.x = armR.rotation.x = -0.75; }
+       if (pose === 'point') { armR.rotation.set(-1.55, 0, 0); }
+       if (pose === 'count') { armR.rotation.set(-1.45, Math.sin(t * 1.6) * 0.5, 0); head.rotation.y = Math.sin(t * 1.6) * 0.45; }
 @@ -645,32 +688,47 @@ function makeBlocky(name, d) {
        if (pose === 'hide') { armL.rotation.set(-2.2, 0, 0.5); armR.rotation.set(-2.2, 0, -0.5); head.rotation.x = 0.4; }
        if (pose === 'stare') { armL.rotation.set(0, 0, -0.04); armR.rotation.set(0, 0, 0.04); head.rotation.set(0, 0, 0.12); rig.position.y = 0; rig.rotation.z = 0; }
@@ -187,14 +194,14 @@ index f1db4b3..49a0afd 100644
 +        for (const h of hairSway) { const v = Math.sin(t * h.f * 2 + h.ph) * h.a + (walk ? Math.sin(t * 7) * h.a : 0); if (h.axis === 'z') h.o.rotation.z = v; else h.o.rotation.x = v; }
 +        if (!walk && pose !== 'sit' && !spec.sit) rig.position.x = Math.sin(t * 0.45 + seed) * 0.05; // Gewicht verlagern
 +        const tn = moodAt(name, t), afraid = /scared|afraid|terrified|frightened|shocked|desperate|trembling|panic|horrified|whisper|shaking|crying/.test(tn) || pose === 'fear';
-+        if (afraid || spec.cold) { const tr = (afraid ? 0.012 : 0.007); rig.rotation.z += Math.sin(t * 31 + seed) * tr; head.rotation.x += Math.sin(t * 27 + seed) * tr * 1.5; armL.rotation.z += Math.sin(t * 29) * tr * 2; armR.rotation.z -= Math.sin(t * 33) * tr * 2; }
++        if ((afraid || spec.cold) && !TL.look2) { const tr = (afraid ? 0.012 : 0.007); rig.rotation.z += Math.sin(t * 31 + seed) * tr; head.rotation.x += Math.sin(t * 27 + seed) * tr * 1.5; armL.rotation.z += Math.sin(t * 29) * tr * 2; armR.rotation.z -= Math.sin(t * 33) * tr * 2; }
 +        if (afraid) { armL.position.y = 4.12; armR.position.y = 4.12; } else { armL.position.y = 4; armR.position.y = 4; } // Schultern hoch
 +        head.rotation.y += (hash(Math.floor((t + seed) / 1.9) + seed) - 0.5) * 0.35; // ruckartige Blickwechsel
 +        if (!HITS) HITS = TL.shots.filter(s => (s.sfx || []).includes('hit') || s.cut === 'hard').map(s => s.t0);
 +        for (const h0 of HITS) { const dt = t - h0; if (dt > 0 && dt < 0.9) { const k = dt < 0.12 ? dt / 0.12 : Math.max(0, 1 - (dt - 0.12) / 0.78); rig.position.z = -0.12 * k; rig.position.y += 0.08 * k; if (pose !== 'sit' && !spec.sit && !d.lamp && !d.cam) { armL.rotation.x = -2.2 * k + armL.rotation.x * (1 - k); armR.rotation.x = -2.0 * k + armR.rotation.x * (1 - k); armL.rotation.z += 0.5 * k; armR.rotation.z -= 0.5 * k; } head.rotation.x -= 0.18 * k; } }
 +      }
 +      if (TL.look2 && !d.still && !walk && !['sit', 'point', 'filmen', 'fear', 'hide', 'reach'].includes(pose) && !spec.sit) { const spk = speaking(name, t);
-+        if (spk > 0.05) { const g1 = Math.sin(t * 3.1 + seed), g2 = Math.sin(t * 2.3 + seed * 2); armR.rotation.x = armR.rotation.x * 0.4 + (-0.75 + g1 * 0.3) * 0.6; armR.rotation.z = -0.25 + g2 * 0.1; armL.rotation.x = armL.rotation.x * 0.6 + (-0.35 + g2 * 0.2) * 0.4; head.rotation.x += Math.sin(t * 5.3) * 0.04 * spk; head.rotation.z += g2 * 0.05; }
++        if (spk > 0.05) { const g1 = Math.sin(t * 3.1 + seed), g2 = Math.sin(t * 2.3 + seed * 2); armR.rotation.x = Math.max(-0.8, armR.rotation.x * 0.4 + (-0.6 + g1 * 0.15) * 0.6); armR.rotation.z = -0.3 + g2 * 0.06; armL.rotation.x = Math.max(-0.6, armL.rotation.x * 0.6 + (-0.3 + g2 * 0.1) * 0.4); head.rotation.x += Math.sin(t * 2.1) * 0.02 * spk; head.rotation.z += g2 * 0.05; }
 +        rig.rotation.y = Math.sin(t * 0.33 + seed) * 0.12; }
        if (spec.headY != null) head.rotation.y += spec.headY * Math.PI / 180;
        if (spec.tilt != null) head.rotation.z += spec.tilt * Math.PI / 180;
@@ -262,12 +269,18 @@ index f1db4b3..49a0afd 100644
      case 'push': dist = 8 - 5 * Math.pow(p, 1.6); height = 0.15; break;
      case 'close': dist = 2.6 - 0.4 * e; height = 0.08; fov = 38; break;
      case 'extreme': dist = 1.7 - 0.25 * e; height = 0.1; fov = 36; break;
-+    case 'frosch': dist = (shot.dist ?? 2.2) - 0.5 * e; tgt.y += 0.7 + 0.25 * e; height = -(tgt.y - 0.3); az = ang + (e - 0.5) * 0.5; fov = 58; break;
++    case 'frosch': dist = (shot.dist ?? 2.2) - 0.5 * e; tgt.y += 0.7 + 0.25 * e; height = -(tgt.y - 0.75); az = ang + (e - 0.5) * 0.5; fov = 58; break;
 +    case 'tief': dist = (shot.dist ?? 3.0) - (shot.push ?? 0.7) * e; height = shot.h ?? -0.7; az = ang + (e - 0.5) * (shot.arc ?? 0.4); fov = 52; break;
      case 'orbit': dist = 6; height = 0.6; az = ang + (e - 0.5) * 1.1; break;
      case 'crane': dist = 9 - 2 * e; height = 7 - 6.5 * e; break;
      case 'high': dist = 4; height = 6; az = ang + e * 0.4; break;
-@@ -766,14 +838,14 @@ function placeCamera(shot, lt, p, t) {
+@@ -761,19 +833,19 @@ function placeCamera(shot, lt, p, t) {
+     camera.position.lerp(tgt, 1 - k);
+   }
+   // Handkamera-Wackeln
+-  const shake = (shot.shake ?? 0.4) * 0.012;
++  const shake = TL.look2 ? 0 : (shot.shake ?? 0.4) * 0.012;
+   camera.rotation.x += (Math.sin(t * 1.7) + Math.sin(t * 3.3) * 0.5) * shake;
    camera.rotation.y += (Math.sin(t * 1.3 + 1) + Math.sin(t * 2.9) * 0.5) * shake;
    camera.fov = shot.fov ?? fov; camera.updateProjectionMatrix();
    bokeh.uniforms.focus.value = shot.rack ? shot.rack[0] + (shot.rack[1] - shot.rack[0]) * ease(Math.min(1, Math.max(0, (p - 0.3) / 0.4))) : cam === 'pov' ? 8 : (focusD ?? camera.position.distanceTo(tgt));
@@ -424,7 +437,7 @@ index f1db4b3..49a0afd 100644
 +const dissC = document.createElement('canvas'); dissC.width = W; dissC.height = H; const dissX = dissC.getContext('2d');
 +window.renderFrame = (i) => {
 +  const t = i / TL.fps, shot = shotAt(t), si = TL.shots.indexOf(shot), prev = TL.shots[si - 1], DD = 0.4, lt = t - shot.t0;
-+  if (TL.look2 && prev && !prev.black && !shot.black && shot.cut !== 'hard' && lt < DD) {
++  if (false && TL.look2 && prev && !prev.black && !shot.black && shot.cut !== 'hard' && lt < DD) {
 +    renderAt(i, shot.t0 - 0.5 / TL.fps); dissX.drawImage(document.getElementById('out'), 0, 0);
 +    renderAt(i); const k = lt / DD; out.save(); out.globalAlpha = 1 - k * k * (3 - 2 * k); out.drawImage(dissC, 0, 0); out.restore();
 +  } else renderAt(i);
