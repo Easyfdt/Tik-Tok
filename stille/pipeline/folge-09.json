@@ -1,0 +1,526 @@
+{
+"nr": 9,
+"titel": "Wo ist Ben?",
+"look2": true,
+"hud": {
+"uebrig": "4/5",
+"praemisse": "Fünf Freunde. Eingeschneit. Ein Sechster ist bei ihnen. Wer gezählt wird, verschwindet.",
+"regeln": [
+"Zähl dich nicht",
+"Dreh dich nicht um",
+"Mach nicht auf"
+]
+},
+"shots": [
+{
+"set": "schneewald",
+"cam": "extreme",
+"focus": "sechster",
+"angle": 0,
+"chars": [
+{
+"who": "sechster",
+"pos": [
+0,
+-1
+],
+"face": 0,
+"pose": "stare",
+"hollow": 0.85
+}
+],
+"key": 0.7,
+"rim": 6,
+"sfx": [
+"hit",
+"wind"
+],
+"hook": "Zähl nicht laut.",
+"cut": "hard",
+"pre": 0.15,
+"post": 0.25,
+"min": 1.8,
+"lines": [
+{
+"who": "erz",
+"text": "Zähl nicht laut.",
+"tone": "[harsh whisper]",
+"gap": 0.1
+}
+],
+"fill": 0
+},
+{
+"set": "schneewald",
+"cam": "tief",
+"focus": "main",
+"angle": 0,
+"dist": 3.6,
+"push": 0.9,
+"h": -0.75,
+"fg": "ast",
+"fgSide": 1,
+"premise": true,
+"cut": "hard",
+"pre": 0.2,
+"post": 0.3,
+"sfx": [
+"wind",
+"steps"
+],
+"chars": [
+{
+"who": "jonas",
+"pos": [
+-0.45,
+-0.6
+],
+"face": 0,
+"pose": "walk",
+"move": [
+0,
+0.5
+]
+},
+{
+"who": "mia",
+"pos": [
+0.5,
+-0.9
+],
+"face": -8,
+"pose": "walk",
+"move": [
+0,
+0.5
+]
+},
+{
+"who": "lara",
+"pos": [
+-1.3,
+-1.7
+],
+"face": 10,
+"pose": "walk",
+"move": [
+0,
+0.5
+]
+},
+{
+"who": "tim",
+"pos": [
+1.25,
+-1.9
+],
+"face": -12,
+"pose": "walk",
+"move": [
+0,
+0.5
+]
+}
+],
+"lines": [
+{
+"who": "erz",
+"text": "Fünf Freunde. Eingeschneit. Ein Sechster ist bei ihnen. Wer gezählt wird, verschwindet.",
+"tone": "[low, tense, clear]",
+"gap": 0.1
+}
+]
+},
+{
+"set": "schneewald",
+"cam": "tief",
+"focus": "jonas",
+"angle": 25,
+"dist": 2.4,
+"push": 0.35,
+"h": 0.0,
+"arc": 0.25,
+"fg": "stamm",
+"fgSide": -1,
+"regeln": 1,
+"regelnAt": 0.9,
+"pre": 0.2,
+"post": 0.2,
+"sfx": [
+"wind"
+],
+"chars": [
+{
+"who": "jonas",
+"pos": [
+0,
+0
+],
+"face": 15,
+"pose": "stand",
+"warm": true
+},
+{
+"who": "mia",
+"pos": [
+1.0,
+-1.2
+],
+"face": 0,
+"pose": "frieren"
+}
+],
+"lines": [
+{
+"who": "jonas",
+"text": "Wir finden Ben. Aber keiner zählt. Egal, was passiert.",
+"tone": "[whispering, tense]",
+"gap": 0.1
+}
+]
+},
+{
+"set": "schneewald",
+"cam": "tief",
+"focus": "mia",
+"angle": -20,
+"dist": 2.2,
+"push": 0.3,
+"h": 0.0,
+"arc": -0.2,
+"fg": "ast",
+"fgSide": -1,
+"cut": "hard",
+"pre": 0.1,
+"post": 0.35,
+"sfx": [
+"hit",
+"wind"
+],
+"chars": [
+{
+"who": "mia",
+"pos": [
+0,
+0
+],
+"face": -10,
+"pose": "stand",
+"warm": true
+},
+{
+"who": "jonas",
+"pos": [
+-0.9,
+-0.8
+],
+"face": 30,
+"pose": "point"
+}
+],
+"lines": [
+{
+"who": "jonas",
+"text": "Da! An dem Ast! Bens Jacke!",
+"tone": "[shouting]",
+"gap": 0.1
+}
+]
+},
+{
+"set": "schneewald",
+"cam": "close",
+"focus": "jacke",
+"angle": 20,
+"sfx": [
+"wind",
+"hum"
+],
+"pre": 0.2,
+"post": 0.2,
+"lines": [
+{
+"who": "erz",
+"text": "Die Jacke ist steif gefroren. In der Tasche: Bens Handy. Ein Video von heute Nacht.",
+"tone": "[slow, tense]",
+"gap": 0.1
+}
+]
+},
+{
+"set": "schneewald",
+"cam": "extreme",
+"focus": "mia",
+"angle": 20,
+"chars": [
+{
+"who": "mia",
+"pos": [
+0,
+0
+],
+"face": 0,
+"pose": "filmen"
+}
+],
+"sfx": [
+"static",
+"heartbeat"
+],
+"pre": 0.2,
+"post": 0.2,
+"lines": [
+{
+"who": "ben",
+"text": "Wenn ihr das seht … zählt nicht. Er zählt mit euch. Und wer übrig bleibt …",
+"tone": "[whispering, terrified, crying]",
+"gap": 0.1,
+"radio": true
+}
+]
+},
+{
+"set": "schneewald",
+"cam": "tief",
+"focus": "lara",
+"angle": 10,
+"dist": 1.8,
+"push": 0.3,
+"h": -0.3,
+"fg": "stamm",
+"fgSide": 1,
+"pre": 0.15,
+"post": 0.2,
+"sfx": [
+"wind"
+],
+"chars": [
+{
+"who": "lara",
+"pos": [
+0,
+0
+],
+"face": 0,
+"pose": "frieren"
+},
+{
+"who": "tim",
+"pos": [
+0.9,
+-0.9
+],
+"face": -20,
+"pose": "stand"
+}
+],
+"lines": [
+{
+"who": "lara",
+"text": "Dann ist Ben … jetzt bei ihm?",
+"tone": "[whispering, scared]",
+"gap": 0.1
+}
+]
+},
+{
+"set": "schneewald",
+"cam": "ots",
+"over": "mia",
+"focus": "tief",
+"angle": 0,
+"pre": 0.2,
+"post": 0.2,
+"sfx": [
+"riser",
+"wind"
+],
+"chars": [
+{
+"who": "mia",
+"pos": [
+0,
+-4
+],
+"face": 180,
+"pose": "filmen"
+},
+{
+"who": "sechster",
+"pos": [
+-1.5,
+-12
+],
+"face": 0,
+"pose": "stare",
+"alpha": 0.4
+}
+],
+"lines": [
+{
+"who": "erz",
+"text": "Mia hebt die Kamera. Auf dem Display: Bäume. Und zwischen den Bäumen … Gestalten.",
+"tone": "[slow, chilling]",
+"gap": 0.1
+}
+]
+},
+{
+"set": "schneewald",
+"cam": "close",
+"focus": "mia",
+"angle": 20,
+"chars": [
+{
+"who": "mia",
+"pos": [
+0,
+0
+],
+"face": 0,
+"pose": "filmen"
+}
+],
+"sfx": [
+"heartbeat"
+],
+"regeln": 1,
+"regelnAt": 1.2,
+"pop": {
+"text": "6",
+"at": 0.9
+},
+"pre": 0.15,
+"post": 0.2,
+"lines": [
+{
+"who": "mia",
+"text": "Jonas. Ich zähle sechs. Ohne Kamera sehe ich keinen.",
+"tone": "[barely audible]",
+"gap": 0.1
+}
+]
+},
+{
+"set": "schneewald",
+"cam": "track",
+"focus": "jonas",
+"angle": 30,
+"chars": [
+{
+"who": "jonas",
+"pos": [
+0,
+0
+],
+"face": 180,
+"pose": "walk",
+"move": [
+0,
+1.2
+]
+}
+],
+"sfx": [
+"steps",
+"wind"
+],
+"pre": 0.15,
+"post": 0.2,
+"lines": [
+{
+"who": "jonas",
+"text": "Runter mit der Kamera. Nicht hinsehen. Rückwärts gehen.",
+"tone": "[whispering, urgent]",
+"gap": 0.1
+}
+]
+},
+{
+"set": "schneewald",
+"cam": "ots",
+"over": "mia",
+"focus": "sechster",
+"angle": 0,
+"cut": "hard",
+"chars": [
+{
+"who": "mia",
+"pos": [
+0,
+0
+],
+"face": 180,
+"pose": "fear"
+},
+{
+"who": "sechster",
+"pos": [
+0,
+-1.4
+],
+"face": 0,
+"pose": "stare"
+}
+],
+"sfx": [
+"hit",
+"heartbeat"
+],
+"pre": 0.15,
+"post": 0.2,
+"lines": [
+{
+"who": "erz",
+"text": "Und einer steht direkt vor ihr. So nah, dass ihr Atem an ihm gefriert.",
+"tone": "[slow, whispering, chilling]",
+"gap": 0.1
+}
+]
+},
+{
+"set": "schneewald",
+"cam": "extreme",
+"focus": "sechster",
+"angle": 0,
+"chars": [
+{
+"who": "sechster",
+"pos": [
+0,
+-1.4
+],
+"face": 0,
+"pose": "stare",
+"hollow": 0.9
+}
+],
+"key": 3.5,
+"cut": "hard",
+"sfx": [
+"hit"
+],
+"pre": 0.15,
+"post": 0.5,
+"lines": [
+{
+"who": "sechster",
+"text": "Du hast mich gezählt.",
+"tone": "[deep, slow, whispering]",
+"gap": 0.1
+}
+]
+},
+{
+"set": "leere",
+"black": true,
+"title": "WEISSE STILLE",
+"sub": "FOLGE 10 – MORGEN",
+"cut": "hard",
+"pre": 0.1,
+"post": 0.1,
+"min": 1.8,
+"sfx": []
+}
+]
+}
