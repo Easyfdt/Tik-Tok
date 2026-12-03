@@ -42,3 +42,11 @@
 - Weniger „KI-Look“: Fehler/Unruhe zulassen (Handkamera, Atmer, Pausen beim Sprechen, natürliche Betonung), keine perfekt glatten Flächen.
 - CTA mit Grund: „Folg, um zu erfahren, wer der Sechste ist.“
 - Community: angepinnter Kommentar mit Theorie-Frage; alle 3–4 Folgen ein kurzes Antwortvideo auf die beste Zuschauer-Theorie; beste Theorien gelegentlich in der Folge erwähnen.
+
+## FREIGEGEBENER STANDARD (Nutzer, 03.12.2026: „So will ich das zukünftig haben“)
+- Referenz: WEISSE STILLE Folge 9 (stille/mit-musik-v2/stille-folge-09.mp4, Branch claude/tiktok-automation-yjt6i0, Commit 3a81a9f).
+- Look v4: helle Szenen ohne schwarze Flächen, Rim- + Fülllicht, 30 fps, keine Bewegungsunschärfe, keine Crossfades (harte Schnitte), kein Kamerawackeln, kein Zittern, Gesten unter Brusthöhe (nie vor dem Gesicht), weiches Kopfdrehen.
+- Kurze Einstellungen (1–2 s), Kamera immer gleitend in Bewegung, abwechslungsreiche Perspektiven (Draufsicht, Froschperspektive, OTS, Objekt-Nahaufnahmen).
+- Laufen mit echter Vorwärtsbewegung (~1,35 m/s), mitfahrende Kamera, Fußspuren.
+- Echte ElevenLabs-Stimmen, klar, kein atempo; Sounddesign v2.
+- Wenn möglich weitere Verbesserungen vorschlagen, aber diesen Standard nie unterschreiten.
