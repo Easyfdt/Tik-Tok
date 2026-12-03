@@ -178,6 +178,19 @@ Folge 2 TikTok-Autopost fehlgeschlagen ("Tiktok refresh token unknown error") �
   Danach: make_teaser.sh (bc nötig) → add_music_v2.sh (Cliff = t0 des black-Shots aus timeline.json).
 - BLOCKER: ElevenLabs-Credits aufgebraucht (Quote 169.008). Folge 7–13 erst nach Nachkauf/Erneuerung. Nutzer entscheidet.
 
+## STANDARD ab Folge 9 (vom Nutzer freigegeben 03.12.: „So will ich das auch zukünftig haben.“)
+Referenz: stille/folgen/09.json → stille/pipeline/folge-09.json, Ergebnis stille/mit-musik-v2/stille-folge-09.mp4. Gilt für Folge 10–13 und alle künftigen Serien.
+- Look 2 (`"look2": true` in der Folgen-JSON), 30 fps, KEIN Frame-Blending, KEINE Crossfades (nur harte Schnitte), KEIN Kamera-Shake, KEIN Zittern.
+- 20–25 kurze Einstellungen à 1–3 s, ein Satz pro Shot. Kamera immer in Bewegung (frosch, high, tief, ots, dutch, track, creep, close, extreme). Lange Sätze: `"punch": true`.
+- Prämisse Satz für Satz über die ersten Shots (`"premise": 0..3`), danach `"premise": false`.
+- Laufen: pose walk + `"move"` (Richtung), Engine setzt 1,35 m/s, Kamera-Fokus `"gruppe"` oder track seitlich → Parallaxe + Fußspuren.
+- Angst: `"scared": true` (offener Mund, Schweißtropfen). Taschenlampe: `"lamp": true`. Keine Vordergrund-Objekte (fg), keine dunklen Flächen (Ziel < 1 % unter 8 % Helligkeit).
+- Stimmen: ElevenLabs eleven_v3, generations_count 1, kurze Sätze; VOICE_CLEAR=1, KEIN VOICE_TEMPO/atempo.
+- Render: `SERIE=stille ECHO_SFX=1 ECHO_WORKERS=4 VOICE_CLEAR=1 node echo/build.js N` → add_cta.sh (cliff = t0 black-Shot, CTA „Folg, um zu erfahren, wer der Sechste ist.“) → add_music_v2.sh.
+- Teaser: make_teaser_cta.sh (30 fps, ohne Schwarzblenden) → add_music_v2.sh (cliff = Dauer−2).
+- Prüfen vor dem Senden: mpdecimate (0 Duplikate vor der Endkarte), 10 Frames ansehen, Dunkel-Anteil messen.
+- Liefern: Folge + Teaser per SendUserFile, an MysteryLost-Chat Links + TikTok-Texte + Pin-Kommentar-Vorschlag. YouTube über Metricool (Teaser 12:30, Folge 18:00, autoPublish, isAiGeneratedContent false). In Texten NIE eine Uhrzeit nennen.
+
 ## Ablauf pro Folge (ab Folge 7, täglicher Auftrag)
 Kalender: Folge 6 Fr 04.12., 7 Sa 05.12., 8 So 06.12., 9 Mo 07.12., 10 Di 08.12., 11 Mi 09.12., 12 Do 10.12., 13 Fr 11.12. (Teaser 12:30, Folge 18:00, nur YouTube via Metricool).
 1. Render-Checkout /home/user/Tik-Tok, Branch render6 (= claude/blissful-cannon-5pfjdt + Patch stille/pipeline/render-patch-ab-folge6.diff). Falls Container neu: Branch auschecken, Patch anwenden, npm install, pip install scipy, apt bc.
