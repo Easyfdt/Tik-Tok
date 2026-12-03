@@ -48,7 +48,7 @@ index 941bbab..bf50225 100644
      console.log('FERTIG', outFile, `${((Date.now() - t0) / 60000).toFixed(1)} min`);
    }
 diff --git a/echo/engine.html b/echo/engine.html
-index f1db4b3..0210acd 100644
+index f1db4b3..c827189 100644
 --- a/echo/engine.html
 +++ b/echo/engine.html
 @@ -18,6 +18,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -326,7 +326,7 @@ index f1db4b3..0210acd 100644
    const n = words.length, dur = s.t1 - s.t0, spring = x => x <= 0 ? 0 : 1 - Math.exp(-7 * x) * Math.cos(11 * x);
    const space = out.measureText(' ').width; let wi = 0;
    lines.forEach((ln, i) => {
-@@ -878,11 +952,43 @@ function glitch(strength, t) {
+@@ -878,21 +952,59 @@ function glitch(strength, t) {
  
  // ---------- Frame ----------
  const skyTex = (top, mid, bot, stars) => canvasTex(64, 512, c => { const gr = c.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, top); gr.addColorStop(0.55, mid); gr.addColorStop(1, bot); c.fillStyle = gr; c.fillRect(0, 0, 64, 512); if (stars) { c.fillStyle = '#fff'; for (let i = 0; i < 60; i++) c.fillRect(rnd() * 64, rnd() * 260, 1, 1); } });
@@ -367,24 +367,30 @@ index f1db4b3..0210acd 100644
 +      out.scale(kk, kk); out.font = '900 300px "DejaVu Sans", sans-serif'; out.lineWidth = 22; out.strokeStyle = '#000'; out.strokeText(pp.text, 0, 10); out.fillStyle = '#ff3b2f'; out.shadowColor = 'rgba(255,40,30,.9)'; out.shadowBlur = 40; out.fillText(pp.text, 0, 10); out.restore(); } }
 +  out.restore();
 +}
++const STILLE_SNOW = ['aussen', 'schneewald', 'gipfel']; const fpPool = []; let fpUsed = 0; const fpGeo = new THREE.CircleGeometry(0.11, 14), fpMat = new THREE.MeshStandardMaterial({ color: 0x9fb2d0, roughness: 1, transparent: true, opacity: 0.75, depthWrite: false });
++function footPrint() { let m = fpPool[fpUsed]; if (!m) { m = new THREE.Mesh(fpGeo, fpMat); m.rotation.x = -Math.PI / 2; m.scale.set(0.75, 1.35, 1); m.renderOrder = 1; m.userData.noAO = true; scene.add(m); fpPool.push(m); } fpUsed++; m.visible = true; return m; }
 +function renderAt(i, tOv) {
 +  const t = tOv ?? i / TL.fps, shot = shotAt(t), lt = t - shot.t0, p = Math.min(1, lt / (shot.t1 - shot.t0));
    for (const [n, s] of Object.entries(sets)) s.g.visible = n === shot.set;
    // Kein Flackern/Glitch/Blitz mehr (Wunsch: ruhiges, normales Bild)
    const fx = (shot.fx || []).filter(f => !['flicker', 'glitch', 'glitch-end', 'lightning'].includes(f));
-@@ -890,9 +996,9 @@ window.renderFrame = (i) => {
++  fpUsed = 0; for (const m of fpPool) m.visible = false;
+   // Figuren platzieren
    for (const [n, c] of Object.entries(chars)) {
      const spec = (shot.chars || []).find(x => x.who === n); c.visible = !!spec; if (!spec) continue;
      const [x, z] = spec.pos || [0, 0], [dx, dz] = spec.move || [0, 0];
 -    c.position.set(x + dx * ease(p), 0, z + dz * ease(p));
-+    const mk = TL.look2 && ["walk", "run"].includes(spec.pose) ? p : ease(p); c.position.set(x + dx * mk, 0, z + dz * mk);
++    let mx = dx, mz = dz, mk = ease(p); const walking = TL.look2 && ["walk", "run"].includes(spec.pose);
++    if (walking && (dx || dz)) { const L0 = Math.hypot(dx, dz), L1 = (spec.pose === 'run' ? 3.0 : 1.35) * (shot.t1 - shot.t0); mx = dx / L0 * L1; mz = dz / L0 * L1; mk = p; }
++    c.position.set(x + mx * mk, 0, z + mz * mk);
++    if (walking && (dx || dz) && STILLE_SNOW.includes(shot.set)) { const L = Math.hypot(mx, mz) * mk, ux = mx / Math.hypot(mx, mz), uz = mz / Math.hypot(mx, mz); for (let s0 = 0.25, k = 0; s0 < L - 0.3 && k < 40; s0 += 0.42, k++) { const side = k % 2 ? 0.17 : -0.17; const fp = footPrint(); fp.position.set(x + ux * s0 - uz * side, 0.015, z + uz * s0 + ux * side); fp.rotation.z = -Math.atan2(ux, uz); } }
      c.rotation.y = (spec.face ?? 0) * Math.PI / 180;
 -    poseChar(c, spec.pose || 'stand', t + (spec.dt || 0), { ...spec, cold: COLD.includes(shot.set) || spec.cold }, p);
 +    poseChar(c, spec.pose || 'stand', t + (spec.dt || 0), { ...spec, cold: (COLD.includes(shot.set) || spec.cold) && !spec.warm, closeup: TL.look2 && ['close', 'extreme', 'dutch', 'frosch', 'ots'].includes(shot.cam) && shot.focus === n }, p);
      if (spec.y != null) c.position.y = spec.y; if (spec.alpha != null) c.traverse(o => { if (o.material && !o.material.userData.a0) { o.material = o.material.clone(); o.material.userData.a0 = 1; } if (o.material) { o.material.transparent = spec.alpha < 1; o.material.opacity = spec.alpha; } });
      if (c.userData.lamp) c.userData.lamp.intensity = 40 * (fx.includes('flicker') && hash(Math.floor(t * 18)) < 0.25 ? 0.15 : 1);
    }
-@@ -900,13 +1006,14 @@ window.renderFrame = (i) => {
+@@ -900,13 +1012,14 @@ window.renderFrame = (i) => {
    const storm = fx.includes('sturm');
    const fogCol = { wald: 0x2a3a6a, hoehle: 0x25305a, stollen: 0x0a1030, uhrturm: 0x3a3570, zimmer: 0x1d2033, strasse1989: 0x5a3a3a, leere: 0x05050a, huette: 0x140c08, keller: 0x080706, aussen: storm ? 0x7c8aa2 : 0x2a3650, schneewald: storm ? 0x6a7890 : 0x1e2840, gipfel: storm ? 0x8090aa : 0x24304a }[shot.set];
    const fogD = { huette: 0.03, keller: 0.06, aussen: storm ? 0.075 : 0.03, schneewald: storm ? 0.085 : 0.05, gipfel: storm ? 0.07 : 0.02 }[shot.set];
@@ -401,7 +407,7 @@ index f1db4b3..0210acd 100644
    sharedRain.visible = fx.includes('rain');
    if (sharedRain.visible) { const a = sharedRain.geometry.attributes.position, b = sharedRain.userData.base; for (let k = 0; k < a.count; k++) { let y = b[k * 3 + 1] - t * 9; y = ((y % 18) + 18) % 18; a.setXYZ(k, b[k * 3] + camera.position.x, y, b[k * 3 + 2] + camera.position.z); } a.needsUpdate = true; }
    sharedDust.visible = ['zimmer', 'stollen', 'leere'].includes(shot.set);
-@@ -925,6 +1032,18 @@ window.renderFrame = (i) => {
+@@ -925,6 +1038,18 @@ window.renderFrame = (i) => {
    renderer.toneMappingExposure = TL.serie === 'stille' ? (shot.exp ?? (['huette', 'keller'].includes(shot.set) ? 0.85 : 1.0)) : 1.35;
    placeCamera(shot, lt, p, t);
    camFill.position.copy(camera.position); camFill.intensity = TL.serie === 'stille' ? (shot.fill ?? 0.6) : 0;
@@ -420,7 +426,7 @@ index f1db4b3..0210acd 100644
    if (sharedSnow.visible) updateSnow(t, storm);
    bloom.strength = fx.includes('dream') ? 1.3 : 0.7;
    composer.render();
-@@ -941,10 +1060,10 @@ window.renderFrame = (i) => {
+@@ -941,10 +1066,10 @@ window.renderFrame = (i) => {
    if (fx.includes('glitch')) glitch(hash(Math.floor(t * 12)) < 0.45 ? 1 : 0.15, t);
    if (fx.includes('glitch-end') && p > 0.82) glitch(1.4, t);
    // Vignette + Korn + Letterbox-Gefühl
@@ -433,7 +439,7 @@ index f1db4b3..0210acd 100644
    const TD = 0.55, tp = Math.min(1, lt / TD), te = ease(tp);
    if (tp < 1) {
      if (trans === 'fade') { out.fillStyle = `rgba(0,0,0,${1 - te})`; out.fillRect(0, 0, W, H); }
-@@ -960,7 +1079,7 @@ window.renderFrame = (i) => {
+@@ -960,7 +1085,7 @@ window.renderFrame = (i) => {
        const g = out.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(${c},${la})`); g.addColorStop(1, `rgba(${c},0)`); out.fillStyle = g; out.fillRect(0, 0, W, H); }
      out.restore();
    }
@@ -442,7 +448,7 @@ index f1db4b3..0210acd 100644
    if (shot.black) { out.fillStyle = '#000'; out.fillRect(0, 0, W, H); }
    if (shot.photo) photoCard(shot.photo, t, shot.t0, shot.t1);
    if (shot.diary) diaryCard(shot.diary, t, shot.t0, shot.t1);
-@@ -968,11 +1087,20 @@ window.renderFrame = (i) => {
+@@ -968,11 +1093,20 @@ window.renderFrame = (i) => {
    if (shot.hook && t - shot.t0 < (shot.hookDur ?? 2.6)) hookText(shot.hook, t, shot.t0, shot.t0 + (shot.hookDur ?? 2.6));
    // Kopfzeile: Serie + Folge
    out.save(); out.globalAlpha = 0.8; out.textAlign = 'center'; out.font = '700 30px "DejaVu Sans", sans-serif'; out.letterSpacing = '10px'; out.fillStyle = '#e8e2d6';
