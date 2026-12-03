@@ -209,3 +209,11 @@ Folge 13 = Staffelfinale: Endkarte "STAFFEL 2 – BALD".
 - Teaser: `stille/tools/make_teaser_cta.sh` statt teaser/make_teaser.sh (Endkarte mit „+ Folgen, um 18 Uhr nichts zu verpassen“).
 - Metricool-Medien immer per Commit-SHA-Raw-URL (nicht Branch-URL), sonst liefert der CDN-Cache alte Dateien.
 - Folge 13: CTA „Staffel 2 kommt bald – folgen!“.
+
+## VORGEMERKT: Staffel 3 „WENN DAS LICHT STIRBT“ (Nutzer via MysteryLost-Chat, 03.12.)
+- Start ERST, wenn WEISSE STILLE Folge 13 fertig ist. Bis dahin normal WEISSE STILLE.
+- 15 Folgen, 6-köpfige Familie und 5 Fremde im Nebelort.
+- Drehbuch: licht/DREHBUCH.md (Produktionsregeln) und licht/DREHBUCH-VOLL.md (alle Szenen und Dialoge), Branch claude/blissful-cannon-5pfjdt, Commit 5b1a43e.
+- 75–90 s pro Folge, Hook-/Reloop-Struktur.
+- Nach jeder Folge eine TikTok-Serial-Caption: SEO-Keywords, Cliffhanger-Frage, Hinweis auf die nächste Folge, Hashtags.
+- Standard Folge 9 (Look 2, 30 fps, harte Schnitte, kein Kamerawackeln). Kein Flackern: Laternen sterben durch langsames Dimmen.
