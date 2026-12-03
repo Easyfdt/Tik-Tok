@@ -56,9 +56,9 @@
 "pre": 0.08,
 "post": 0.12,
 "cam": "frosch",
-"focus": "main",
+"focus": "gruppe",
 "angle": 0,
-"dist": 2.6,
+"dist": 3.8,
 "chars": [
 {
 "who": "jonas",
@@ -70,7 +70,7 @@
 "pose": "walk",
 "move": [
 0,
-0.4
+2.4
 ],
 "lamp": false,
 "scared": true
@@ -85,7 +85,7 @@
 "pose": "walk",
 "move": [
 0,
-0.4
+2.4
 ],
 "scared": true
 },
@@ -99,7 +99,7 @@
 "pose": "walk",
 "move": [
 0,
-0.4
+2.4
 ],
 "scared": true
 },
@@ -113,7 +113,7 @@
 "pose": "walk",
 "move": [
 0,
-0.4
+2.4
 ],
 "scared": true
 }
@@ -139,7 +139,7 @@
 "pre": 0.08,
 "post": 0.12,
 "cam": "high",
-"focus": "main",
+"focus": "gruppe",
 "angle": 0,
 "chars": [
 {
@@ -152,7 +152,7 @@
 "pose": "walk",
 "move": [
 0,
-0.4
+2.4
 ],
 "lamp": false,
 "scared": true
@@ -167,7 +167,7 @@
 "pose": "walk",
 "move": [
 0,
-0.4
+2.4
 ],
 "scared": true
 },
@@ -181,7 +181,7 @@
 "pose": "walk",
 "move": [
 0,
-0.4
+2.4
 ],
 "scared": true
 },
@@ -195,7 +195,7 @@
 "pose": "walk",
 "move": [
 0,
-0.4
+2.4
 ],
 "scared": true
 }
@@ -221,7 +221,7 @@
 "pre": 0.08,
 "post": 0.12,
 "cam": "tief",
-"focus": "main",
+"focus": "gruppe",
 "angle": 0,
 "dist": 3.8,
 "push": 0.9,
@@ -238,7 +238,7 @@
 "pose": "walk",
 "move": [
 0,
-0.5
+2.4
 ],
 "lamp": true,
 "scared": true
@@ -253,7 +253,7 @@
 "pose": "walk",
 "move": [
 0,
-0.5
+2.4
 ],
 "scared": true
 },
@@ -267,7 +267,7 @@
 "pose": "walk",
 "move": [
 0,
-0.5
+2.4
 ],
 "scared": true
 },
@@ -281,7 +281,7 @@
 "pose": "walk",
 "move": [
 0,
-0.5
+2.4
 ],
 "scared": true
 }
