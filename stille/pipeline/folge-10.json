@@ -1,0 +1,875 @@
+{
+ "nr": 10,
+ "titel": "Lara weiß es",
+ "look2": true,
+ "hud": {
+  "uebrig": "4/5",
+  "praemisse": "Fünf Freunde. Eingeschneit. Ein Sechster ist bei ihnen. Wer gezählt wird, verschwindet.",
+  "regeln": [
+   "Zähl dich nicht",
+   "Dreh dich nicht um",
+   "Mach nicht auf"
+  ]
+ },
+ "shots": [
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "tim",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "tim",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stare",
+     "scared": false
+    }
+   ],
+   "sfx": [
+    "hit",
+    "room"
+   ],
+   "hook": "Sie war schon mal hier.",
+   "min": 1.5,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Sie war schon mal hier.",
+     "tone": "[harsh whisper]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 0,
+   "set": "schneewald",
+   "cam": "frosch",
+   "focus": "gruppe",
+   "dist": 3.8,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.4,
+      -0.6
+     ],
+     "face": 0,
+     "pose": "run",
+     "move": [
+      0,
+      4.0
+     ],
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.5,
+      -1.1
+     ],
+     "face": -8,
+     "pose": "run",
+     "move": [
+      0,
+      4.0
+     ],
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "min": 1.3,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Fünf Freunde.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 1,
+   "set": "schneewald",
+   "cam": "high",
+   "focus": "gruppe",
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.4,
+      -0.6
+     ],
+     "face": 0,
+     "pose": "run",
+     "move": [
+      0,
+      4.0
+     ],
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.5,
+      -1.1
+     ],
+     "face": -8,
+     "pose": "run",
+     "move": [
+      0,
+      4.0
+     ],
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "min": 1.3,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Eingeschneit.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 2,
+   "set": "schneewald",
+   "cam": "track",
+   "focus": "gruppe",
+   "angle": 90,
+   "dist": 4.2,
+   "travel": 0.6,
+   "h": 0.3,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.4,
+      -0.6
+     ],
+     "face": 0,
+     "pose": "run",
+     "move": [
+      0,
+      4.0
+     ],
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.5,
+      -1.1
+     ],
+     "face": -8,
+     "pose": "run",
+     "move": [
+      0,
+      4.0
+     ],
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "min": 1.6,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Ein Sechster ist bei ihnen.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 3,
+   "set": "huette",
+   "cam": "extreme",
+   "focus": "lara",
+   "angle": 40,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      -2.4,
+      -1.3
+     ],
+     "face": 40,
+     "pose": "down",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "room",
+    "heartbeat"
+   ],
+   "min": 1.6,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Wer gezählt wird, verschwindet.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "creep",
+   "focus": "lara",
+   "angle": 60,
+   "d0": 5,
+   "d1": 2.4,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      -2.4,
+      -1.3
+     ],
+     "face": 40,
+     "pose": "down",
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Lara sitzt am Kamin. Sie hat geweint.",
+     "tone": "[whispering, ominous]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "ots",
+   "over": "jonas",
+   "focus": "lara",
+   "side": 1,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.6,
+      0.4
+     ],
+     "face": 230,
+     "pose": "stand",
+     "warm": true
+    },
+    {
+     "who": "lara",
+     "pos": [
+      -2.4,
+      -1.3
+     ],
+     "face": 40,
+     "pose": "down",
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "lines": [
+    {
+     "who": "jonas",
+     "text": "Lara. Was hast du damals getan?",
+     "tone": "[cold, demanding]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "lara",
+   "angle": 40,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      -2.4,
+      -1.3
+     ],
+     "face": 40,
+     "pose": "stand",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "room",
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "lara",
+     "text": "Ich war acht. Wir waren schon mal hier.",
+     "tone": "[quiet, shaking]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "dutch",
+   "focus": "lara",
+   "angle": 20,
+   "roll": -10,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      -2.4,
+      -1.3
+     ],
+     "face": 30,
+     "pose": "stand",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "regeln": 1,
+   "regelnAt": 0.15,
+   "lines": [
+    {
+     "who": "lara",
+     "text": "Papa, Mama und ich. Drei.",
+     "tone": "[quiet, shaking]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "era": 1974,
+   "cam": "tief",
+   "focus": "larakind",
+   "chars": [
+    {
+     "who": "larakind",
+     "pos": [
+      -0.4,
+      0.8
+     ],
+     "face": 170,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "room"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Zehn Jahre früher. Dieselbe Hütte.",
+     "tone": "[slow, eerie]",
+     "gap": 0.05
+    }
+   ],
+   "angle": 170,
+   "dist": 2.6,
+   "push": 0.5,
+   "h": 0.15
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "era": 1974,
+   "cam": "close",
+   "focus": "tim",
+   "angle": -10,
+   "chars": [
+    {
+     "who": "tim",
+     "pos": [
+      1.0,
+      1.6
+     ],
+     "face": -20,
+     "pose": "stand"
+    },
+    {
+     "who": "larakind",
+     "pos": [
+      -0.4,
+      0.8
+     ],
+     "face": 20,
+     "pose": "stand"
+    }
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "lara",
+     "text": "In der zweiten Nacht saß ein Junge an unserem Tisch.",
+     "tone": "[whispering, haunted]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "era": 1974,
+   "cam": "close",
+   "focus": "tim",
+   "angle": -40,
+   "chars": [
+    {
+     "who": "tim",
+     "pos": [
+      1.0,
+      1.6
+     ],
+     "face": -20,
+     "pose": "stand"
+    },
+    {
+     "who": "larakind",
+     "pos": [
+      -0.4,
+      0.8
+     ],
+     "face": 20,
+     "pose": "stand"
+    }
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "lara",
+     "text": "Grüne Jacke. Er hat mich angelächelt.",
+     "tone": "[whispering, haunted]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "era": 1974,
+   "cam": "extreme",
+   "focus": "larakind",
+   "angle": 170,
+   "chars": [
+    {
+     "who": "larakind",
+     "pos": [
+      -0.4,
+      0.8
+     ],
+     "face": 170,
+     "pose": "down",
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "lara",
+     "text": "Er hat gesagt: Wenn du mich mitnimmst, darf Mama bleiben.",
+     "tone": "[crying, whispering]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "extreme",
+   "focus": "lara",
+   "angle": 40,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      -2.4,
+      -1.3
+     ],
+     "face": 40,
+     "pose": "down",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "hit"
+   ],
+   "min": 1.3,
+   "lines": [
+    {
+     "who": "lara",
+     "text": "Und ich hab ja gesagt.",
+     "tone": "[barely audible, broken]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "mia",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "mia",
+     "pos": [
+      0.4,
+      1.0
+     ],
+     "face": -40,
+     "pose": "stand",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "lines": [
+    {
+     "who": "mia",
+     "text": "Lara … Tim trägt eine grüne Jacke.",
+     "tone": "[slowly realizing, terrified]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "tief",
+   "focus": "lara",
+   "angle": 60,
+   "dist": 2.6,
+   "push": 0.5,
+   "h": 0.15,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      -2.4,
+      -1.3
+     ],
+     "face": 60,
+     "pose": "stand",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "lines": [
+    {
+     "who": "lara",
+     "text": "Seit dieser Nacht hab ich einen kleinen Bruder.",
+     "tone": "[whispering, desperate]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "extreme",
+   "focus": "lara",
+   "angle": 75,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      -2.4,
+      -1.3
+     ],
+     "face": 60,
+     "pose": "stand",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "lines": [
+    {
+     "who": "lara",
+     "text": "Und alle tun so, als wäre er immer da gewesen.",
+     "tone": "[whispering, desperate]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "jonas",
+   "angle": 200,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.6,
+      0.4
+     ],
+     "face": 200,
+     "pose": "look",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "jonas",
+     "text": "Wo ist Tim jetzt?",
+     "tone": "[whispering]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "mia",
+   "chars": [
+    {
+     "who": "mia",
+     "pos": [
+      0.4,
+      1.0
+     ],
+     "face": 10,
+     "pose": "look",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Niemand hat ihn heute gesehen.",
+     "tone": "[slow, ominous]",
+     "gap": 0.05
+    }
+   ],
+   "angle": 20
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "tisch",
+   "angle": 30,
+   "key": 1.2,
+   "pop": {
+    "text": "6",
+    "at": 0.6
+   },
+   "sfx": [
+    "hum",
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Aber auf dem Tisch stehen sechs Teller.",
+     "tone": "[slow, ominous]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "tim",
+   "chars": [
+    {
+     "who": "tim",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "scared": false
+    }
+   ],
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "who": "tim",
+     "text": "Du hast es ihnen gesagt, Lara.",
+     "tone": "[soft, disappointed, childlike]",
+     "gap": 0.05
+    }
+   ],
+   "angle": -20
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.5,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "tim",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "tim",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "scared": false
+    }
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "lines": [
+    {
+     "who": "tim",
+     "text": "Jetzt muss ich mir eine neue Schwester suchen.",
+     "tone": "[sweet, slow, creepy whisper]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "set": "leere",
+   "black": true,
+   "title": "WEISSE STILLE",
+   "sub": "FOLGE 11 – MORGEN",
+   "cut": "hard",
+   "pre": 0.1,
+   "post": 0.1,
+   "min": 1.8,
+   "sfx": []
+  }
+ ]
+}
