@@ -341,65 +341,45 @@
    "post": 0.12,
    "premise": false,
    "set": "aussen",
-   "cam": "high",
-   "focus": "gruppe",
-   "angle": 180,
+   "cam": "creep",
+   "focus": "huette",
+   "angle": 0,
    "chars": [
     {
      "who": "m74a",
      "pos": [
-      -0.9,
-      1.0
+      -1.2,
+      -1.5
      ],
      "face": 180,
-     "pose": "walk",
-     "move": [
-      0,
-      -2.4
-     ],
-     "scared": false
+     "pose": "stand"
     },
     {
      "who": "m74b",
      "pos": [
-      0.1,
-      1.4
+      -0.4,
+      -1.7
      ],
      "face": 180,
-     "pose": "walk",
-     "move": [
-      0,
-      -2.4
-     ],
-     "scared": false
+     "pose": "stand"
     },
     {
      "who": "m74c",
      "pos": [
-      1.0,
-      1.1
+      0.4,
+      -1.5
      ],
      "face": 180,
-     "pose": "walk",
-     "move": [
-      0,
-      -2.4
-     ],
-     "scared": false
+     "pose": "stand"
     },
     {
      "who": "m74d",
      "pos": [
-      -0.4,
-      2.0
+      1.2,
+      -1.7
      ],
      "face": 180,
-     "pose": "walk",
-     "move": [
-      0,
-      -2.4
-     ],
-     "scared": false
+     "pose": "stand"
     }
    ],
    "sfx": [
@@ -415,7 +395,9 @@
     }
    ],
    "punch": true,
-   "era": 1974
+   "era": 1974,
+   "d0": 12,
+   "d1": 7
   },
   {
    "cut": "hard",
