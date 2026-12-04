@@ -1,0 +1,1100 @@
+{
+ "nr": 11,
+ "titel": "1974",
+ "look2": true,
+ "hud": {
+  "uebrig": "4/5",
+  "praemisse": "Fünf Freunde. Eingeschneit. Ein Sechster ist bei ihnen. Wer gezählt wird, verschwindet.",
+  "regeln": [
+   "Zähl dich nicht",
+   "Dreh dich nicht um",
+   "Mach nicht auf"
+  ]
+ },
+ "shots": [
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "sechster",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "sechster",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stare"
+    }
+   ],
+   "sfx": [
+    "hit",
+    "room"
+   ],
+   "hook": "So fing alles an.",
+   "min": 1.5,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "So fing alles an.",
+     "tone": "[harsh whisper]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 0,
+   "set": "aussen",
+   "cam": "frosch",
+   "focus": "gruppe",
+   "angle": 180,
+   "dist": 3.8,
+   "chars": [
+    {
+     "who": "m74a",
+     "pos": [
+      -0.9,
+      1.0
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74b",
+     "pos": [
+      0.1,
+      1.4
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74c",
+     "pos": [
+      1.0,
+      1.1
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74d",
+     "pos": [
+      -0.4,
+      2.0
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "min": 1.3,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Fünf Freunde.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 1,
+   "set": "aussen",
+   "cam": "high",
+   "focus": "gruppe",
+   "angle": 180,
+   "chars": [
+    {
+     "who": "m74a",
+     "pos": [
+      -0.9,
+      1.0
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74b",
+     "pos": [
+      0.1,
+      1.4
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74c",
+     "pos": [
+      1.0,
+      1.1
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74d",
+     "pos": [
+      -0.4,
+      2.0
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "min": 1.3,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Eingeschneit.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 2,
+   "set": "aussen",
+   "cam": "track",
+   "focus": "gruppe",
+   "angle": 270,
+   "dist": 4.2,
+   "travel": 0.6,
+   "h": 0.3,
+   "chars": [
+    {
+     "who": "m74a",
+     "pos": [
+      -0.9,
+      1.0
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74b",
+     "pos": [
+      0.1,
+      1.4
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74c",
+     "pos": [
+      1.0,
+      1.1
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74d",
+     "pos": [
+      -0.4,
+      2.0
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "min": 1.6,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Ein Sechster ist bei ihnen.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 3,
+   "set": "huette",
+   "cam": "extreme",
+   "focus": "m74e",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "m74e",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "room",
+    "heartbeat"
+   ],
+   "era": 1974,
+   "min": 1.6,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Wer gezählt wird, verschwindet.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "aussen",
+   "cam": "high",
+   "focus": "gruppe",
+   "angle": 180,
+   "chars": [
+    {
+     "who": "m74a",
+     "pos": [
+      -0.9,
+      1.0
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74b",
+     "pos": [
+      0.1,
+      1.4
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74c",
+     "pos": [
+      1.0,
+      1.1
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    },
+    {
+     "who": "m74d",
+     "pos": [
+      -0.4,
+      2.0
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.4
+     ],
+     "scared": false
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "1974. Fünf Freunde erreichen die Hütte.",
+     "tone": "[whispering, ominous]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true,
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "wirt",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "wirt",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "lines": [
+    {
+     "who": "wirt",
+     "text": "Setzt euch. Und hört gut zu.",
+     "tone": "[old man, gravelly, serious]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "ots",
+   "over": "m74a",
+   "focus": "wirt",
+   "side": 1,
+   "chars": [
+    {
+     "who": "m74a",
+     "pos": [
+      1.3,
+      3.2
+     ],
+     "face": 160,
+     "pose": "stand",
+     "warm": true
+    },
+    {
+     "who": "wirt",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "lines": [
+    {
+     "who": "wirt",
+     "text": "Hier oben gibt es eine Regel.",
+     "tone": "[old man, gravelly, serious]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "extreme",
+   "focus": "wirt",
+   "angle": -10,
+   "chars": [
+    {
+     "who": "wirt",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "wirt",
+     "text": "Wenn der Sturm kommt, kommt einer dazu.",
+     "tone": "[old man, whispering]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true,
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "dutch",
+   "focus": "wirt",
+   "angle": -30,
+   "roll": -10,
+   "chars": [
+    {
+     "who": "wirt",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "warm": true
+    }
+   ],
+   "regeln": 1,
+   "regelnAt": 0.15,
+   "sfx": [
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "wirt",
+     "text": "Zählt euch niemals laut.",
+     "tone": "[old man, whispering]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "m74e",
+   "angle": -40,
+   "chars": [
+    {
+     "who": "m74e",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Uwe lacht. Und zählt.",
+     "tone": "[slow, ominous]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "m74e",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "m74e",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "count",
+     "warm": true
+    }
+   ],
+   "pop": {
+    "text": "5",
+    "at": 0.8
+   },
+   "sfx": [
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Eins. Zwei. Drei. Vier. Fünf.",
+     "tone": "[slow, ominous]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "extreme",
+   "focus": "sechster",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "sechster",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stare"
+    }
+   ],
+   "sfx": [
+    "hit"
+   ],
+   "min": 1.5,
+   "lines": [
+    {
+     "who": "sechster",
+     "text": "Sechs.",
+     "tone": "[deep, slow whisper]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "track",
+   "focus": "gruppe",
+   "angle": 70,
+   "dist": 3.6,
+   "travel": 0.8,
+   "chars": [
+    {
+     "who": "m74b",
+     "pos": [
+      1.4,
+      1.3
+     ],
+     "face": -30,
+     "pose": "stand"
+    },
+    {
+     "who": "m74c",
+     "pos": [
+      2.2,
+      1.6
+     ],
+     "face": -40,
+     "pose": "stand"
+    },
+    {
+     "who": "m74d",
+     "pos": [
+      1.0,
+      2.3
+     ],
+     "face": -20,
+     "pose": "stand"
+    },
+    {
+     "who": "m74e",
+     "pos": [
+      1.8,
+      2.4
+     ],
+     "face": -20,
+     "pose": "count"
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Am nächsten Morgen fehlt Martin.",
+     "tone": "[slow, chilling]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "wirt",
+   "angle": -30,
+   "chars": [
+    {
+     "who": "wirt",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Niemand erinnert sich an ihn. Nur der Wirt.",
+     "tone": "[slow, chilling]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true,
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "extreme",
+   "focus": "wirt",
+   "angle": -15,
+   "chars": [
+    {
+     "who": "wirt",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "lines": [
+    {
+     "who": "wirt",
+     "text": "Der Berg nimmt einen. Und schickt einen zurück, der nie da war.",
+     "tone": "[old man, whispering, sad]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true,
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "creep",
+   "focus": "m74e",
+   "angle": -20,
+   "d0": 5,
+   "d1": 2.4,
+   "chars": [
+    {
+     "who": "m74e",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "down",
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "room"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Jede Nacht einer weniger. Bis nur noch Uwe übrig ist.",
+     "tone": "[slow, whispering]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true,
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "m74e",
+   "angle": -35,
+   "chars": [
+    {
+     "who": "m74e",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "down",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Er schreibt drei Worte ins Buch: Zählt euch nicht.",
+     "tone": "[very slow]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true,
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "extreme",
+   "focus": "m74e",
+   "angle": -10,
+   "chars": [
+    {
+     "who": "m74e",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Dann setzt er die Kapuze auf.",
+     "tone": "[very slow]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "sechster",
+   "angle": -25,
+   "chars": [
+    {
+     "who": "sechster",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stare"
+    }
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Und sein Gesicht … wird weiß wie Schnee.",
+     "tone": "[slow, chilling whisper]",
+     "gap": 0.05
+    }
+   ],
+   "era": 1974
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "jonas",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "fear",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "jonas",
+     "text": "Der Sechste … war mal einer von ihnen.",
+     "tone": "[horrified whisper]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "close",
+   "focus": "mia",
+   "angle": -30,
+   "chars": [
+    {
+     "who": "mia",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stand",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "mia",
+     "text": "Und wer verschwindet … wird der Nächste.",
+     "tone": "[realizing, crying]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "huette",
+   "cam": "creep",
+   "focus": "sechster",
+   "angle": -20,
+   "d0": 6,
+   "d1": 2.6,
+   "chars": [
+    {
+     "who": "sechster",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "point"
+    }
+   ],
+   "sfx": [
+    "riser",
+    "wind"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Da steht wieder jemand. Und er winkt. So wie Ben immer gewinkt hat.",
+     "tone": "[slow, chilling]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.5,
+   "premise": false,
+   "set": "huette",
+   "cam": "extreme",
+   "focus": "sechster",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "sechster",
+     "pos": [
+      1.6,
+      1.8
+     ],
+     "face": -20,
+     "pose": "stare"
+    }
+   ],
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "who": "ben",
+     "text": "Ich bin jetzt der Sechste, Jonas. Und morgen … holen wir dich.",
+     "tone": "[deep, slow, whispering, sad]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "set": "leere",
+   "black": true,
+   "title": "WEISSE STILLE",
+   "sub": "FOLGE 12 – MORGEN",
+   "cut": "hard",
+   "pre": 0.1,
+   "post": 0.1,
+   "min": 1.8,
+   "sfx": []
+  }
+ ]
+}

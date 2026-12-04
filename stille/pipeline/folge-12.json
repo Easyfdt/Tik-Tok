@@ -1,0 +1,1092 @@
+{
+ "nr": 12,
+ "titel": "Der Gipfel",
+ "look2": true,
+ "hud": {
+  "uebrig": "3/5",
+  "praemisse": "Fünf Freunde. Eingeschneit. Ein Sechster ist bei ihnen. Wer gezählt wird, verschwindet.",
+  "regeln": [
+   "Zähl dich nicht",
+   "Dreh dich nicht um",
+   "Mach nicht auf"
+  ]
+ },
+ "shots": [
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "extreme",
+   "focus": "sechster",
+   "angle": 0,
+   "chars": [
+    {
+     "who": "sechster",
+     "pos": [
+      0,
+      -1
+     ],
+     "face": 0,
+     "pose": "stare",
+     "hollow": 0.85
+    }
+   ],
+   "key": 0.7,
+   "rim": 6,
+   "fill": 0,
+   "sfx": [
+    "hit",
+    "wind"
+   ],
+   "hook": "Ganz oben ist Netz.",
+   "min": 1.5,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Ganz oben ist Netz.",
+     "tone": "[harsh whisper]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 0,
+   "set": "gipfel",
+   "cam": "frosch",
+   "focus": "gruppe",
+   "angle": 0,
+   "dist": 3.8,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.45,
+      -0.6
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.5,
+      -0.9
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    },
+    {
+     "who": "lara",
+     "pos": [
+      -0.3,
+      -1.8
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "min": 1.3,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Fünf Freunde.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 1,
+   "set": "gipfel",
+   "cam": "high",
+   "focus": "gruppe",
+   "angle": 0,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.45,
+      -0.6
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.5,
+      -0.9
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    },
+    {
+     "who": "lara",
+     "pos": [
+      -0.3,
+      -1.8
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "min": 1.3,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Eingeschneit.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 2,
+   "set": "gipfel",
+   "cam": "track",
+   "focus": "gruppe",
+   "angle": 90,
+   "dist": 4.2,
+   "travel": 0.6,
+   "h": 0.3,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.45,
+      -0.6
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.5,
+      -0.9
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    },
+    {
+     "who": "lara",
+     "pos": [
+      -0.3,
+      -1.8
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "min": 1.6,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Ein Sechster ist bei ihnen.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": 3,
+   "set": "gipfel",
+   "cam": "extreme",
+   "focus": "lara",
+   "angle": -15,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      0,
+      0
+     ],
+     "face": 0,
+     "pose": "stand",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "heartbeat"
+   ],
+   "min": 1.6,
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Wer gezählt wird, verschwindet.",
+     "tone": "[low, tense, clear]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "tief",
+   "focus": "gruppe",
+   "dist": 3.8,
+   "push": 0.9,
+   "h": 0.15,
+   "arc": 0.5,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.45,
+      -0.6
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.5,
+      -0.9
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    },
+    {
+     "who": "lara",
+     "pos": [
+      -0.3,
+      -1.8
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Auf dem Gipfel steht ein alter Funkmast.",
+     "tone": "[whispering, ominous]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "track",
+   "focus": "gruppe",
+   "angle": 90,
+   "dist": 4.2,
+   "travel": 0.6,
+   "h": 0.3,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.45,
+      -0.6
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.5,
+      -0.9
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    },
+    {
+     "who": "lara",
+     "pos": [
+      -0.3,
+      -1.8
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Die letzte Chance, Hilfe zu rufen.",
+     "tone": "[whispering, ominous]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "frosch",
+   "focus": "jonas",
+   "dist": 2.6,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      0,
+      0
+     ],
+     "face": 0,
+     "pose": "stand",
+     "lamp": true,
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "lines": [
+    {
+     "who": "jonas",
+     "text": "Weiter! Nicht stehen bleiben!",
+     "tone": "[shouting over wind]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "close",
+   "focus": "lara",
+   "angle": 20,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      0,
+      0
+     ],
+     "face": 20,
+     "pose": "look",
+     "scared": true,
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "lines": [
+    {
+     "who": "lara",
+     "text": "Wo ist Tim? Er war doch gerade noch hinter mir.",
+     "tone": "[panicked, out of breath]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "high",
+   "focus": "gruppe",
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.45,
+      -0.6
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.5,
+      -0.9
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    },
+    {
+     "who": "lara",
+     "pos": [
+      -0.3,
+      -1.8
+     ],
+     "face": 0,
+     "pose": "walk",
+     "move": [
+      0,
+      2.4
+     ],
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Hinter ihnen im Schnee: drei Spuren.",
+     "tone": "[slow, chilling]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "close",
+   "focus": "mia",
+   "angle": -15,
+   "chars": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      0
+     ],
+     "face": 0,
+     "pose": "fear",
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Und eine vierte. Kleiner. Die rückwärts läuft.",
+     "tone": "[slow, chilling]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "ots",
+   "over": "mia",
+   "focus": "jonas",
+   "dist": 2.4,
+   "push": 0.35,
+   "arc": 0.25,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      0,
+      -0.7
+     ],
+     "face": 30,
+     "pose": "point",
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.9,
+      0.9
+     ],
+     "face": 210,
+     "pose": "stand",
+     "warm": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "static"
+   ],
+   "lines": [
+    {
+     "who": "jonas",
+     "text": "Hallo? Hier sind vier Jugendliche! Wir brauchen Hilfe!",
+     "tone": "[shouting into radio, desperate]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "extreme",
+   "focus": "jonas",
+   "angle": 10,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      0,
+      0
+     ],
+     "face": 0,
+     "pose": "stand",
+     "lamp": true,
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "static"
+   ],
+   "lines": [
+    {
+     "who": "wirt",
+     "text": "Bergwacht hier. Wie viele seid ihr?",
+     "tone": "[calm, radio voice]",
+     "gap": 0.05,
+     "radio": true
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "close",
+   "focus": "jonas",
+   "angle": -20,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      0,
+      0
+     ],
+     "face": 0,
+     "pose": "stand",
+     "lamp": true,
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "lines": [
+    {
+     "who": "jonas",
+     "text": "Vier. Wir sind vier.",
+     "tone": "[out of breath]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "dutch",
+   "focus": "jonas",
+   "angle": 25,
+   "roll": -10,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      0,
+      0
+     ],
+     "face": 10,
+     "pose": "fear",
+     "lamp": true,
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "static",
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "wirt",
+     "text": "Nein. Auf dem Bild seid ihr sechs.",
+     "tone": "[slow, confused, radio voice]",
+     "gap": 0.05,
+     "radio": true
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "extreme",
+   "focus": "mia",
+   "angle": -15,
+   "chars": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      0
+     ],
+     "face": 0,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "regeln": 1,
+   "regelnAt": 0.2,
+   "sfx": [
+    "static",
+    "heartbeat"
+   ],
+   "lines": [
+    {
+     "who": "wirt",
+     "text": "Zwei stehen direkt hinter euch.",
+     "tone": "[slow, confused, radio voice]",
+     "gap": 0.05,
+     "radio": true
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "frosch",
+   "focus": "gruppe",
+   "angle": 180,
+   "dist": 3.4,
+   "chars": [
+    {
+     "who": "jonas",
+     "pos": [
+      -0.45,
+      -0.6
+     ],
+     "face": 180,
+     "pose": "fear",
+     "lamp": true,
+     "scared": true
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.5,
+      -0.9
+     ],
+     "face": 180,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "lara",
+     "pos": [
+      -0.3,
+      -1.8
+     ],
+     "face": 180,
+     "pose": "fear",
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Langsam drehen sie sich um.",
+     "tone": "[very slow, whispering]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "creep",
+   "focus": "kreuz",
+   "angle": 0,
+   "d0": 9,
+   "d1": 5,
+   "chars": [
+    {
+     "who": "tim",
+     "pos": [
+      -0.6,
+      -2.4
+     ],
+     "face": 0,
+     "pose": "stare"
+    },
+    {
+     "who": "sechster",
+     "pos": [
+      0.6,
+      -2.5
+     ],
+     "face": 0,
+     "pose": "stare"
+    }
+   ],
+   "sfx": [
+    "riser",
+    "wind"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Am Gipfelkreuz: Tim. Und neben ihm … Ben.",
+     "tone": "[slow, chilling whisper]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "ots",
+   "over": "lara",
+   "focus": "tim",
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      -0.4,
+      0.6
+     ],
+     "face": 180,
+     "pose": "stand",
+     "warm": true
+    },
+    {
+     "who": "tim",
+     "pos": [
+      -0.6,
+      -2.4
+     ],
+     "face": 0,
+     "pose": "stare"
+    }
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "lines": [
+    {
+     "who": "lara",
+     "text": "Tim … komm her. Bitte.",
+     "tone": "[crying, whispering]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "close",
+   "focus": "tim",
+   "angle": 0,
+   "chars": [
+    {
+     "who": "tim",
+     "pos": [
+      -0.6,
+      -2.4
+     ],
+     "face": 0,
+     "pose": "stare"
+    }
+   ],
+   "sfx": [
+    "hum"
+   ],
+   "lines": [
+    {
+     "who": "tim",
+     "text": "Ich war nie dein Bruder, Lara.",
+     "tone": "[sweet, cold, childlike whisper]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "extreme",
+   "focus": "tim",
+   "angle": 10,
+   "chars": [
+    {
+     "who": "tim",
+     "pos": [
+      -0.6,
+      -2.4
+     ],
+     "face": 0,
+     "pose": "stare"
+    }
+   ],
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "who": "tim",
+     "text": "Ich war immer der Fünfte.",
+     "tone": "[sweet, cold, childlike whisper]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.12,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "track",
+   "focus": "lara",
+   "angle": 90,
+   "dist": 4.0,
+   "travel": 0.8,
+   "h": 0.3,
+   "chars": [
+    {
+     "who": "lara",
+     "pos": [
+      -0.4,
+      0.6
+     ],
+     "face": 180,
+     "pose": "walk",
+     "move": [
+      0,
+      -2.0
+     ]
+    }
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Der Sturm verschluckt die beiden. Und mit ihnen … Lara.",
+     "tone": "[slow, ominous]",
+     "gap": 0.05
+    }
+   ],
+   "punch": true
+  },
+  {
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.5,
+   "premise": false,
+   "set": "gipfel",
+   "cam": "dutch",
+   "focus": "mia",
+   "angle": -25,
+   "roll": 12,
+   "chars": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      0
+     ],
+     "face": 0,
+     "pose": "fear",
+     "scared": true
+    }
+   ],
+   "sfx": [
+    "wind",
+    "hit"
+   ],
+   "lines": [
+    {
+     "who": "mia",
+     "text": "Lara! LARA!",
+     "tone": "[screaming]",
+     "gap": 0.05
+    }
+   ]
+  },
+  {
+   "set": "leere",
+   "black": true,
+   "title": "WEISSE STILLE",
+   "sub": "FOLGE 13 – MORGEN",
+   "cut": "hard",
+   "pre": 0.1,
+   "post": 0.1,
+   "min": 1.8,
+   "sfx": []
+  }
+ ]
+}
