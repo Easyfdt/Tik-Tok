@@ -1,0 +1,1169 @@
+{
+ "nr": 35,
+ "titel": "Der Junge im Nebel",
+ "look2": true,
+ "hud": {},
+ "serieName": "WENN DAS LICHT STIRBT",
+ "anzeige": "4",
+ "shots": [
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.1,
+   "post": 0.25,
+   "min": 2.8,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "ort",
+   "camPos": [
+    0.2,
+    1.5,
+    -41.5
+   ],
+   "camTo": [
+    0.3,
+    1.45,
+    -44.0
+   ],
+   "look": [
+    0.6,
+    1.1,
+    -54
+   ],
+   "fov": 44,
+   "chars": [
+    {
+     "who": "finn",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 180,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "text": "Finn? … Finn!",
+     "tone": "[distant, worried, calling out]"
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "ort",
+   "camPos": [
+    4.5,
+    1.9,
+    -60.0
+   ],
+   "camTo": [
+    4.2,
+    1.85,
+    -59.4
+   ],
+   "look": [
+    -1.2,
+    1.2,
+    -50.0
+   ],
+   "fov": 44,
+   "lin": true,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -5.1,
+      -43.9
+     ],
+     "face": 149,
+     "pose": "walk",
+     "move": [
+      4.2,
+      -7.1
+     ]
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -5.9,
+      -43.1
+     ],
+     "face": 149,
+     "pose": "walk",
+     "move": [
+      4.2,
+      -7.1
+     ]
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -6.1,
+      -44.7
+     ],
+     "face": 149,
+     "pose": "walk",
+     "move": [
+      4.2,
+      -7.1
+     ]
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      -6.7,
+      -43.7
+     ],
+     "face": 149,
+     "pose": "walk",
+     "move": [
+      4.2,
+      -7.1
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Die Nacht ist vorbei. Doch Finn … ist draußen geblieben.",
+     "tone": "[slow, dark, ominous]"
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "sabine",
+   "camPos": [
+    -0.2,
+    1.66,
+    -54.6
+   ],
+   "camTo": [
+    -0.15,
+    1.64,
+    -54.2
+   ],
+   "look": [
+    -0.6,
+    1.55,
+    -51.6
+   ],
+   "fov": 42,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -0.6,
+      -51.6
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "finn",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 180,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "text": "Finn! Finn, mein Schatz, komm her!",
+     "tone": "[desperate, shouting, close to tears]"
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 2.2,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "ort",
+   "camPos": [
+    1.1,
+    1.3,
+    -56.4
+   ],
+   "camTo": [
+    1.0,
+    1.3,
+    -55.9
+   ],
+   "look": [
+    0.6,
+    1.05,
+    -53.5
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "finn",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 180,
+     "pose": "stare",
+     "noBlink": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -0.6,
+      -51.6
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "mara",
+   "camPos": [
+    -1.0,
+    1.5,
+    -53.0
+   ],
+   "camTo": [
+    -1.1,
+    1.48,
+    -52.6
+   ],
+   "look": [
+    -1.6,
+    1.4,
+    -50.4
+   ],
+   "fov": 42,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -0.6,
+      -51.6
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 180,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Warum antwortet er nicht?! Finn, hörst du mich?!",
+     "tone": "[panicked, shouting]"
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "leon",
+   "camPos": [
+    1.6,
+    1.62,
+    -54.8
+   ],
+   "camTo": [
+    1.55,
+    1.6,
+    -54.4
+   ],
+   "look": [
+    1.8,
+    1.6,
+    -52.2
+   ],
+   "fov": 42,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -0.6,
+      -51.6
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 180,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "leon",
+     "text": "Finn! Wach auf! Was ist passiert?",
+     "tone": "[urgent, scared]"
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "ort",
+   "camPos": [
+    0.9,
+    1.45,
+    -50.7
+   ],
+   "camTo": [
+    0.8,
+    1.42,
+    -51.2
+   ],
+   "look": [
+    0.6,
+    1.05,
+    -53.5
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -1.1,
+      -51.8
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 0,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "finn2",
+     "text": "Es hat mich gefragt, wen ich am meisten liebe … und dann war alles dunkel.",
+     "tone": "[quiet, cold, monotone, eerie]"
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 2.0,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "sabine",
+   "camPos": [
+    -0.8,
+    1.62,
+    -53.6
+   ],
+   "camTo": [
+    -0.85,
+    1.6,
+    -53.2
+   ],
+   "look": [
+    -1.1,
+    1.55,
+    -51.8
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -1.1,
+      -51.8
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 0,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "marta",
+   "camPos": [
+    1.95,
+    1.63,
+    -56.5
+   ],
+   "camTo": [
+    2.25,
+    1.62,
+    -56.65
+   ],
+   "look": [
+    4.6,
+    1.16,
+    -57.6
+   ],
+   "fov": 46,
+   "chars": [
+    {
+     "who": "marta",
+     "pos": [
+      4.6,
+      -57.6
+     ],
+     "face": -100,
+     "pose": "stand"
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.1,
+      -51.8
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 0,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "marta",
+     "text": "Wenn sie einen einmal berühren … bleibt immer ein Teil von ihnen zurück.",
+     "tone": "[old woman, slow, grave, quiet]"
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 2.2,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "thomas",
+   "camPos": [
+    0.45,
+    1.82,
+    -52.4
+   ],
+   "camTo": [
+    0.44,
+    1.8,
+    -52.0
+   ],
+   "look": [
+    0.4,
+    1.75,
+    -50.0
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -1.1,
+      -51.8
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "down",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 0,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "ort",
+   "camPos": [
+    0.55,
+    1.42,
+    -51.3
+   ],
+   "camTo": [
+    0.58,
+    1.38,
+    -52.0
+   ],
+   "look": [
+    0.6,
+    1.05,
+    -53.5
+   ],
+   "fov": 36,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -1.1,
+      -51.8
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 0,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "finn2",
+     "text": "Papa … du hättest uns nie hierherbringen dürfen.",
+     "tone": "[cold, flat, quiet, unsettling]"
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 2.0,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "thomas",
+   "camPos": [
+    0.5,
+    1.8,
+    -52.1
+   ],
+   "camTo": [
+    0.48,
+    1.79,
+    -51.7
+   ],
+   "look": [
+    0.4,
+    1.75,
+    -50.0
+   ],
+   "fov": 38,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -1.1,
+      -51.8
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 0,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.35,
+   "post": 0.9,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "ort",
+   "camPos": [
+    1.2,
+    2.0,
+    -58.5
+   ],
+   "camTo": [
+    1.3,
+    2.2,
+    -60.5
+   ],
+   "look": [
+    0.4,
+    1.2,
+    -52
+   ],
+   "fov": 44,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -1.1,
+      -51.8
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 0,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Ist Finn noch er selbst? Ja … oder nein?",
+     "tone": "[slow, low, serious]"
+    }
+   ]
+  }
+ ]
+}
