@@ -112,7 +112,12 @@
     }
    ],
    "fogD": 0.085,
-   "fogCol": 3820646
+   "fogCol": 3820646,
+   "lookTo": [
+    8,
+    1.8,
+    3.6
+   ]
   },
   {
    "set": "landstrasse",
@@ -188,14 +193,14 @@
    "min": 2.4,
    "focus": "finn",
    "camPos": [
-    -0.62,
-    1.05,
-    0.68
+    -0.6,
+    1.06,
+    0.66
    ],
    "camTo": [
-    -0.64,
-    1.03,
-    0.76
+    -0.69,
+    1.0,
+    0.98
    ],
    "look": [
     -0.77,
@@ -229,7 +234,8 @@
       1.75
      ],
      "face": 180,
-     "pose": "sit"
+     "pose": "look",
+     "sit": true
     },
     {
      "who": "leo",
@@ -284,14 +290,14 @@
    "min": 2.4,
    "focus": "thomas",
    "camPos": [
-    -0.65,
-    1.5,
-    -2.75
+    -0.6,
+    1.52,
+    -2.8
    ],
    "camTo": [
-    -0.7,
-    1.48,
-    -2.55
+    -0.74,
+    1.42,
+    -2.15
    ],
    "look": [
     -0.77,
@@ -308,7 +314,8 @@
       0.0
      ],
      "face": 180,
-     "pose": "sit"
+     "pose": "sit",
+     "tilt": -6
     },
     {
      "who": "sabine",
@@ -363,7 +370,12 @@
      "tone": "[calm, trying to sound reassuring]"
     }
    ],
-   "wiper": false
+   "wiper": false,
+   "lookTo": [
+    -0.8,
+    1.3,
+    0
+   ]
   },
   {
    "set": "auto",
@@ -382,14 +394,14 @@
    "min": 2.4,
    "focus": "sabine",
    "camPos": [
-    -0.25,
-    1.62,
-    -1.35
+    -0.3,
+    1.64,
+    -1.38
    ],
    "camTo": [
-    -0.22,
-    1.6,
-    -1.22
+    0.02,
+    1.58,
+    -1.12
    ],
    "look": [
     0.77,
@@ -414,7 +426,10 @@
       0.0
      ],
      "face": 230,
-     "pose": "sit"
+     "pose": "sit",
+     "tilt": 8,
+     "scared": true,
+     "noBlink": true
     },
     {
      "who": "finn",
@@ -566,14 +581,14 @@
    "min": 2.4,
    "focus": "leon",
    "camPos": [
-    -0.6,
-    1.36,
-    2.52
+    -0.58,
+    1.38,
+    2.5
    ],
    "camTo": [
-    -0.62,
-    1.35,
-    2.58
+    -0.67,
+    1.32,
+    2.78
    ],
    "look": [
     -0.77,
@@ -626,8 +641,10 @@
       3.5
      ],
      "face": 180,
-     "pose": "sit",
-     "noBlink": true
+     "pose": "point",
+     "noBlink": true,
+     "sit": true,
+     "scared": true
     },
     {
      "who": "mara",
@@ -716,14 +733,14 @@
    "min": 2.4,
    "focus": "thomas",
    "camPos": [
-    -0.35,
-    1.55,
-    -3.0
+    -0.32,
+    1.56,
+    -3.05
    ],
    "camTo": [
-    -0.4,
-    1.52,
-    -2.8
+    -0.46,
+    1.45,
+    -2.3
    ],
    "look": [
     -0.77,
@@ -751,7 +768,9 @@
       0.0
      ],
      "face": 180,
-     "pose": "sit"
+     "pose": "sit",
+     "scared": true,
+     "headY": -25
     },
     {
      "who": "finn",
@@ -875,14 +894,14 @@
    "min": 2.4,
    "focus": "mara",
    "camPos": [
-    0.66,
-    1.55,
-    4.85
+    0.64,
+    1.56,
+    4.88
    ],
    "camTo": [
-    0.68,
-    1.52,
-    4.72
+    0.71,
+    1.46,
+    4.45
    ],
    "look": [
     0.77,
@@ -944,9 +963,10 @@
       3.5
      ],
      "face": 0,
-     "pose": "sit",
+     "pose": "fear",
      "scared": true,
-     "y": 0.25
+     "y": 0.25,
+     "sit": true
     }
    ],
    "lines": [
@@ -1061,7 +1081,7 @@
    "set": "landstrasse",
    "cut": "hard",
    "pre": 0.15,
-   "post": 0.25,
+   "post": 0.9,
    "min": 2.4,
    "focus": "marta",
    "camPos": [
@@ -1070,13 +1090,13 @@
     -52.6
    ],
    "camTo": [
-    2.2,
-    1.6,
-    -53.3
+    2.55,
+    1.56,
+    -54.1
    ],
    "look": [
-    5.4,
-    1.45,
+    5.3,
+    1.5,
     -58
    ],
    "car": {
@@ -1104,8 +1124,8 @@
    "sfx": [
     "rain"
    ],
-   "key": 0.6,
-   "rim": 2,
+   "key": 0.3,
+   "rim": 2.5,
    "fogD": 0.035,
    "lines": [
     {
@@ -1113,7 +1133,15 @@
      "text": "Wenn die Lichter ausgehen, darf niemand mehr draußen sein.",
      "tone": "[calm, cold, quiet]"
     }
-   ]
+   ],
+   "lampsDim": 0.45,
+   "door": {
+    "glow": 1.5,
+    "riseDur": 1.6,
+    "closeAt": 2.4,
+    "closeDur": 1.8
+   },
+   "exp": 0.8
   },
   {
    "set": "landstrasse",
@@ -1156,7 +1184,13 @@
    "key": 0,
    "rim": 0.5,
    "fogD": 0.035,
-   "lines": []
+   "lines": [],
+   "lampsFrom": 0.45,
+   "door": {
+    "glow": 1,
+    "closeAt": -10,
+    "closeDur": 0.01
+   }
   },
   {
    "set": "landstrasse",
@@ -1221,7 +1255,12 @@
      "text": "Und … hast du ihn im ersten Bild schon gesehen?",
      "tone": "[quiet, mysterious]"
     }
-   ]
+   ],
+   "door": {
+    "glow": 1,
+    "closeAt": -10,
+    "closeDur": 0.01
+   }
   }
  ],
  "serieName": "WENN DAS LICHT STIRBT",

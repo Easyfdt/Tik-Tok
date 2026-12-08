@@ -41,3 +41,8 @@ monochrome Linien-Icons, keine Emojis, nur langsame Fades; Musik klingt aus, dum
 Komplette Nachbearbeitung (Endkarte, A/B-Overlay, eigene Musik, Stereo-Regen, Brummen, Flacker-Check):
 
     licht/tools/post_folge.sh <render.mp4> <timeline.json> <final.mp4> <nr> "<TITEL>" "<CTA-Zeile>" <cta.mp3>         <stille_shot_idx> <lichtaus_shot_idx> "<Frage>" "<A>" "<B>"
+
+## Ab Folge 1 v2
+- Endkarte kurz: 2,8 s (`ENDCARD_SPEED=2 ENDCARD_DUR=2.8 ENDCARD_VO_DELAY=0.4 ENDCARD_KNOCK=1.75`), CTA kurz („Folge zwei kommt bald."), dreimaliges Klopfen an die Autoscheibe als letzter Impuls.
+- Licht-Wechsel nie über die Bloom-Schwelle animieren (Farbe eines leuchtenden Objekts konstant lassen) – sonst springt der Lichthof in 2 Frames an. Anschwellen nur über Punktlicht + Lichtkegel, Tür schließt in ≥ 1,8 s.
+- `noBlink` gehört an die Figur (`chars[]`), nicht an den Shot.
