@@ -18,3 +18,10 @@ Bekannte Ursachen und feste Regeln:
 - Autos fahren nie durch die Kamera (rechte Spur x ≈ -1.6, Kamera daneben).
 - Kamera fährt nicht direkt über die Mittellinie (Linie verschwindet sonst ruckartig).
 - Scheinwerfer: `car.beam` ≤ 0.6 und `cones:false`, wenn die Kamera vor dem Auto steht (sonst Überstrahlung).
+- Sprech-Gestik wird weich überblendet (geglätteter Pegel ±0,4 s), kein Ein/Aus pro Silbe.
+
+## Endkarte (Standard ab Staffel 3)
+    licht/tools/add_endcard.sh <render.mp4> <out.mp4> <schnitt> "<TITEL|ZEILE2>" "FOLGE N · TITEL" "<eine CTA-Zeile>" <cta.mp3>
+    licht/tools/add_music_licht.sh <out.mp4> <final.mp4> <schnitt>
+Letztes Bild unscharf + dunkler, Cormorant-Titel mit zusammenlaufender Sperrung, feine Linie, eine ruhige CTA-Zeile,
+monochrome Linien-Icons, keine Emojis, nur langsame Fades; Musik klingt aus, dumpfer Schlag auf den Titel.
