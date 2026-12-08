@@ -18,7 +18,7 @@ mask = np.ones((H, W), bool); mask[:38, :] = False  # Titelzeile + Folgen-Overla
 def cell(img, r, c): return img[r * 64:(r + 1) * 64, c * 36:(c + 1) * 36][mask[r * 64:(r + 1) * 64, c * 36:(c + 1) * 36]].mean()
 g = np.array([f[mask].mean() for f in d])
 cells = np.array([[cell(f, r, c) for r in range(3) for c in range(3)] for f in d])
-near_cut = lambda i: any(abs(i / fps - c) < 1.5 / fps for c in cuts)
+near_cut = lambda i: any(abs(i / fps - c) < 4.5 / fps for c in cuts)  # Encoder-Versatz von 1–3 Bildern
 bad = []
 for i in range(1, len(d) - 1):
     if near_cut(i) or near_cut(i + 1): continue
