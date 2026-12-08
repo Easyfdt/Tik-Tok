@@ -16,14 +16,19 @@ def emoji(ch, size):
 # Endkarte
 card = Image.new('RGB', (W, H), (0, 0, 0)); d = ImageDraw.Draw(card)
 glow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
-ft = ImageFont.truetype(SERIF, 140)
-for i, t in enumerate(['WEISSE', 'STILLE']):
-    w = d.textlength(t, font=ft); y = 470 + i * 160
-    g.text(((W - w) / 2, y), t, font=ft, fill=(150, 190, 255, 160))
+LINES = os.environ.get('CTA_LINES', 'WEISSE|STILLE').split('|')
+GLOW = tuple(int(x) for x in os.environ.get('CTA_GLOW', '150,190,255').split(',')) + (160,)
+fs = 140
+while max(d.textlength(t, font=ImageFont.truetype(SERIF, fs)) for t in LINES) > W - 90: fs -= 4
+ft = ImageFont.truetype(SERIF, fs); y0 = 630 - len(LINES) * (fs + 20) // 2
+for i, t in enumerate(LINES):
+    w = d.textlength(t, font=ft); g.text(((W - w) / 2, y0 + i * (fs + 20)), t, font=ft, fill=GLOW)
 glow = glow.filter(ImageFilter.GaussianBlur(18)); card.paste(glow, (0, 0), glow); d = ImageDraw.Draw(card)
-for i, t in enumerate(['WEISSE', 'STILLE']):
-    w = d.textlength(t, font=ft); d.text(((W - w) / 2, 470 + i * 160), t, font=ft, fill=(235, 242, 255))
-fl = ImageFont.truetype(SANS, 54); w = d.textlength(line, font=fl)
+for i, t in enumerate(LINES):
+    w = d.textlength(t, font=ft); d.text(((W - w) / 2, y0 + i * (fs + 20)), t, font=ft, fill=(235, 242, 255))
+fsl = 54
+while d.textlength(line, font=ImageFont.truetype(SANS, fsl)) > W - 90: fsl -= 2
+fl = ImageFont.truetype(SANS, fsl); w = d.textlength(line, font=fl)
 d.text(((W - w) / 2, 830), line, font=fl, fill=(255, 196, 0))
 card.save(f'{out}/card.png')
 # CTA-Block (transparent), drei große Zeilen

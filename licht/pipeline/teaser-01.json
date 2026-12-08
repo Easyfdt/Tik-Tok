@@ -1,0 +1,292 @@
+{
+ "nr": 31,
+ "titel": "Die Straße ohne Ende (Teaser)",
+ "look2": true,
+ "hud": {},
+ "shots": [
+  {
+   "set": "landstrasse",
+   "cut": "hard",
+   "pre": 0.55,
+   "post": 0.55,
+   "min": 4.0,
+   "focus": "leo",
+   "camPos": [
+    0.35,
+    0.32,
+    2.0
+   ],
+   "camTo": [
+    0.1,
+    0.62,
+    -3.6
+   ],
+   "look": [
+    0,
+    0.7,
+    -7
+   ],
+   "lookTo": [
+    0,
+    0.8,
+    -7
+   ],
+   "car": {
+    "from": [
+     0,
+     6.5
+    ],
+    "cones": false,
+    "beam": 0.35
+   },
+   "chars": [
+    {
+     "who": "leo",
+     "pos": [
+      0,
+      -7
+     ],
+     "face": 0,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "key": 1.0,
+   "rim": 2,
+   "fill": 0.25,
+   "lines": [
+    {
+     "who": "leo",
+     "text": "Papa … da steht jemand im Wald.",
+     "tone": "[whispering, scared]"
+    }
+   ],
+   "exp": 0.72
+  },
+  {
+   "set": "landstrasse",
+   "cut": "hard",
+   "pre": 0.2,
+   "post": 0.25,
+   "min": 3.0,
+   "focus": "main",
+   "lin": true,
+   "camPos": [
+    0.6,
+    5.2,
+    21
+   ],
+   "camTo": [
+    0.9,
+    4.0,
+    5
+   ],
+   "look": [
+    1.4,
+    0.4,
+    5
+   ],
+   "lookTo": [
+    1.4,
+    0.4,
+    -12
+   ],
+   "car": {
+    "from": [
+     1.4,
+     13
+    ],
+    "to": [
+     1.4,
+     -5
+    ]
+   },
+   "chars": [],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain",
+    "car"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Eine Familie auf der Heimfahrt.",
+     "tone": "[slow, dark, ominous]"
+    }
+   ],
+   "fov": 48,
+   "key": 0,
+   "rim": 0.5
+  },
+  {
+   "set": "landstrasse",
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.35,
+   "min": 3.6,
+   "focus": "schild",
+   "camPos": [
+    1.0,
+    1.2,
+    -15.5
+   ],
+   "camTo": [
+    1.4,
+    1.45,
+    -18.0
+   ],
+   "look": [
+    4.3,
+    2.0,
+    -24
+   ],
+   "car": {
+    "from": [
+     1.4,
+     -9
+    ],
+    "to": [
+     1.4,
+     -40
+    ]
+   },
+   "chars": [],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain",
+    "car"
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Eine einzige falsche Abzweigung im Nebel.",
+     "tone": "[slow, dark, ominous]"
+    }
+   ],
+   "key": 2,
+   "fill": 0.3
+  },
+  {
+   "set": "landstrasse",
+   "cut": "hard",
+   "pre": 0.3,
+   "post": 0.3,
+   "min": 3.0,
+   "cam": "creep",
+   "focus": "arthur",
+   "angle": 28,
+   "d0": 10,
+   "d1": 6,
+   "h": -0.15,
+   "car": {
+    "from": [
+     0,
+     1.2
+    ],
+    "to": [
+     0,
+     0.6
+    ],
+    "cones": false,
+    "beam": 0.6
+   },
+   "chars": [
+    {
+     "who": "arthur",
+     "pos": [
+      0,
+      -14
+     ],
+     "face": 0,
+     "pose": "stare"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "key": 6,
+   "rim": 4,
+   "lines": [
+    {
+     "who": "arthur",
+     "text": "Dreht um, solange ihr noch könnt.",
+     "tone": "[calm, eerie, quiet]"
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "cut": "hard",
+   "pre": 0.2,
+   "post": 1.1,
+   "min": 5.2,
+   "focus": "arthur",
+   "lampsOut": 5,
+   "car": {
+    "from": [
+     0,
+     0.6
+    ],
+    "cones": false,
+    "beam": 0.35
+   },
+   "chars": [
+    {
+     "who": "arthur",
+     "pos": [
+      0,
+      -14
+     ],
+     "face": 0,
+     "pose": "stare"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "key": 1.0,
+   "rim": 3,
+   "lines": [
+    {
+     "who": "arthur",
+     "text": "Obwohl es dafür wahrscheinlich … schon zu spät ist.",
+     "tone": "[calm, eerie, quiet]"
+    }
+   ],
+   "camPos": [
+    0.9,
+    1.75,
+    -10.4
+   ],
+   "camTo": [
+    0.6,
+    1.75,
+    -11.3
+   ],
+   "look": [
+    0,
+    1.05,
+    -14
+   ],
+   "exp": 0.8
+  }
+ ],
+ "serieName": "WENN DAS LICHT STIRBT",
+ "anzeige": "1"
+}
