@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """Ruhige, hochwertige Endkarte (Standard für WENN DAS LICHT STIRBT).
 Letztes Szenenbild bleibt stehen -> langsam unscharf (12 px) + 40 % dunkler, leichter Nebel, feines Korn.
 Titel in Cormorant Garamond, Sperrung läuft von 0,25 em auf 0,15 em zusammen, nur weiche Fades.
@@ -56,7 +57,7 @@ def icon_layer(a):
 VIG = Image.new('L', (1, H)); VIG.putdata([int(255 * max(0, min(1, max((380 - y) / 380, (y - 1500) / 420, 0)) ** 1.2 * 0.85)) for y in range(H)]); VIG = VIG.resize((W, H))
 N = int(round(D * FPS)); ty = 700
 for i in range(N):
-    t = i / FPS; k = eout(t / 1.0)
+    t = i / FPS * float(os.environ.get('ENDCARD_SPEED', '1')); k = eout(t / 1.0)
     r = 12 * k; lo = int(r); fr = r - lo
     img = Image.blend(BL[lo], BL[min(12, lo + 1)], fr) if fr > 0.01 and lo < 12 else BL[lo].copy()
     img = ImageEnhance.Brightness(img).enhance(1 - 0.4 * k)

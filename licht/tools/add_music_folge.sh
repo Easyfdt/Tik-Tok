@@ -6,9 +6,10 @@
 #   das langsam lauter wird und bei LOUT (Lichter aus) abreißt + tiefer Schlag
 # - nach LOUT kommt das Thema leise zurück; ab CUT klingt alles aus, tiefer Schlag auf den Endkarten-Titel
 # - -14 LUFS
-# Nutzung: add_music_folge.sh <in.mp4> <out.mp4> <CUT> <SIL0> <LOUT>
+# Nutzung: add_music_folge.sh <in.mp4> <out.mp4> <CUT> <SIL0> <LOUT> [KNOCK]
+#   KNOCK (optional): Zeitpunkt, an dem auf der Endkarte dreimal an die Autoscheibe geklopft wird (letzter Impuls)
 set -e
-IN="$1"; OUT="$2"; CUT="$3"; SIL0="$4"; LOUT="$5"
+IN="$1"; OUT="$2"; CUT="$3"; SIL0="$4"; LOUT="$5"; KNOCK="$6"
 HERE=$(cd "$(dirname "$0")" && pwd); MUS="$HERE/../assets/musik/licht-theme.mp3"
 SFX=$(cd "$HERE/../../stille/assets/sfx" && pwd)
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN")
@@ -32,7 +33,10 @@ for k in 1 2; do T0=$([ $k = 1 ] && echo $LOUT || P "$CUT+0.45"); A=$([ $k = 1 ]
   F+="aevalsrc='$A*sin(2*PI*42*t)*exp(-3.0*t)':d=2.5:s=44100,aformat=channel_layouts=stereo,adelay=$(ms $T0):all=1[boom$k];"; done
 F+="[2:a]aformat=sample_rates=44100:channel_layouts=stereo,lowpass=f=180,lowpass=f=180,volume=+1dB,asplit=2[h1][h2];"
 F+="[h1]adelay=$(ms $LOUT):all=1[hit1];[h2]adelay=$(ms "$CUT+0.45"):all=1[hit2];"
-F+="[voice][mus][rain][hum][boom1][boom2][hit1][hit2]amix=inputs=8:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
-ffmpeg -y -v error -i "$IN" -i "$MUS" -i "$SFX/hit.mp3" \
+KIN=(); KM=""; KN=8
+if [ -n "$KNOCK" ]; then KIN=(-i "$HERE/../assets/klopfen.mp3"); KM="[knock]"; KN=9
+  F+="[3:a]aformat=sample_rates=44100:channel_layouts=stereo,highpass=f=70,volume=+4dB,adelay=$(ms $KNOCK):all=1[knock];"; fi
+F+="[voice][mus][rain][hum][boom1][boom2][hit1][hit2]$KM""amix=inputs=$KN:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+ffmpeg -y -v error -i "$IN" -i "$MUS" -i "$SFX/hit.mp3" "${KIN[@]}" \
   -filter_complex "$F" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 44100 -movflags +faststart -t "$D" "$OUT"
 echo "$OUT"
