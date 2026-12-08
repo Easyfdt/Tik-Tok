@@ -1,0 +1,1920 @@
+{
+ "nr": 34,
+ "titel": "Stimmen im Dunkeln",
+ "look2": true,
+ "hud": {},
+ "serieName": "WENN DAS LICHT STIRBT",
+ "anzeige": "3",
+ "shots": [
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.1,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 0.9,
+   "focus": "tuer",
+   "camPos": [
+    -6.5,
+    1.9,
+    -3.2
+   ],
+   "camTo": [
+    -6.2,
+    1.88,
+    -3.6
+   ],
+   "look": [
+    -3.8,
+    1.6,
+    -5.3
+   ],
+   "fov": 48,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -4.16,
+      -5.4
+     ],
+     "face": 180,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -3.3,
+      -4.6
+     ],
+     "face": -130,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      2.4,
+      2.5
+     ],
+     "face": 149,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": [
+    {
+     "who": "leon",
+     "text": "Mama, nicht! Nicht aufmachen!",
+     "tone": "[panicked, shouting]"
+    }
+   ]
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain",
+    "hit"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 1.9,
+   "exp": 0.9,
+   "focus": "fenster",
+   "dinerDim": 0.8,
+   "outDim": 1.8,
+   "camPos": [
+    -5.4,
+    1.72,
+    1.4
+   ],
+   "camTo": [
+    -5.9,
+    1.72,
+    1.5
+   ],
+   "look": [
+    -8.2,
+    1.75,
+    1.6
+   ],
+   "fov": 42,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -4.16,
+      -5.4
+     ],
+     "face": 180,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -3.3,
+      -4.6
+     ],
+     "face": -130,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      2.4,
+      2.5
+     ],
+     "face": 149,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    },
+    {
+     "who": "sabine2",
+     "pos": [
+      -8.25,
+      1.6
+     ],
+     "face": 90,
+     "pose": "reach",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.3,
+   "min": 2.4,
+   "focus": "ort",
+   "lin": true,
+   "camPos": [
+    2.2,
+    1.9,
+    -39.5
+   ],
+   "camTo": [
+    0.9,
+    1.8,
+    -42.5
+   ],
+   "look": [
+    -7.6,
+    1.6,
+    -46
+   ],
+   "car": {
+    "from": [
+     0,
+     -37.4
+    ],
+    "cones": false,
+    "beam": 0.2
+   },
+   "chars": [],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "key": 0,
+   "rim": 0.5,
+   "fogD": 0.03,
+   "exp": 1.15,
+   "lampsOut": 0.01,
+   "townOn": true,
+   "roadRough": 0.4,
+   "door": {
+    "glow": 1,
+    "closeAt": -10,
+    "closeDur": 0.01
+   },
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Eine Gestalt, die aussieht wie Sabine selbst. Ein falscher Schritt … und die Nacht fordert ihr erstes Opfer.",
+     "tone": "[slow, dark, ominous]"
+    }
+   ]
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 2.2,
+   "exp": 0.9,
+   "focus": "mara",
+   "dinerDim": 0.8,
+   "dinerFrom": 0.8,
+   "camPos": [
+    -2.55,
+    1.95,
+    1.0
+   ],
+   "camTo": [
+    -2.7,
+    1.9,
+    0.7
+   ],
+   "look": [
+    -3.0,
+    1.5,
+    -0.6
+   ],
+   "fov": 44,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 10,
+     "headY": -20,
+     "tilt": 10,
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 160,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand"
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      2.4,
+      2.5
+     ],
+     "face": 149,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 0.9,
+   "focus": "sabine",
+   "dinerDim": 0.8,
+   "dinerFrom": 0.8,
+   "camPos": [
+    -0.55,
+    1.72,
+    3.75
+   ],
+   "camTo": [
+    -0.75,
+    1.7,
+    3.45
+   ],
+   "look": [
+    -1.4,
+    1.66,
+    2.4
+   ],
+   "fov": 42,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "fear",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      2.4,
+      2.5
+     ],
+     "face": 149,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "text": "Das war meine Stimme! Ich hab gehört, wie sie „Hilfe“ gerufen hat!",
+     "tone": "[panicked, shaking, close to tears]"
+    }
+   ]
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 0.9,
+   "focus": "leon",
+   "dinerDim": 0.8,
+   "dinerFrom": 0.8,
+   "camPos": [
+    -1.05,
+    1.82,
+    3.8
+   ],
+   "camTo": [
+    -0.85,
+    1.8,
+    3.5
+   ],
+   "look": [
+    -0.1,
+    1.76,
+    2.6
+   ],
+   "fov": 42,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      2.4,
+      2.5
+     ],
+     "face": 149,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": [
+    {
+     "who": "leon",
+     "text": "Es war nicht deine Stimme, Mama! Es war eine Falle!",
+     "tone": "[desperate, urgent]"
+    }
+   ]
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 0.9,
+   "focus": "thomas",
+   "dinerDim": 0.8,
+   "dinerFrom": 0.8,
+   "camPos": [
+    2.3,
+    1.82,
+    1.2
+   ],
+   "camTo": [
+    2.1,
+    1.8,
+    1.45
+   ],
+   "look": [
+    1.2,
+    1.76,
+    2.4
+   ],
+   "fov": 42,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand"
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "point",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "finn",
+     "pos": [
+      2.4,
+      2.5
+     ],
+     "face": 149,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": [
+    {
+     "who": "thomas",
+     "text": "Arthur, was sind das für Dinger da draußen?!",
+     "tone": "[shouting, scared, angry]"
+    }
+   ]
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 0.9,
+   "focus": "arthur",
+   "dinerDim": 0.75,
+   "dinerFrom": 0.8,
+   "key": 0.5,
+   "rim": 2.5,
+   "camPos": [
+    3.1,
+    2.0,
+    0.6
+   ],
+   "camTo": [
+    3.85,
+    2.0,
+    -0.5
+   ],
+   "look": [
+    5.0,
+    1.98,
+    -1.8
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand"
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      2.4,
+      2.5
+     ],
+     "face": 149,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "text": "Sie lernen, was euch wehtut. Und sie warten … bis einer unvorsichtig wird.",
+     "tone": "[calm, eerie, quiet]"
+    }
+   ]
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 1.8,
+   "exp": 0.9,
+   "focus": "clara",
+   "dinerDim": 0.75,
+   "dinerFrom": 0.75,
+   "camPos": [
+    3.2,
+    1.78,
+    -2.3
+   ],
+   "camTo": [
+    3.38,
+    1.76,
+    -2.55
+   ],
+   "look": [
+    4.0,
+    1.72,
+    -3.9
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand"
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      2.4,
+      2.5
+     ],
+     "face": 149,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -50,
+     "pose": "stand",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 0.9,
+   "focus": "finn",
+   "dinerDim": 0.7,
+   "dinerFrom": 0.75,
+   "camPos": [
+    3.15,
+    1.36,
+    1.3
+   ],
+   "camTo": [
+    2.98,
+    1.33,
+    1.58
+   ],
+   "look": [
+    2.4,
+    1.3,
+    2.5
+   ],
+   "fov": 42,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand"
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      2.4,
+      2.5
+     ],
+     "face": 149,
+     "pose": "fear",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": [
+    {
+     "who": "finn",
+     "text": "Wir müssen hier weg! Warum rennen wir nicht einfach?",
+     "tone": "[panicked, fast]"
+    }
+   ]
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain",
+    "whoosh"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 2.0,
+   "exp": 0.9,
+   "focus": "tuer",
+   "dinerFrom": 0.7,
+   "dinerDim": 0.45,
+   "camPos": [
+    1.6,
+    1.85,
+    -0.4
+   ],
+   "camTo": [
+    1.1,
+    1.8,
+    -0.9
+   ],
+   "look": [
+    -3.0,
+    1.2,
+    -5.4
+   ],
+   "fov": 52,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand"
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      3.6,
+      -1.6
+     ],
+     "face": -118,
+     "pose": "run",
+     "scared": true,
+     "move": [
+      -7.0,
+      -3.8
+     ]
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      -3.0,
+      -5.2
+     ],
+     "face": 61,
+     "pose": "stand"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.15,
+   "post": 0.25,
+   "min": 2.4,
+   "exp": 0.9,
+   "focus": "viktor",
+   "dinerFrom": 0.45,
+   "dinerDim": 0.4,
+   "camPos": [
+    -0.75,
+    1.95,
+    -3.85
+   ],
+   "camTo": [
+    -0.98,
+    1.95,
+    -4.02
+   ],
+   "look": [
+    -3.0,
+    2.0,
+    -5.2
+   ],
+   "fov": 42,
+   "key": 0.8,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand"
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      -1.67,
+      -4.46
+     ],
+     "face": -119,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      -3.0,
+      -5.2
+     ],
+     "face": 61,
+     "pose": "point"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": [
+    {
+     "who": "viktor",
+     "text": "Geh da nicht raus, Junge! Wenn du einmal draußen bist, holt dich niemand mehr zurück!",
+     "tone": "[shouting, urgent, gruff]"
+    }
+   ]
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 3.6,
+   "exp": 0.9,
+   "focus": "draussen",
+   "dinerFrom": 0.4,
+   "dinerDim": 0.3,
+   "outDim": 2.2,
+   "camPos": [
+    -5.0,
+    1.7,
+    1.6
+   ],
+   "camTo": [
+    -6.2,
+    1.7,
+    1.6
+   ],
+   "look": [
+    -11.5,
+    1.4,
+    1.6
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand"
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      -3.0,
+      -5.2
+     ],
+     "face": 61,
+     "pose": "stand"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      -11.5,
+      1.6
+     ],
+     "face": 90,
+     "pose": "stare",
+     "noBlink": true
+    },
+    {
+     "who": "fremder",
+     "pos": [
+      -12.7,
+      1.1
+     ],
+     "face": 75,
+     "pose": "reach"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "hit"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 1.6,
+   "exp": 0.9,
+   "focus": "tuer",
+   "dinerFrom": 0.3,
+   "dinerDim": 0.3,
+   "camPos": [
+    -2.2,
+    1.9,
+    -3.2
+   ],
+   "camTo": [
+    -2.4,
+    1.9,
+    -3.5
+   ],
+   "look": [
+    -4.16,
+    1.6,
+    -6.2
+   ],
+   "fov": 44,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand"
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      -4.0,
+      -5.5
+     ],
+     "face": 180,
+     "pose": "reach"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 2.0,
+   "exp": 0.9,
+   "focus": "sabine",
+   "dinerFrom": 0.3,
+   "dinerDim": 0.3,
+   "camPos": [
+    -0.6,
+    1.72,
+    3.7
+   ],
+   "camTo": [
+    -0.78,
+    1.7,
+    3.42
+   ],
+   "look": [
+    -1.4,
+    1.66,
+    2.4
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 40,
+     "pose": "hide",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.35,
+   "post": 0.9,
+   "min": 2.4,
+   "exp": 1.1,
+   "focus": "draussen",
+   "dinerFrom": 0.3,
+   "dinerDim": 0.3,
+   "outDim": 2.6,
+   "camPos": [
+    -4.6,
+    1.8,
+    2.5
+   ],
+   "camTo": [
+    -5.3,
+    1.78,
+    2.25
+   ],
+   "look": [
+    -11.5,
+    1.4,
+    1.4
+   ],
+   "fov": 46,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -3.0,
+      -0.72
+     ],
+     "pose": "sit",
+     "face": 0
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.0,
+      -0.3
+     ],
+     "y": 0.55,
+     "pose": "sit",
+     "face": 0,
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.4,
+      2.4
+     ],
+     "face": 80,
+     "pose": "stand"
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.1,
+      2.6
+     ],
+     "face": -80,
+     "pose": "stand"
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      1.2,
+      2.4
+     ],
+     "face": 138,
+     "pose": "stand"
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      5.0,
+      -1.8
+     ],
+     "face": -42,
+     "pose": "stare"
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      5.9,
+      -3.6
+     ],
+     "face": -60,
+     "pose": "stare"
+    },
+    {
+     "who": "clara",
+     "pos": [
+      4.0,
+      -3.9
+     ],
+     "face": -30,
+     "pose": "stand"
+    },
+    {
+     "who": "finn",
+     "pos": [
+      -11.5,
+      1.6
+     ],
+     "face": 90,
+     "pose": "stare",
+     "noBlink": true
+    },
+    {
+     "who": "fremder",
+     "pos": [
+      -12.7,
+      1.1
+     ],
+     "face": 75,
+     "pose": "reach"
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Hat Viktor Finn gerettet … oder in Gefahr gebracht?",
+     "tone": "[slow, low, serious]"
+    }
+   ]
+  }
+ ]
+}
