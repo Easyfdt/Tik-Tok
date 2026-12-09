@@ -13,7 +13,7 @@ const mime = { '.js': 'text/javascript', '.html': 'text/html' };
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   pg.on('pageerror', e => console.error('PAGE', e.message));
-  await pg.goto(`http://localhost:${srv.address().port}/licht/figur/figur.html`);
+  await pg.goto(`http://localhost:${srv.address().port}/licht/figur/${process.env.PAGE || 'figur.html'}`);
   await pg.waitForFunction('window.ready === true');
   const times = STILLS || Array.from({ length: N }, (_, i) => i / FPS);
   for (let i = 0; i < times.length; i++) {
