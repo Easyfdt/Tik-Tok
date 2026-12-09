@@ -71,9 +71,9 @@ shots = [
    schatten=[8.0, -3.0, 0.05, 1.1, 3.2], chars=grp(skip=("jonas4",), elias=ELP), ton=[[0.05, "scrape", 0, 1.2], [0.2, "hiss", 1.2, 1.3], [0.6, "sting", 0, 0.9]], lines=[]),
  S(licht="dunkel", cupFloor=True, cam="extreme", focus="jonas4", angle=-80, chars=grp(elias=ELP), lines=[VO("Er hat uns gehört.")]),
  # --- HARTER CLIFFHANGER + A/B (Felder kommen in der Nachbearbeitung)
- S(licht="dunkel", cupFloor=True, pre=0.1, post=0.5, min=7.0, camPos=[-2.7, 0.45, -0.55], camTo=[-2.25, 0.5, -0.85], look=[0.2, 1.0, -2.3], lookTo=[0.3, 0.95, -2.4], fov=50, focus="laden", namesAll=False,
+ S(licht="dunkel", cupFloor=True, pre=0.1, post=0.4, min=6.0, camPos=[-2.7, 0.45, -0.55], camTo=[-2.25, 0.5, -0.85], look=[0.2, 1.0, -2.3], lookTo=[0.3, 0.95, -2.4], fov=50, focus="laden", namesAll=False,
    chars=grp(elias=ELP, talia={"pose": "fear"}, lena4={"pose": "mund"}), ton=[[0.0, "heart", 7.0, 0.7]],
-   lines=[L("erz", "Was tust du? Versteckst du dich im Dunkeln – oder rennst du sofort durch die Hintertür? Jede Folge ein neues Überlebens-Dilemma. Folge Mystery Lost für Folge zwei.")]),
+   subs=False, lines=[L("erz", "Was tust du? Jede Folge ein neues Überlebens-Dilemma – folge Mystery Lost für Folge zwei.")]),
 ]
 ep = {"nr": 101, "titel": "Das erste Knacken", "look2": True, "hud": {}, "serieName": "KEIN EINZIGER LAUT", "anzeige": "1", "shots": shots}
 json.dump(ep, open(os.path.join(ROOT, 'stille', 'folgen', '101.json'), 'w'), ensure_ascii=False, indent=1)
