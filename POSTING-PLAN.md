@@ -217,3 +217,11 @@ Folge 13 = Staffelfinale: Endkarte "STAFFEL 2 – BALD".
 - 75–90 s pro Folge, Hook-/Reloop-Struktur.
 - Nach jeder Folge eine TikTok-Serial-Caption: SEO-Keywords, Cliffhanger-Frage, Hinweis auf die nächste Folge, Hashtags.
 - Standard Folge 9 (Look 2, 30 fps, harte Schnitte, kein Kamerawackeln). Kein Flackern: Laternen sterben durch langsames Dimmen.
+
+## WENN DAS LICHT STIRBT (Staffel 3) – YouTube-Plan (09.12.)
+Nur YouTube (Short), täglich 16:30 + 20:30, autoPublish true, isAiGeneratedContent false.
+Medien: raw.githubusercontent.com/easyfdt/tik-tok/e669e32…/licht/folge-NN/licht-folge-NN.mp4
+- Sa 12.12.: F1, F2 · So 13.12.: F3, F4 · Mo 14.12.: F5, F6 · Di 15.12.: F7, F8
+- Mi 16.12.: F9, F10 · Do 17.12.: F11, F12 · Fr 18.12.: F13, F14 · Sa 19.12. 16:30: F15 (Finale)
+Metricool-IDs: 460778234, 460778434, 460778551, 460778658, 460778753, 460778840, 460778948, 460779115,
+460779257, 460779804, 460779911, 460780008, 460780093, 460780161, 460780345.
