@@ -13,8 +13,8 @@
     "wind"
    ],
    "cut": "hard",
-   "pre": 0.1,
-   "post": 0.25,
+   "pre": 0.4,
+   "post": 0.85,
    "min": 2.8,
    "exp": 1.0,
    "fogCol": 4871270,
@@ -69,8 +69,8 @@
     "wind"
    ],
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
+   "pre": 0.4,
+   "post": 0.85,
    "min": 2.4,
    "exp": 1.0,
    "fogCol": 4871270,
@@ -168,8 +168,8 @@
     "wind"
    ],
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
+   "pre": 0.4,
+   "post": 0.85,
    "min": 2.4,
    "exp": 1.0,
    "fogCol": 4871270,
@@ -236,7 +236,7 @@
    "cut": "hard",
    "pre": 0,
    "post": 0,
-   "min": 2.2,
+   "min": 3.6,
    "exp": 1.0,
    "fogCol": 4871270,
    "skyCol": 5660794,
@@ -324,8 +324,8 @@
     "wind"
    ],
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
+   "pre": 0.4,
+   "post": 0.85,
    "min": 2.4,
    "exp": 1.0,
    "fogCol": 4871270,
@@ -420,8 +420,8 @@
     "wind"
    ],
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
+   "pre": 0.4,
+   "post": 0.85,
    "min": 2.4,
    "exp": 1.0,
    "fogCol": 4871270,
@@ -516,8 +516,8 @@
     "wind"
    ],
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
+   "pre": 0.4,
+   "post": 2.4,
    "min": 2.4,
    "exp": 1.0,
    "fogCol": 4871270,
@@ -614,7 +614,98 @@
    "cut": "hard",
    "pre": 0,
    "post": 0,
-   "min": 2.0,
+   "min": 3.6,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "mara",
+   "camPos": [
+    -0.04,
+    1.5,
+    -51.3
+   ],
+   "camTo": [
+    -0.3,
+    1.49,
+    -51.15
+   ],
+   "look": [
+    -1.6,
+    1.4,
+    -50.4
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -1.1,
+      -51.8
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 0,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 3.6,
    "exp": 1.0,
    "fogCol": 4871270,
    "skyCol": 5660794,
@@ -703,8 +794,8 @@
     "wind"
    ],
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
+   "pre": 0.4,
+   "post": 0.85,
    "min": 2.4,
    "exp": 1.0,
    "fogCol": 4871270,
@@ -810,7 +901,98 @@
    "cut": "hard",
    "pre": 0,
    "post": 0,
-   "min": 2.2,
+   "min": 3.6,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.075,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.6,
+   "rim": 0.8,
+   "focus": "leon",
+   "camPos": [
+    1.41,
+    1.62,
+    -54.46
+   ],
+   "camTo": [
+    1.46,
+    1.61,
+    -54.16
+   ],
+   "look": [
+    1.8,
+    1.5,
+    -52.2
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -1.1,
+      -51.8
+     ],
+     "face": 150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      1.8,
+      -52.2
+     ],
+     "face": -130,
+     "pose": "fear",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.6,
+      -50.4
+     ],
+     "face": 160,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      0.4,
+      -50.0
+     ],
+     "face": 175,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      0.6,
+      -53.5
+     ],
+     "face": 0,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 3.6,
    "exp": 1.0,
    "fogCol": 4871270,
    "skyCol": 5660794,
@@ -900,7 +1082,7 @@
    ],
    "cut": "hard",
    "pre": 0.4,
-   "post": 0.25,
+   "post": 2.4,
    "min": 2.4,
    "exp": 1.0,
    "fogCol": 4871270,
@@ -987,7 +1169,7 @@
    "cut": "hard",
    "pre": 0,
    "post": 0,
-   "min": 2.0,
+   "min": 3.6,
    "exp": 1.0,
    "fogCol": 4871270,
    "skyCol": 5660794,
