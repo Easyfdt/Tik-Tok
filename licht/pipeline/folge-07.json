@@ -1,0 +1,920 @@
+{
+ "nr": 38,
+ "titel": "Der kleine Leo verschwindet",
+ "look2": true,
+ "hud": {},
+ "serieName": "WENN DAS LICHT STIRBT",
+ "anzeige": "7",
+ "shots": [
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.6,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.08,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.7,
+   "rim": 0.8,
+   "focus": "ort",
+   "camPos": [
+    0.6,
+    1.6,
+    -43.0
+   ],
+   "camTo": [
+    0.5,
+    1.6,
+    -43.8
+   ],
+   "look": [
+    0.2,
+    1.3,
+    -50
+   ],
+   "fov": 44,
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      0.2,
+      -48.0
+     ],
+     "face": 180,
+     "pose": "reach",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "text": "Leo!! Leo, wo bist du?!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.08,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.7,
+   "rim": 0.8,
+   "focus": "ort",
+   "camPos": [
+    0.0,
+    1.7,
+    -50.0
+   ],
+   "camTo": [
+    0.0,
+    1.72,
+    -51.5
+   ],
+   "look": [
+    0.0,
+    1.6,
+    -64
+   ],
+   "fov": 46,
+   "chars": [],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Leo ist mit dem Unbekannten verschwunden. Nur der Wind antwortet.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.08,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.7,
+   "rim": 0.8,
+   "camPos": [
+    -0.69,
+    1.63,
+    -45.56
+   ],
+   "camTo": [
+    -0.59,
+    1.62,
+    -45.84
+   ],
+   "look": [
+    0.2,
+    1.38,
+    -48.0
+   ],
+   "fov": 40,
+   "focus": "sabine",
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      0.2,
+      -48.0
+     ],
+     "face": 0,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      -1.2,
+      -46.6
+     ],
+     "face": 150,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.6,
+      -46.4
+     ],
+     "face": 200,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      2.5,
+      -46.8
+     ],
+     "face": 200,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.4,
+      -45.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "text": "Er ist erst sechs! Er weiß nicht, wo er ist! Thomas, wir müssen ihn finden!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.08,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.7,
+   "rim": 0.8,
+   "camPos": [
+    1.05,
+    1.72,
+    -47.9
+   ],
+   "camTo": [
+    0.79,
+    1.71,
+    -47.75
+   ],
+   "look": [
+    -1.2,
+    1.47,
+    -46.6
+   ],
+   "fov": 40,
+   "focus": "thomas",
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      0.2,
+      -48.0
+     ],
+     "face": 0,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      -1.2,
+      -46.6
+     ],
+     "face": 150,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.6,
+      -46.4
+     ],
+     "face": 200,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      2.5,
+      -46.8
+     ],
+     "face": 200,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.4,
+      -45.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "thomas",
+     "text": "Wir teilen uns nicht auf – wir bleiben zusammen und suchen systematisch!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.08,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.7,
+   "rim": 0.8,
+   "camPos": [
+    2.05,
+    1.58,
+    -48.96
+   ],
+   "camTo": [
+    2.0,
+    1.57,
+    -48.67
+   ],
+   "look": [
+    1.6,
+    1.33,
+    -46.4
+   ],
+   "fov": 40,
+   "focus": "mara",
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      0.2,
+      -48.0
+     ],
+     "face": 0,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      -1.2,
+      -46.6
+     ],
+     "face": 150,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.6,
+      -46.4
+     ],
+     "face": 200,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      2.5,
+      -46.8
+     ],
+     "face": 200,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.4,
+      -45.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Finn, halt meine Hand! Lauf nicht weg!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 4.5,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.08,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.7,
+   "rim": 0.8,
+   "focus": "ort",
+   "camPos": [
+    -3.6,
+    1.7,
+    -40.4
+   ],
+   "camTo": [
+    -5.4,
+    1.65,
+    -40.4
+   ],
+   "look": [
+    -10.0,
+    1.4,
+    -40.4
+   ],
+   "fov": 48,
+   "chars": [
+    {
+     "who": "leon",
+     "pos": [
+      -7.4,
+      -40.6
+     ],
+     "face": -90,
+     "pose": "walk",
+     "move": [
+      -1,
+      0
+     ]
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      -6.4,
+      -39.6
+     ],
+     "face": -90,
+     "pose": "walk",
+     "move": [
+      -1,
+      0
+     ]
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -6.0,
+      -41.2
+     ],
+     "face": -90,
+     "pose": "walk",
+     "move": [
+      -1,
+      0
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.08,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.7,
+   "rim": 0.8,
+   "focus": "ort",
+   "camPos": [
+    -8.9,
+    1.15,
+    -41.0
+   ],
+   "camTo": [
+    -8.65,
+    1.1,
+    -40.85
+   ],
+   "look": [
+    -6.9,
+    -0.35,
+    -39.6
+   ],
+   "fov": 44,
+   "props": [
+    {
+     "type": "schuh",
+     "pos": [
+      -6.9,
+      -39.6
+     ],
+     "rot": 30
+    }
+   ],
+   "chars": [
+    {
+     "who": "leon",
+     "pos": [
+      -6.0,
+      -41.3
+     ],
+     "face": -30,
+     "pose": "down",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      -7.9,
+      -38.2
+     ],
+     "face": -140,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "leon",
+     "text": "Das ist sein Schuh. Er war hier.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.08,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.7,
+   "rim": 0.8,
+   "camPos": [
+    -8.91,
+    1.26,
+    -39.9
+   ],
+   "camTo": [
+    -8.65,
+    1.25,
+    -40.05
+   ],
+   "look": [
+    -7.0,
+    1.01,
+    -41.0
+   ],
+   "fov": 40,
+   "focus": "finn2",
+   "props": [
+    {
+     "type": "schuh",
+     "pos": [
+      -6.9,
+      -39.6
+     ],
+     "rot": 30
+    }
+   ],
+   "chars": [
+    {
+     "who": "finn2",
+     "pos": [
+      -7.0,
+      -41.0
+     ],
+     "face": -90,
+     "pose": "point",
+     "noBlink": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -6.2,
+      -42.0
+     ],
+     "face": -60,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "finn2",
+     "text": "Da hinten … hinter dem alten Haus. Da brennt ein schwaches Licht.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 3.6,
+   "exp": 1.0,
+   "fogCol": 4871270,
+   "skyCol": 5660794,
+   "fogD": 0.08,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.7,
+   "rim": 0.8,
+   "camPos": [
+    -8.58,
+    1.63,
+    -41.01
+   ],
+   "camTo": [
+    -8.39,
+    1.62,
+    -40.93
+   ],
+   "look": [
+    -6.4,
+    1.38,
+    -40.0
+   ],
+   "fov": 40,
+   "focus": "sabine",
+   "props": [
+    {
+     "type": "schuh",
+     "pos": [
+      -6.9,
+      -39.6
+     ],
+     "rot": 30
+    }
+   ],
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      -6.4,
+      -40.0
+     ],
+     "face": -90,
+     "pose": "fear",
+     "scared": true,
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.0,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.8
+    }
+   ],
+   "focus": "main",
+   "camPos": [
+    1.6,
+    1.8,
+    4.6
+   ],
+   "camTo": [
+    1.3,
+    1.7,
+    4.2
+   ],
+   "look": [
+    -1.6,
+    0.9,
+    1.0
+   ],
+   "fov": 46,
+   "chars": [
+    {
+     "who": "leo",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "face": 20,
+     "pose": "sit",
+     "noBlink": true
+    },
+    {
+     "who": "unbekannt",
+     "pos": [
+      -3.0,
+      0.0
+     ],
+     "face": 50,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "unbekannt",
+     "text": "Er hat gar keine Angst. Er gehört schon halb hierher.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 3.6,
+   "exp": 1.0,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.8
+    }
+   ],
+   "focus": "main",
+   "camPos": [
+    -0.45,
+    0.95,
+    3.3
+   ],
+   "camTo": [
+    -0.5,
+    0.92,
+    3.05
+   ],
+   "look": [
+    -1.0,
+    0.6,
+    1.6
+   ],
+   "fov": 40,
+   "chars": [
+    {
+     "who": "leo",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "face": 20,
+     "pose": "sit",
+     "noBlink": true
+    },
+    {
+     "who": "unbekannt",
+     "pos": [
+      -3.0,
+      0.0
+     ],
+     "face": 50,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.35,
+   "post": 0.9,
+   "min": 2.4,
+   "exp": 1.0,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.8
+    }
+   ],
+   "focus": "main",
+   "camPos": [
+    0.8,
+    2.4,
+    4.8
+   ],
+   "camTo": [
+    0.6,
+    2.4,
+    4.5
+   ],
+   "look": [
+    -1.6,
+    0.8,
+    0.8
+   ],
+   "fov": 48,
+   "chars": [
+    {
+     "who": "leo",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "face": 20,
+     "pose": "sit",
+     "noBlink": true
+    },
+    {
+     "who": "unbekannt",
+     "pos": [
+      -3.0,
+      0.0
+     ],
+     "face": 50,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Warum hat Leo keine Angst?",
+     "tone": ""
+    }
+   ]
+  }
+ ]
+}
