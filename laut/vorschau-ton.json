@@ -1,0 +1,13 @@
+{"dur": 15, "duck": [[12.6, 15.0]],
+ "events": [
+  {"t": 0.2, "type": "roll", "len": 2.9, "gain": 1.2},
+  {"t": 1.6, "type": "breath", "len": 0.9, "gain": 0.8},
+  {"t": 3.6, "type": "breath", "len": 1.4},
+  {"t": 6.2, "type": "riser", "len": 4.4, "gain": 0.7},
+  {"t": 7.85, "type": "click"}, {"t": 8.6, "type": "click", "gain": 0.8},
+  {"t": 10.2, "type": "click", "gain": 0.9}, {"t": 10.6, "type": "hiss", "len": 1.8, "gain": 1.1},
+  {"t": 11.0, "type": "click"},
+  {"t": 12.6, "type": "sting", "gain": 0.6},
+  {"t": 12.9, "type": "heart", "len": 2.1, "gain": 0.9},
+  {"t": 13.9, "type": "breath", "len": 1.0, "gain": 1.2}
+ ]}
