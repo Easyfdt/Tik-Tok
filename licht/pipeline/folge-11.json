@@ -1,0 +1,1160 @@
+{
+ "nr": 42,
+ "titel": "Wahrheit oder Lüge",
+ "look2": true,
+ "hud": {},
+ "serieName": "WENN DAS LICHT STIRBT",
+ "anzeige": "11",
+ "shots": [
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    },
+    {
+     "type": "lampe",
+     "pos": [
+      -0.61,
+      1.24
+     ],
+     "rot": -47,
+     "h": 1.0,
+     "i": 6,
+     "drop": 1.6
+    }
+   ],
+   "camPos": [
+    -0.82,
+    1.65,
+    3.28
+   ],
+   "camTo": [
+    -0.79,
+    1.64,
+    3.03
+   ],
+   "look": [
+    -0.5,
+    1.4,
+    0.7
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": 141,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 127,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "clara",
+     "pos": [
+      -0.5,
+      0.7
+     ],
+     "face": -47,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "clara",
+     "text": "Wenn ihr hier lebend rauswollt, müsst ihr hören, was ich euch jetzt sage.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    },
+    {
+     "type": "lampe",
+     "pos": [
+      -0.61,
+      1.24
+     ],
+     "rot": -47,
+     "h": 1.0,
+     "i": 6,
+     "drop": 1.6
+    }
+   ],
+   "focus": "main",
+   "camPos": [
+    1.6,
+    2.0,
+    1.8
+   ],
+   "camTo": [
+    1.1,
+    1.95,
+    2.0
+   ],
+   "look": [
+    -2.0,
+    1.0,
+    2.4
+   ],
+   "fov": 48,
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": 141,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 127,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "clara",
+     "pos": [
+      -0.5,
+      0.7
+     ],
+     "face": -47,
+     "pose": "stand",
+     "scared": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Statt anzugreifen … erzählt Clara die Wahrheit.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    },
+    {
+     "type": "lampe",
+     "pos": [
+      -0.61,
+      1.24
+     ],
+     "rot": -47,
+     "h": 1.0,
+     "i": 6,
+     "drop": 1.6
+    }
+   ],
+   "camPos": [
+    -0.04,
+    1.58,
+    1.75
+   ],
+   "camTo": [
+    -0.22,
+    1.57,
+    1.84
+   ],
+   "look": [
+    -2.2,
+    1.33,
+    2.8
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": 141,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 127,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "clara",
+     "pos": [
+      -0.5,
+      0.7
+     ],
+     "face": -47,
+     "pose": "stand",
+     "scared": false
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    },
+    {
+     "type": "lampe",
+     "pos": [
+      -0.61,
+      1.24
+     ],
+     "rot": -47,
+     "h": 1.0,
+     "i": 6,
+     "drop": 1.6
+    }
+   ],
+   "camPos": [
+    -3.07,
+    1.65,
+    1.06
+   ],
+   "camTo": [
+    -2.78,
+    1.64,
+    1.02
+   ],
+   "look": [
+    -0.5,
+    1.4,
+    0.7
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": 141,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 127,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "clara",
+     "pos": [
+      -0.5,
+      0.7
+     ],
+     "face": -47,
+     "pose": "down",
+     "scared": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "clara",
+     "text": "Ich bin selbst vor Jahren hier gelandet. Ich wollte fliehen – genau wie Leon damals.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    },
+    {
+     "type": "lampe",
+     "pos": [
+      -0.61,
+      1.24
+     ],
+     "rot": -47,
+     "h": 1.0,
+     "i": 6,
+     "drop": 1.6
+    }
+   ],
+   "camPos": [
+    -1.57,
+    1.58,
+    0.28
+   ],
+   "camTo": [
+    -1.64,
+    1.57,
+    0.57
+   ],
+   "look": [
+    -2.2,
+    1.33,
+    2.8
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": 141,
+     "pose": "point",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 127,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "clara",
+     "pos": [
+      -0.5,
+      0.7
+     ],
+     "face": -47,
+     "pose": "stand",
+     "scared": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Warum hast du uns dann vorhin gewarnt, niemandem zu trauen?",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    },
+    {
+     "type": "lampe",
+     "pos": [
+      -0.61,
+      1.24
+     ],
+     "rot": -47,
+     "h": 1.0,
+     "i": 6,
+     "drop": 1.6
+    }
+   ],
+   "camPos": [
+    -1.14,
+    1.65,
+    2.8
+   ],
+   "camTo": [
+    -1.07,
+    1.64,
+    2.56
+   ],
+   "look": [
+    -0.5,
+    1.4,
+    0.7
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": 141,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 127,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "clara",
+     "pos": [
+      -0.5,
+      0.7
+     ],
+     "face": -47,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "clara",
+     "text": "Weil einer von den Fremden hier das Sagen hat. Und er will eure Familie komplett behalten.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind",
+    "heartbeat"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    },
+    {
+     "type": "lampe",
+     "pos": [
+      -0.61,
+      1.24
+     ],
+     "rot": -47,
+     "h": 1.0,
+     "i": 6,
+     "drop": 1.6
+    }
+   ],
+   "camPos": [
+    -2.84,
+    0.92,
+    1.19
+   ],
+   "camTo": [
+    -2.91,
+    0.91,
+    1.38
+   ],
+   "look": [
+    -3.4,
+    0.67,
+    2.9
+   ],
+   "fov": 42,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": 141,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 127,
+     "pose": "fear",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "clara",
+     "pos": [
+      -0.5,
+      0.7
+     ],
+     "face": -47,
+     "pose": "stand",
+     "scared": false
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.4,
+   "exp": 0.9,
+   "dinerFrom": 0.7,
+   "dinerDim": 0.7,
+   "focus": "main",
+   "camPos": [
+    3.6,
+    2.4,
+    6.6
+   ],
+   "camTo": [
+    3.2,
+    2.3,
+    6.2
+   ],
+   "look": [
+    0.2,
+    1.2,
+    3.3
+   ],
+   "fov": 48,
+   "chars": [
+    {
+     "who": "leon",
+     "pos": [
+      0.4,
+      4.8
+     ],
+     "face": -172,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      -1.8,
+      3.5
+     ],
+     "face": 96,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.9,
+      2.2
+     ],
+     "face": -32,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      2.4,
+      3.2
+     ],
+     "face": -87,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "marta",
+     "pos": [
+      -0.6,
+      2.4
+     ],
+     "face": 42,
+     "pose": "stand",
+     "scared": false
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.9,
+   "dinerFrom": 0.7,
+   "dinerDim": 0.7,
+   "camPos": [
+    2.04,
+    1.63,
+    4.54
+   ],
+   "camTo": [
+    1.91,
+    1.62,
+    4.27
+   ],
+   "look": [
+    0.9,
+    1.38,
+    2.2
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "leon",
+     "pos": [
+      0.4,
+      4.8
+     ],
+     "face": -172,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      -1.8,
+      3.5
+     ],
+     "face": 96,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.9,
+      2.2
+     ],
+     "face": 56,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      2.4,
+      3.2
+     ],
+     "face": -87,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "marta",
+     "pos": [
+      -0.6,
+      2.4
+     ],
+     "face": 42,
+     "pose": "stand",
+     "scared": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "text": "Wo sind Mara und Leo?! Wenn ihnen was passiert ist …",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.9,
+   "dinerFrom": 0.7,
+   "dinerDim": 0.7,
+   "camPos": [
+    0.22,
+    1.79,
+    4.62
+   ],
+   "camTo": [
+    0.47,
+    1.78,
+    4.45
+   ],
+   "look": [
+    2.4,
+    1.54,
+    3.2
+   ],
+   "fov": 40,
+   "focus": "main",
+   "key": 0.5,
+   "rim": 2.0,
+   "chars": [
+    {
+     "who": "leon",
+     "pos": [
+      0.4,
+      4.8
+     ],
+     "face": -172,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      -1.8,
+      3.5
+     ],
+     "face": 96,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.9,
+      2.2
+     ],
+     "face": -32,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      2.4,
+      3.2
+     ],
+     "face": -87,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "marta",
+     "pos": [
+      -0.6,
+      2.4
+     ],
+     "face": 42,
+     "pose": "stand",
+     "scared": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "text": "Sie sind in Sicherheit. Solange ihr euch an die Regeln haltet.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "diner",
+   "fx": [],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.4,
+   "exp": 0.9,
+   "dinerFrom": 0.7,
+   "dinerDim": 0.7,
+   "camPos": [
+    0.3,
+    1.72,
+    4.66
+   ],
+   "camTo": [
+    0.12,
+    1.71,
+    4.57
+   ],
+   "look": [
+    -1.8,
+    1.47,
+    3.5
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "leon",
+     "pos": [
+      0.4,
+      4.8
+     ],
+     "face": -172,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "thomas",
+     "pos": [
+      -1.8,
+      3.5
+     ],
+     "face": 96,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.9,
+      2.2
+     ],
+     "face": -32,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      2.4,
+      3.2
+     ],
+     "face": -87,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "marta",
+     "pos": [
+      -0.6,
+      2.4
+     ],
+     "face": 42,
+     "pose": "stand",
+     "scared": false
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "hit"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 1.8,
+   "exp": 0.12,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.055,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.3,
+   "rim": 0.6,
+   "camPos": [
+    0.0,
+    1.6,
+    -44.0
+   ],
+   "camTo": [
+    0.0,
+    1.6,
+    -44.0
+   ],
+   "look": [
+    0.0,
+    1.2,
+    -70
+   ],
+   "fov": 46,
+   "focus": "ort",
+   "chars": [],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 3.0,
+   "exp": 1.0,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.055,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.3,
+   "rim": 0.6,
+   "focus": "ort",
+   "camPos": [
+    0.0,
+    1.6,
+    -44.0
+   ],
+   "camTo": [
+    0.0,
+    1.58,
+    -46.5
+   ],
+   "look": [
+    0.2,
+    -1.2,
+    -70
+   ],
+   "fov": 44,
+   "chars": [
+    {
+     "who": "finn2",
+     "pos": [
+      0.3,
+      -58.0
+     ],
+     "face": 0,
+     "pose": "stand",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "finn",
+     "text": "Mama! Papa! Hilfe … bitte helft mir!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.35,
+   "post": 0.9,
+   "min": 3.0,
+   "exp": 1.0,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.055,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.3,
+   "rim": 0.6,
+   "focus": "ort",
+   "camPos": [
+    0.6,
+    1.7,
+    -47.0
+   ],
+   "camTo": [
+    0.5,
+    1.68,
+    -48.5
+   ],
+   "look": [
+    0.3,
+    -1.2,
+    -70
+   ],
+   "fov": 44,
+   "chars": [
+    {
+     "who": "finn2",
+     "pos": [
+      0.3,
+      -58.0
+     ],
+     "face": 0,
+     "pose": "stand",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Rettungschance … oder Falle?",
+     "tone": ""
+    }
+   ]
+  }
+ ]
+}
