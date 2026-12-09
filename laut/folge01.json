@@ -9,16 +9,102 @@
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.1,
-   "post": 0.25,
-   "min": 4.2,
+   "pre": 0.05,
+   "post": 0.14,
+   "min": 1.4,
    "dof": true,
+   "namesAll": true,
    "licht": "hell",
    "cup": [
     -3.34,
-    -3.04,
+    -3.2,
     0.0,
-    4.4
+    3.2
+   ],
+   "camPos": [
+    0.25,
+    1.62,
+    -1.9
+   ],
+   "camTo": [
+    -0.25,
+    1.54,
+    -2.15
+   ],
+   "look": [
+    -3.1,
+    0.95,
+    -3.2
+   ],
+   "lookTo": [
+    -3.15,
+    0.95,
+    -3.2
+   ],
+   "fov": 44,
+   "focus": "werkbank",
+   "chars": [
+    {
+     "who": "talia",
+     "pos": [
+      -0.75,
+      -1.55
+     ],
+     "face": -126,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "lena4",
+     "pos": [
+      -0.15,
+      -2.45
+     ],
+     "face": -105,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "elias",
+     "pos": [
+      1.75,
+      -2.95
+     ],
+     "face": -93,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "ton": [
+    [
+     0.0,
+     "roll",
+     3.3,
+     1.0
+    ]
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Du versteckst dich in einer zerstörten Stadt –",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "bruchgrund",
+   "cut": "hard",
+   "pre": 0,
+   "post": 0.14,
+   "min": 1.4,
+   "dof": true,
+   "namesAll": true,
+   "licht": "hell",
+   "cup": [
+    -3.2,
+    -3.02,
+    0.0,
+    5.0
    ],
    "camPos": [
     -2.55,
@@ -26,17 +112,17 @@
     -2.35
    ],
    "camTo": [
-    -2.75,
+    -2.72,
     0.99,
-    -2.6
+    -2.62
    ],
    "look": [
-    -3.25,
+    -3.2,
     0.96,
     -3.2
    ],
    "lookTo": [
-    -3.08,
+    -3.05,
     0.96,
     -3.2
    ],
@@ -88,11 +174,11 @@
     [
      0.0,
      "roll",
-     4.4,
+     5.0,
      1.1
     ],
     [
-     1.2,
+     1.6,
      "breath",
      1.0,
      0.7
@@ -101,7 +187,7 @@
    "lines": [
     {
      "who": "erz",
-     "text": "Du versteckst dich in einer zerstörten Stadt – und direkt vor dir rollt ein Metallbecher über die Kante …",
+     "text": "und direkt vor dir rollt ein Metallbecher über die Kante …",
      "tone": ""
     }
    ]
@@ -111,14 +197,15 @@
    "cut": "hard",
    "pre": 0,
    "post": 0,
-   "min": 2.2,
+   "min": 1.5,
    "dof": true,
+   "namesAll": true,
    "licht": "dunkel",
    "cup": [
-    -3.04,
+    -3.02,
     -3.0,
     0,
-    2.2
+    1.5
    ],
    "cam": "tief",
    "focus": "lena4",
@@ -171,16 +258,10 @@
    ],
    "ton": [
     [
-     0.1,
-     "breath",
-     1.4,
-     1.0
-    ],
-    [
      0.0,
-     "heart",
-     2.2,
-     0.6
+     "breath",
+     1.3,
+     1.0
     ]
    ],
    "lines": []
@@ -188,10 +269,11 @@
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.2,
-   "post": 0.25,
-   "min": 4.0,
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
    "dof": true,
+   "namesAll": true,
    "licht": "hell",
    "camPos": [
     -4.5,
@@ -199,9 +281,9 @@
     13.0
    ],
    "camTo": [
-    -2.5,
-    3.2,
-    8.5
+    -2.6,
+    3.4,
+    8.8
    ],
    "look": [
     0,
@@ -259,34 +341,307 @@
    ],
    "lines": [
     {
-     "who": "erz",
-     "text": "In Bruchgrund bedeutet ein einziger Laut den Tod.",
-     "tone": ""
+     "who": "jonasvo",
+     "text": "Ich bin Jonas. In Bruchgrund bedeutet ein einziger Laut den Tod.",
+     "tone": "quiet tense first-person narration"
     }
    ]
   },
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.1,
-   "post": 0.25,
-   "min": 3.6,
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
    "dof": true,
-   "licht": "dunkel",
+   "namesAll": true,
+   "licht": "daemmer",
    "camPos": [
-    -3.3,
-    3.05,
-    -0.5
+    -0.6,
+    1.2,
+    -4.3
    ],
    "camTo": [
-    -3.0,
-    2.9,
-    -0.8
+    -1.2,
+    1.0,
+    -4.6
    ],
    "look": [
+    -2.9,
+    0.6,
+    -6.3
+   ],
+   "lookTo": [
+    -3.2,
+    0.4,
+    -5.6
+   ],
+   "fov": 48,
+   "focus": "laden",
+   "chars": [
+    {
+     "who": "jonas4",
+     "pos": [
+      0.25,
+      -1.9
+     ],
+     "face": -112,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "talia",
+     "pos": [
+      -0.75,
+      -1.55
+     ],
+     "face": -126,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "lena4",
+     "pos": [
+      -0.15,
+      -2.45
+     ],
+     "face": -105,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "elias",
+     "pos": [
+      1.75,
+      -2.95
+     ],
+     "face": -93,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "jonasvo",
+     "text": "Wir sind nur noch zu viert.",
+     "tone": "quiet tense first-person narration"
+    }
+   ]
+  },
+  {
+   "set": "bruchgrund",
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
+   "dof": true,
+   "namesAll": true,
+   "licht": "dunkel",
+   "cam": "close",
+   "focus": "talia",
+   "angle": -106,
+   "chars": [
+    {
+     "who": "jonas4",
+     "pos": [
+      0.25,
+      -1.9
+     ],
+     "face": -112,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "talia",
+     "pos": [
+      -0.75,
+      -1.55
+     ],
+     "face": -126,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "lena4",
+     "pos": [
+      -0.15,
+      -2.45
+     ],
+     "face": -105,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "elias",
+     "pos": [
+      1.75,
+      -2.95
+     ],
+     "face": -93,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "jonasvo",
+     "text": "Talia.",
+     "tone": "quiet tense first-person narration"
+    }
+   ]
+  },
+  {
+   "set": "bruchgrund",
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
+   "dof": true,
+   "namesAll": true,
+   "licht": "hell",
+   "cam": "close",
+   "focus": "elias",
+   "angle": -110,
+   "chars": [
+    {
+     "who": "jonas4",
+     "pos": [
+      0.25,
+      -1.9
+     ],
+     "face": -112,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "talia",
+     "pos": [
+      -0.75,
+      -1.55
+     ],
+     "face": -126,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "lena4",
+     "pos": [
+      -0.15,
+      -2.45
+     ],
+     "face": -105,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "elias",
+     "pos": [
+      1.75,
+      -2.95
+     ],
+     "face": -93,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "jonasvo",
+     "text": "Elias.",
+     "tone": "quiet tense first-person narration"
+    }
+   ]
+  },
+  {
+   "set": "bruchgrund",
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
+   "dof": true,
+   "namesAll": true,
+   "licht": "dunkel",
+   "cam": "close",
+   "focus": "lena4",
+   "angle": -95,
+   "chars": [
+    {
+     "who": "jonas4",
+     "pos": [
+      0.25,
+      -1.9
+     ],
+     "face": -112,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "talia",
+     "pos": [
+      -0.75,
+      -1.55
+     ],
+     "face": -126,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "lena4",
+     "pos": [
+      -0.15,
+      -2.45
+     ],
+     "face": -105,
+     "pose": "mund",
+     "scared": true
+    },
+    {
+     "who": "elias",
+     "pos": [
+      1.75,
+      -2.95
+     ],
+     "face": -93,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "jonasvo",
+     "text": "Und die kleine Lena.",
+     "tone": "quiet tense first-person narration"
+    }
+   ]
+  },
+  {
+   "set": "bruchgrund",
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
+   "dof": true,
+   "namesAll": true,
+   "licht": "hell",
+   "camPos": [
+    3.3,
+    3.05,
+    -0.6
+   ],
+   "camTo": [
+    3.0,
+    2.7,
+    -0.9
+   ],
+   "look": [
+    -0.5,
     0.3,
+    -3.6
+   ],
+   "lookTo": [
+    -1.0,
     0.3,
-    -2.3
+    -4.2
    ],
    "fov": 50,
    "focus": "laden",
@@ -308,7 +663,7 @@
       -1.55
      ],
      "face": -126,
-     "pose": "look",
+     "pose": "stand",
      "scared": true
     },
     {
@@ -328,15 +683,15 @@
       -2.95
      ],
      "face": -93,
-     "pose": "look",
+     "pose": "stand",
      "scared": true
     }
    ],
    "lines": [
     {
-     "who": "erz",
-     "text": "Vier Überlebende. Und draußen … patrouilliert der Tod.",
-     "tone": ""
+     "who": "jonasvo",
+     "text": "Und draußen jagt etwas, das jedes Geräusch hört.",
+     "tone": "quiet tense first-person narration"
     }
    ]
   },
@@ -345,8 +700,9 @@
    "cut": "hard",
    "pre": 0,
    "post": 0,
-   "min": 3.3,
+   "min": 2.2,
    "dof": true,
+   "namesAll": true,
    "licht": "daemmer",
    "camPos": [
     -2.6,
@@ -354,9 +710,9 @@
     -3.7
    ],
    "camTo": [
-    -2.4,
+    -2.45,
     0.55,
-    -3.35
+    -3.45
    ],
    "look": [
     -0.4,
@@ -364,7 +720,7 @@
     -2.0
    ],
    "lookTo": [
-    -1.0,
+    -0.9,
     0.75,
     -2.2
    ],
@@ -426,16 +782,10 @@
    ],
    "ton": [
     [
-     0.4,
+     0.3,
      "breath",
      1.3,
      0.8
-    ],
-    [
-     2.2,
-     "breath",
-     1.2,
-     0.7
     ]
    ],
    "lines": []
@@ -443,10 +793,11 @@
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
-   "min": 2.4,
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
    "dof": true,
+   "namesAll": true,
    "licht": "dunkel",
    "cam": "tief",
    "focus": "talia",
@@ -508,17 +859,92 @@
    "set": "bruchgrund",
    "cut": "hard",
    "pre": 0,
-   "post": 0.2,
-   "min": 3.4,
+   "post": 0,
+   "min": 1.3,
    "dof": true,
+   "namesAll": true,
    "licht": "hell",
    "cup": [
-    -3.04,
+    -3.02,
+    -2.985,
+    0,
+    1.3
+   ],
+   "camPos": [
+    -0.65,
+    1.57,
+    -2.5
+   ],
+   "camTo": [
+    -0.8500000000000001,
+    1.52,
+    -2.5999999999999996
+   ],
+   "look": [
+    -3.0,
+    0.97,
+    -3.2
+   ],
+   "fov": 34,
+   "focus": "werkbank",
+   "chars": [
+    {
+     "who": "talia",
+     "pos": [
+      -0.75,
+      -1.55
+     ],
+     "face": -126,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "lena4",
+     "pos": [
+      -0.15,
+      -2.45
+     ],
+     "face": -105,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "elias",
+     "pos": [
+      1.75,
+      -2.95
+     ],
+     "face": -93,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "ton": [
+    [
+     0.0,
+     "roll",
+     1.3,
+     0.9
+    ]
+   ],
+   "lines": []
+  },
+  {
+   "set": "bruchgrund",
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 2.3,
+   "dof": true,
+   "namesAll": true,
+   "licht": "hell",
+   "cup": [
+    -2.985,
     -2.97,
     0,
-    0.9
+    0.3
    ],
-   "cupFall": 0.9,
+   "cupFall": 0.3,
    "camPos": [
     -2.75,
     1.08,
@@ -585,22 +1011,16 @@
    ],
    "ton": [
     [
-     0.0,
-     "roll",
-     0.9,
-     0.9
-    ],
-    [
-     1.25,
+     0.62,
      "clank",
      0,
-     1.4
+     1.5
     ],
     [
-     1.3,
+     0.66,
      "sting",
      0,
-     0.5
+     0.55
     ]
    ],
    "lines": []
@@ -608,10 +1028,11 @@
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
-   "min": 2.6,
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
    "dof": true,
+   "namesAll": true,
    "licht": "dunkel",
    "cupFloor": true,
    "cam": "frosch",
@@ -671,10 +1092,11 @@
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
-   "min": 2.6,
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
    "dof": true,
+   "namesAll": true,
    "licht": "dunkel",
    "cupFloor": true,
    "cam": "dutch",
@@ -734,21 +1156,85 @@
   {
    "set": "bruchgrund",
    "cut": "hard",
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
+   "dof": true,
+   "namesAll": true,
+   "licht": "dunkel",
+   "cupFloor": true,
+   "cam": "close",
+   "focus": "jonas4",
+   "angle": -60,
+   "chars": [
+    {
+     "who": "jonas4",
+     "pos": [
+      0.25,
+      -1.9
+     ],
+     "face": -112,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "talia",
+     "pos": [
+      -0.75,
+      -1.55
+     ],
+     "face": -126,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "lena4",
+     "pos": [
+      -0.15,
+      -2.45
+     ],
+     "face": -105,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "elias",
+     "pos": [
+      1.75,
+      -2.95
+     ],
+     "face": -93,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "jonasvo",
+     "text": "Ich hielt den Atem an. Und dann sah ich seinen Schatten.",
+     "tone": "quiet tense first-person narration"
+    }
+   ]
+  },
+  {
+   "set": "bruchgrund",
+   "cut": "hard",
    "pre": 0,
    "post": 0,
-   "min": 4.4,
+   "min": 4.2,
    "dof": true,
+   "namesAll": true,
    "licht": "hell",
    "cupFloor": true,
    "camPos": [
-    -1.5,
+    -1.35,
     1.6,
-    -2.8
+    -2.5999999999999996
    ],
    "camTo": [
-    -1.7,
+    -1.6,
     1.55,
-    -2.2
+    -2.1
    ],
    "look": [
     -2.0,
@@ -765,21 +1251,11 @@
    "schatten": [
     -11.0,
     7.0,
-    0.4,
-    4.4,
+    0.3,
+    4.2,
     3.6
    ],
    "chars": [
-    {
-     "who": "jonas4",
-     "pos": [
-      0.25,
-      -1.9
-     ],
-     "face": -112,
-     "pose": "stand",
-     "scared": true
-    },
     {
      "who": "talia",
      "pos": [
@@ -815,23 +1291,23 @@
     [
      0.2,
      "heart",
-     4.0,
+     3.9,
      0.8
     ],
     [
-     1.6,
+     1.4,
      "click",
      0,
      1.0
     ],
     [
-     2.5,
+     2.3,
      "click",
      0,
      0.8
     ],
     [
-     3.3,
+     3.2,
      "click",
      0,
      1.0
@@ -843,10 +1319,11 @@
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
-   "min": 2.6,
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
    "dof": true,
+   "namesAll": true,
    "licht": "dunkel",
    "cupFloor": true,
    "cam": "close",
@@ -905,10 +1382,11 @@
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
-   "min": 2.6,
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
    "dof": true,
+   "namesAll": true,
    "licht": "dunkel",
    "cupFloor": true,
    "cam": "ots",
@@ -968,10 +1446,11 @@
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
-   "min": 2.6,
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
    "dof": true,
+   "namesAll": true,
    "licht": "hell",
    "cupFloor": true,
    "cam": "tief",
@@ -1033,10 +1512,11 @@
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.15,
-   "post": 0.25,
-   "min": 1.8,
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
    "dof": true,
+   "namesAll": true,
    "licht": "dunkel",
    "cupFloor": true,
    "cam": "close",
@@ -1097,11 +1577,12 @@
    "cut": "hard",
    "pre": 0,
    "post": 0,
-   "min": 3.0,
+   "min": 2.6,
    "dof": true,
+   "namesAll": false,
    "licht": "dunkel",
    "cupFloor": true,
-   "plank": 1.3,
+   "plank": 1.2,
    "camPos": [
     2.3,
     0.35,
@@ -1168,7 +1649,7 @@
    ],
    "ton": [
     [
-     1.3,
+     1.2,
      "scrape",
      0,
      1.6
@@ -1182,8 +1663,9 @@
    "cut": "hard",
    "pre": 0,
    "post": 0,
-   "min": 2.6,
+   "min": 1.6,
    "dof": true,
+   "namesAll": true,
    "licht": "hell",
    "cupFloor": true,
    "camPos": [
@@ -1192,9 +1674,9 @@
     -0.6
    ],
    "camTo": [
-    3.0,
-    2.6,
-    -0.9
+    3.05,
+    2.75,
+    -0.85
    ],
    "look": [
     0.4,
@@ -1247,22 +1729,16 @@
    ],
    "ton": [
     [
-     0.4,
+     0.3,
      "click",
      0,
      1.2
     ],
     [
-     0.9,
+     0.8,
      "click",
      0,
      1.3
-    ],
-    [
-     1.4,
-     "hiss",
-     1.4,
-     1.0
     ]
    ],
    "lines": []
@@ -1272,19 +1748,20 @@
    "cut": "hard",
    "pre": 0,
    "post": 0,
-   "min": 1.8,
+   "min": 1.5,
    "dof": true,
+   "namesAll": true,
    "licht": "hell",
    "cupFloor": true,
    "camPos": [
-    -1.3,
+    -1.25,
     1.5,
-    -2.2
+    -2.1999999999999997
    ],
    "camTo": [
-    -1.45,
+    -1.4,
     1.5,
-    -1.8
+    -1.7999999999999998
    ],
    "look": [
     -2.0,
@@ -1296,10 +1773,77 @@
    "schatten": [
     8.0,
     -3.0,
-    0.1,
-    1.2,
+    0.05,
+    1.1,
     3.2
    ],
+   "chars": [
+    {
+     "who": "talia",
+     "pos": [
+      -0.75,
+      -1.55
+     ],
+     "face": -126,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "lena4",
+     "pos": [
+      -0.15,
+      -2.45
+     ],
+     "face": -105,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "elias",
+     "pos": [
+      1.17,
+      -2.3
+     ],
+     "face": -35,
+     "pose": "fear",
+     "scared": true
+    }
+   ],
+   "ton": [
+    [
+     0.05,
+     "scrape",
+     0,
+     1.2
+    ],
+    [
+     0.2,
+     "hiss",
+     1.2,
+     1.3
+    ],
+    [
+     0.6,
+     "sting",
+     0,
+     0.9
+    ]
+   ],
+   "lines": []
+  },
+  {
+   "set": "bruchgrund",
+   "cut": "hard",
+   "pre": 0.08,
+   "post": 0.14,
+   "min": 1.4,
+   "dof": true,
+   "namesAll": true,
+   "licht": "dunkel",
+   "cupFloor": true,
+   "cam": "extreme",
+   "focus": "jonas4",
+   "angle": -80,
    "chars": [
     {
      "who": "jonas4",
@@ -1342,44 +1886,46 @@
      "scared": true
     }
    ],
-   "ton": [
-    [
-     0.1,
-     "scrape",
-     0,
-     1.2
-    ],
-    [
-     0.3,
-     "hiss",
-     1.2,
-     1.3
-    ],
-    [
-     0.7,
-     "sting",
-     0,
-     0.9
-    ]
-   ],
-   "lines": []
+   "lines": [
+    {
+     "who": "jonasvo",
+     "text": "Er hat uns gehört.",
+     "tone": "quiet tense first-person narration"
+    }
+   ]
   },
   {
    "set": "bruchgrund",
    "cut": "hard",
-   "pre": 0.2,
-   "post": 0.6,
-   "min": 7.5,
+   "pre": 0.1,
+   "post": 0.5,
+   "min": 7.0,
    "dof": true,
+   "namesAll": false,
    "licht": "dunkel",
    "cupFloor": true,
-   "cam": "tief",
-   "focus": "gruppe",
-   "angle": 200,
-   "dist": 4.2,
-   "push": 1.0,
-   "h": -0.9,
-   "arc": 0.3,
+   "camPos": [
+    -2.7,
+    0.45,
+    -0.55
+   ],
+   "camTo": [
+    -2.25,
+    0.5,
+    -0.85
+   ],
+   "look": [
+    0.2,
+    1.0,
+    -2.3
+   ],
+   "lookTo": [
+    0.3,
+    0.95,
+    -2.4
+   ],
+   "fov": 50,
+   "focus": "laden",
    "chars": [
     {
      "who": "jonas4",
@@ -1433,7 +1979,7 @@
    "lines": [
     {
      "who": "erz",
-     "text": "Es hat euch gehört. Was tust du? Versteckst du dich im Dunkeln – oder rennst du sofort durch die Hintertür? Jede Folge ein neues Überlebens-Dilemma. Folge Mystery Lost für Folge zwei.",
+     "text": "Was tust du? Versteckst du dich im Dunkeln – oder rennst du sofort durch die Hintertür? Jede Folge ein neues Überlebens-Dilemma. Folge Mystery Lost für Folge zwei.",
      "tone": ""
     }
    ]
