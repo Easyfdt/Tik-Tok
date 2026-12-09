@@ -327,7 +327,7 @@ export function buildRuin(scene, opts = {}) {
   const fogM = new THREE.MeshBasicMaterial({ map: softTex, color: 0xa8b0b8, transparent: true, opacity: 0.18, depthWrite: false });
   const wisps = []; for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.8), fogM.clone()); m.position.set(-12 + rnd() * 24, 0.5 + rnd() * 0.9, 4 + rnd() * 11); m.userData = { x0: m.position.x, v: 0.08 + rnd() * 0.08 }; G.add(m); wisps.push(m); }
   upd.push((t, cam) => {
-    dust.forEach(d => { const u = d.userData; d.position.set(u.x + Math.sin(t * 0.3 + u.ph) * 0.15, u.y + ((t * u.v + u.ph) % 1) * 0.3 - 0.15 + Math.sin(t * 0.5 + u.ph) * 0.05, u.z + Math.cos(t * 0.25 + u.ph) * 0.15); });
+    dust.forEach(d => { const u = d.userData; d.position.set(u.x + Math.sin(t * 0.3 + u.ph) * 0.15, u.y + ((t * u.v + u.ph) % 1) * 0.3 - 0.15 + Math.sin(t * 0.5 + u.ph) * 0.05, u.z + Math.cos(t * 0.25 + u.ph) * 0.15); d.visible = !cam || !cam.isCamera || d.position.distanceTo(cam.position) > 1.2; }); // nahe der Kamera ausblenden (sonst weißer Unschärfe-Fleck)
     wisps.forEach(w => { const u = w.userData; w.position.x = ((u.x0 + 12 + t * u.v) % 24) - 12; w.quaternion.copy(cam.quaternion); const d = w.position.distanceTo(cam.position); const edge = Math.min(1, (12 - Math.abs(w.position.x)) / 3); w.material.opacity = 0.18 * Math.min(1, Math.max(0, (d - 2.5) / 3)) * Math.max(0, edge); });
   });
 

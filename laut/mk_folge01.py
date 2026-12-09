@@ -60,10 +60,10 @@ shots = [
  S(licht="dunkel", cupFloor=True, cam="ots", over="lena4", focus="jonas4", side=-1,
    chars=grp(jonas4={"face": face_to(P["jonas4"], P["lena4"])}, lena4={"face": face_to(P["lena4"], P["jonas4"])}), lines=[L("jonas4", "Nein. Er hört zu.", "barely audible whisper")]),
  # --- CLIFFHANGER-AUFBAU: Elias, das lose Brett
- S(licht="hell", cupFloor=True, cam="tief", focus="elias", angle=-55, dist=2.4, push=0.5, h=-0.6,
+ S(licht="hell", cupFloor=True, camPos=[0.5, 0.4, -2.95], camTo=[0.7, 0.45, -2.95], look=[1.75, 1.35, -2.95], fov=50, key=4, focus="elias",
    chars=grp(elias={"face": face_to(P["elias"], P["lena4"])}), lines=[L("elias", "Ich komm zu euch rüber …", "nervous whisper")]),
- S(licht="dunkel", cupFloor=True, cam="close", focus="talia", angle=150, chars=grp(talia={"pose": "finger", "face": face_to(P["talia"], P["elias"])}), lines=[L("talia", "Elias, nicht!", "sharp whisper")]),
- S(licht="dunkel", cupFloor=True, pre=0, post=0, min=2.6, plank=1.2, camPos=[2.3, 0.35, -1.3], camTo=[2.15, 0.3, -1.5], look=[1.15, 0.15, -2.4], fov=38, focus="tuer",
+ S(licht="dunkel", cupFloor=True, cam="close", focus="talia", angle=150, namesAll=False, chars=grp(talia={"pose": "finger", "face": face_to(P["talia"], P["elias"])}), lines=[L("talia", "Elias, nicht!", "sharp whisper")]),
+ S(licht="dunkel", cupFloor=True, pre=0, post=0, min=2.6, plank=1.2, camPos=[2.75, 0.3, -0.85], camTo=[2.6, 0.28, -1.05], look=[1.15, 0.15, -2.4], fov=32, focus="tuer",
    chars=grp(elias={"pose": "sneak", "pos": [1.55, -2.85], "move": [-0.4, 0.55], "speed": 0.22, "face": -35}), ton=[[1.2, "scrape", 0, 1.6]], lines=[], duck=True, namesAll=False),
  S(licht="hell", cupFloor=True, pre=0, post=0, min=1.6, camPos=[3.3, 3.1, -0.6], camTo=[3.05, 2.75, -0.85], look=[0.4, 0.4, -2.4], fov=48, focus="laden",
    chars=grp(elias=ELP, talia={"pose": "fear"}, lena4={"pose": "mund"}), ton=[[0.3, "click", 0, 1.2], [0.8, "click", 0, 1.3]], lines=[]),
