@@ -1,0 +1,1276 @@
+{
+ "nr": 44,
+ "titel": "Der Preis für die Freiheit",
+ "look2": true,
+ "hud": {},
+ "serieName": "WENN DAS LICHT STIRBT",
+ "anzeige": "13",
+ "shots": [
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    1.1,
+    1.72,
+    -53.47
+   ],
+   "camTo": [
+    0.94,
+    1.71,
+    -53.59
+   ],
+   "look": [
+    -1.0,
+    1.47,
+    -55.0
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -1.0,
+      -55.0
+     ],
+     "face": 74,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -54.6
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      1.1,
+      -54.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.3,
+      -53.8
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.7,
+      -55.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "thomas",
+     "text": "Wenn einer hier bleiben muss, damit ihr rauskommt … dann bin ich es.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    1.8,
+    2.0,
+    -48.6
+   ],
+   "camTo": [
+    1.6,
+    1.95,
+    -49.3
+   ],
+   "look": [
+    0.4,
+    1.2,
+    -64.0
+   ],
+   "fov": 48,
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -1.0,
+      -55.0
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -54.6
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      1.1,
+      -54.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.3,
+      -53.8
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.7,
+      -55.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Der Ausgang ist nah. Doch dieser Ort … verlangt ein Opfer.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    -2.17,
+    1.63,
+    -54.19
+   ],
+   "camTo": [
+    -1.97,
+    1.62,
+    -54.22
+   ],
+   "look": [
+    0.4,
+    1.38,
+    -54.6
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -1.0,
+      -55.0
+     ],
+     "face": 74,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -54.6
+     ],
+     "face": -106,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      1.1,
+      -54.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.3,
+      -53.8
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.7,
+      -55.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "text": "Nein, Thomas! Wir gehen alle zusammen … oder gar nicht!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    1.57,
+    1.72,
+    -55.41
+   ],
+   "camTo": [
+    1.37,
+    1.71,
+    -55.38
+   ],
+   "look": [
+    -1.0,
+    1.47,
+    -55.0
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -1.0,
+      -55.0
+     ],
+     "face": 74,
+     "pose": "point",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -54.6
+     ],
+     "face": -106,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      1.1,
+      -54.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.3,
+      -53.8
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.7,
+      -55.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "thomas",
+     "text": "Schau die Kinder an, Sabine! Wir können sie nicht noch eine Nacht hier lassen!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "heartbeat"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.4,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    -0.6,
+    1.58,
+    -56.1
+   ],
+   "camTo": [
+    -0.4,
+    1.57,
+    -56.04
+   ],
+   "look": [
+    1.7,
+    1.33,
+    -55.4
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -1.0,
+      -55.0
+     ],
+     "face": 74,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -54.6
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      1.1,
+      -54.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.3,
+      -53.8
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.7,
+      -55.4
+     ],
+     "face": -82,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    -2.29,
+    1.72,
+    -55.47
+   ],
+   "camTo": [
+    -2.14,
+    1.71,
+    -55.34
+   ],
+   "look": [
+    -0.3,
+    1.47,
+    -53.8
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -1.0,
+      -55.0
+     ],
+     "face": 30,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -54.6
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      1.1,
+      -54.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.3,
+      -53.8
+     ],
+     "face": -150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.7,
+      -55.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "leon",
+     "text": "Papa, nein! Ich bin schuld … ich bleib hier!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "heartbeat"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.4,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    -0.8,
+    1.72,
+    -52.71
+   ],
+   "camTo": [
+    -0.82,
+    1.71,
+    -52.91
+   ],
+   "look": [
+    -1.0,
+    1.47,
+    -55.0
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -1.0,
+      -55.0
+     ],
+     "face": 30,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -54.6
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      1.1,
+      -54.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.3,
+      -53.8
+     ],
+     "face": -150,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.7,
+      -55.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    0.56,
+    0.92,
+    -55.33
+   ],
+   "camTo": [
+    0.51,
+    0.91,
+    -55.63
+   ],
+   "look": [
+    0.2,
+    0.67,
+    -57.2
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -1.0,
+      -55.0
+     ],
+     "face": 151,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -54.6
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      0.2,
+      -57.2
+     ],
+     "face": -29,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.3,
+      -53.8
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.7,
+      -55.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "leo",
+     "text": "Papa … müssen wir wirklich tschüss sagen?",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "riser"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 6.0,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    2.7,
+    1.9,
+    -51.0
+   ],
+   "camTo": [
+    2.5,
+    1.88,
+    -51.8
+   ],
+   "look": [
+    0.5,
+    1.5,
+    -67.0
+   ],
+   "fov": 46,
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -1.0,
+      -55.0
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -54.6
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      1.1,
+      -54.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.3,
+      -53.8
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.7,
+      -55.4
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.1,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    1.4,
+    1.45,
+    -65.0
+   ],
+   "camTo": [
+    1.35,
+    1.45,
+    -64.6
+   ],
+   "look": [
+    0.3,
+    1.25,
+    -55.0
+   ],
+   "fov": 48,
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -1.0,
+      -45.5
+     ],
+     "face": 180,
+     "pose": "run",
+     "scared": true,
+     "move": [
+      0,
+      -1
+     ]
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -45.1
+     ],
+     "face": 180,
+     "pose": "run",
+     "scared": true,
+     "move": [
+      0,
+      -1
+     ]
+    },
+    {
+     "who": "leo",
+     "pos": [
+      1.1,
+      -44.9
+     ],
+     "face": 180,
+     "pose": "run",
+     "scared": true,
+     "move": [
+      0,
+      -1
+     ]
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.3,
+      -44.3
+     ],
+     "face": 180,
+     "pose": "run",
+     "scared": true,
+     "move": [
+      0,
+      -1
+     ]
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.7,
+      -45.9
+     ],
+     "face": 180,
+     "pose": "run",
+     "scared": true,
+     "move": [
+      0,
+      -1
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "hit"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 0.8,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    -0.2,
+    1.62,
+    -61.2
+   ],
+   "camTo": [
+    -0.15,
+    1.6,
+    -60.8
+   ],
+   "look": [
+    0.4,
+    1.35,
+    -58.5
+   ],
+   "fov": 42,
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "sabine",
+     "pos": [
+      0.4,
+      -58.5
+     ],
+     "face": 185,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "unbekannt",
+     "pos": [
+      1.3,
+      -57.4
+     ],
+     "face": -141,
+     "pose": "reach",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "text": "Thomas! Hilf mir!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.9,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 2764864,
+   "skyCol": 2896450,
+   "fogD": 0.06,
+   "lampsOut": 0.01,
+   "lampsFrom": 0,
+   "roadRough": 0.5,
+   "key": 0.35,
+   "rim": 0.7,
+   "camPos": [
+    -2.2,
+    2.3,
+    -53.0
+   ],
+   "camTo": [
+    -2.0,
+    2.25,
+    -53.6
+   ],
+   "look": [
+    0.5,
+    1.2,
+    -66.0
+   ],
+   "fov": 48,
+   "props": [
+    {
+     "type": "durchgang",
+     "pos": [
+      0.5,
+      -67.0
+     ],
+     "rot": 0,
+     "w": 1.6,
+     "hh": 3.2,
+     "i": 2.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.8,
+      -63.5
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      0.8800000000000001,
+      -62.9
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      -0.24,
+      -62.3
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      1.36,
+      -63.9
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Schafft es die Familie … gemeinsam hinaus?",
+     "tone": ""
+    }
+   ]
+  }
+ ]
+}
