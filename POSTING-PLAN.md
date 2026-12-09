@@ -223,5 +223,6 @@ Nur YouTube (Short), täglich 16:30 + 20:30, autoPublish true, isAiGeneratedCont
 Medien: raw.githubusercontent.com/easyfdt/tik-tok/e669e32…/licht/folge-NN/licht-folge-NN.mp4
 - Sa 12.12.: F1, F2 · So 13.12.: F3, F4 · Mo 14.12.: F5, F6 · Di 15.12.: F7, F8
 - Mi 16.12.: F9, F10 · Do 17.12.: F11, F12 · Fr 18.12.: F13, F14 · Sa 19.12. 16:30: F15 (Finale)
-Metricool-IDs: 460778234, 460778434, 460778551, 460778658, 460778753, 460778840, 460778948, 460779115,
+Metricool-IDs: 460778234, 460778434, 460778551, 460853661, 460853782, 460853971, 460778948, 460779115,
 460779257, 460779804, 460779911, 460780008, 460780093, 460780161, 460780345.
+- 09.12.: Folge 4–6 verlängert (74/79/75 s), Videos in Metricool getauscht (Commit c2b2b45).
