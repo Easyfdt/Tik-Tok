@@ -1,0 +1,1092 @@
+{
+ "nr": 46,
+ "titel": "Staffelfinale – Kein Ende in Sicht",
+ "look2": true,
+ "hud": {},
+ "serieName": "WENN DAS LICHT STIRBT",
+ "anzeige": "15",
+ "shots": [
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 3.0,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    2.6,
+    2.2,
+    -19.4
+   ],
+   "camTo": [
+    2.5,
+    2.15,
+    -18.8
+   ],
+   "look": [
+    -0.3,
+    1.1,
+    -12.0
+   ],
+   "fov": 48,
+   "car": {
+    "from": [
+     3.2,
+     -14.5
+    ],
+    "yaw": 90,
+    "beam": 0.22,
+    "cones": true
+   },
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -12.0
+     ],
+     "face": 0,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.5,
+      -12.3
+     ],
+     "face": 0,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.5,
+      -12.7
+     ],
+     "face": 0,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "leo",
+     "pos": [
+      4.0,
+      -12.9
+     ],
+     "face": -80,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Zurück in der echten Welt. Doch der Albtraum … ist nicht vorbei.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    -0.6,
+    1.63,
+    -9.94
+   ],
+   "camTo": [
+    -0.51,
+    1.62,
+    -10.12
+   ],
+   "look": [
+    0.5,
+    1.38,
+    -12.3
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "car": {
+    "from": [
+     3.2,
+     -14.5
+    ],
+    "yaw": 90,
+    "beam": 0.22,
+    "cones": false
+   },
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -12.0
+     ],
+     "face": 105,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.5,
+      -12.3
+     ],
+     "face": -75,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.5,
+      -12.7
+     ],
+     "face": 30,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "leo",
+     "pos": [
+      4.0,
+      -12.9
+     ],
+     "face": -80,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "text": "Wir sind raus … wir sind wirklich wieder zu Hause.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    1.07,
+    1.72,
+    -13.99
+   ],
+   "camTo": [
+    0.94,
+    1.71,
+    -13.84
+   ],
+   "look": [
+    -0.6,
+    1.47,
+    -12.0
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "car": {
+    "from": [
+     3.2,
+     -14.5
+    ],
+    "yaw": 90,
+    "beam": 0.22,
+    "cones": false
+   },
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -12.0
+     ],
+     "face": 105,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.5,
+      -12.3
+     ],
+     "face": -75,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.5,
+      -12.7
+     ],
+     "face": 30,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "leo",
+     "pos": [
+      4.0,
+      -12.9
+     ],
+     "face": -80,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "thomas",
+     "text": "Alles wird gut. Wir sind in Sicherheit.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain",
+    "heartbeat"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.1,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    -0.65,
+    1.63,
+    -10.31
+   ],
+   "camTo": [
+    -0.57,
+    1.62,
+    -10.44
+   ],
+   "look": [
+    0.5,
+    1.38,
+    -12.3
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "car": {
+    "from": [
+     3.2,
+     -14.5
+    ],
+    "yaw": 90,
+    "beam": 0.22,
+    "cones": false
+   },
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -12.0
+     ],
+     "face": 105,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.5,
+      -12.3
+     ],
+     "face": -75,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.5,
+      -12.7
+     ],
+     "face": 30,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "leo",
+     "pos": [
+      4.0,
+      -12.9
+     ],
+     "face": -80,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    -1.95,
+    1.58,
+    -10.14
+   ],
+   "camTo": [
+    -1.91,
+    1.57,
+    -10.39
+   ],
+   "look": [
+    -1.5,
+    1.33,
+    -12.7
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "car": {
+    "from": [
+     3.2,
+     -14.5
+    ],
+    "yaw": 90,
+    "beam": 0.22,
+    "cones": false
+   },
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -12.0
+     ],
+     "face": 105,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.5,
+      -12.3
+     ],
+     "face": -75,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.5,
+      -12.7
+     ],
+     "face": 30,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "leo",
+     "pos": [
+      4.0,
+      -12.9
+     ],
+     "face": -80,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Aber … wo ist Leon? Und warum ist es hier so still?",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain",
+    "riser"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 6.0,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    0.6,
+    1.5,
+    -7.6
+   ],
+   "camTo": [
+    1.5,
+    1.38,
+    -8.7
+   ],
+   "look": [
+    4.0,
+    0.8,
+    -12.9
+   ],
+   "fov": 44,
+   "car": {
+    "from": [
+     3.2,
+     -14.5
+    ],
+    "yaw": 90,
+    "beam": 0.22,
+    "cones": false
+   },
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -12.0
+     ],
+     "face": 105,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.5,
+      -12.3
+     ],
+     "face": -75,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.5,
+      -12.7
+     ],
+     "face": 30,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "leo",
+     "pos": [
+      4.0,
+      -12.9
+     ],
+     "face": -80,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    2.44,
+    0.92,
+    -11.81
+   ],
+   "camTo": [
+    2.69,
+    0.91,
+    -11.98
+   ],
+   "look": [
+    4.0,
+    0.67,
+    -12.9
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "car": {
+    "from": [
+     3.2,
+     -14.5
+    ],
+    "yaw": 90,
+    "beam": 0.22,
+    "cones": false
+   },
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -12.0
+     ],
+     "face": 105,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.5,
+      -12.3
+     ],
+     "face": -75,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.5,
+      -12.7
+     ],
+     "face": 30,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "leo",
+     "pos": [
+      4.0,
+      -12.9
+     ],
+     "face": -80,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "leo",
+     "text": "Mama … der Mann im Nebel hat gesagt, er kommt uns besuchen.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain",
+    "heartbeat"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.4,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    2.38,
+    1.63,
+    -10.98
+   ],
+   "camTo": [
+    2.26,
+    1.62,
+    -11.07
+   ],
+   "look": [
+    0.5,
+    1.38,
+    -12.3
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "car": {
+    "from": [
+     3.2,
+     -14.5
+    ],
+    "yaw": 90,
+    "beam": 0.22,
+    "cones": false
+   },
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -12.0
+     ],
+     "face": 101,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.5,
+      -12.3
+     ],
+     "face": 100,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.5,
+      -12.7
+     ],
+     "face": 92,
+     "pose": "stand",
+     "scared": false
+    },
+    {
+     "who": "leo",
+     "pos": [
+      4.0,
+      -12.9
+     ],
+     "face": -80,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain",
+    "steps"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 6.0,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    -0.3,
+    1.7,
+    -40.0
+   ],
+   "camTo": [
+    -0.3,
+    1.68,
+    -39.0
+   ],
+   "look": [
+    -0.9,
+    1.0,
+    -12.0
+   ],
+   "fov": 44,
+   "car": {
+    "from": [
+     -0.9,
+     -34.0
+    ],
+    "to": [
+     -0.9,
+     -19.0
+    ],
+    "yaw": 180,
+    "beam": 0.3,
+    "cones": false
+   },
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -12.0
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.5,
+      -12.3
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.5,
+      -12.7
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    -2.51,
+    1.79,
+    -14.83
+   ],
+   "camTo": [
+    -2.48,
+    1.78,
+    -15.03
+   ],
+   "look": [
+    -2.1,
+    1.54,
+    -17.4
+   ],
+   "fov": 40,
+   "focus": "ort",
+   "car": {
+    "from": [
+     -0.9,
+     -19.0
+    ],
+    "yaw": 180,
+    "beam": 0.3,
+    "cones": false
+   },
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      0.020000000000000018,
+      -18.1
+     ],
+     "rot": 90,
+     "h": 0.72,
+     "w": 0.55,
+     "col": "rgba(200,206,216,0.85)"
+    }
+   ],
+   "chars": [
+    {
+     "who": "arthur",
+     "pos": [
+      -2.1,
+      -17.4
+     ],
+     "face": 16,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "text": "Habt ihr wirklich geglaubt … man verlässt diesen Ort so einfach?",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 4.199999999999999,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    1.3000000000000003,
+    0.85,
+    -17.7
+   ],
+   "camTo": [
+    0.9500000000000001,
+    0.83,
+    -17.88
+   ],
+   "look": [
+    0.020000000000000018,
+    0.72,
+    -18.1
+   ],
+   "fov": 40,
+   "car": {
+    "from": [
+     -0.9,
+     -19.0
+    ],
+    "yaw": 180,
+    "beam": 0.3,
+    "cones": false
+   },
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      0.020000000000000018,
+      -18.1
+     ],
+     "rot": 90,
+     "h": 0.72,
+     "w": 0.55,
+     "col": "rgba(200,206,216,0.85)"
+    }
+   ],
+   "chars": [
+    {
+     "who": "arthur",
+     "pos": [
+      -2.1,
+      -17.4
+     ],
+     "face": 16,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "landstrasse",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "rain"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.9,
+   "min": 2.4,
+   "exp": 1.05,
+   "fogCol": 1712690,
+   "fogD": 0.035,
+   "roadRough": 0.15,
+   "key": 0.4,
+   "rim": 0.7,
+   "camPos": [
+    -5.2,
+    2.6,
+    -9.0
+   ],
+   "camTo": [
+    -4.9,
+    2.55,
+    -9.5
+   ],
+   "look": [
+    -0.6,
+    1.0,
+    -15.5
+   ],
+   "fov": 50,
+   "car": {
+    "from": [
+     -0.9,
+     -19.0
+    ],
+    "yaw": 180,
+    "beam": 0.3,
+    "cones": false
+   },
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      0.020000000000000018,
+      -18.1
+     ],
+     "rot": 90,
+     "h": 0.72,
+     "w": 0.55,
+     "col": "rgba(200,206,216,0.85)"
+    }
+   ],
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -12.0
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      0.5,
+      -12.3
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      -1.5,
+      -12.7
+     ],
+     "face": 180,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      4.0,
+      -12.9
+     ],
+     "face": 180,
+     "pose": "stare",
+     "noBlink": true
+    },
+    {
+     "who": "arthur",
+     "pos": [
+      -2.1,
+      -17.4
+     ],
+     "face": 16,
+     "pose": "stare",
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Wer sitzt in diesem Auto? Und wo … ist Leon?",
+     "tone": ""
+    }
+   ]
+  }
+ ]
+}
