@@ -36,7 +36,7 @@ shots = [
  S(licht="daemmer", dof=False, namesAll=False, camPos=[-0.6, 1.2, -4.3], camTo=[-1.2, 1.0, -4.6], look=[-2.9, 0.6, -6.3], lookTo=[-3.2, 0.4, -5.6], fov=48, focus="laden",
    chars=grp(), lines=[VO("Wir sind nur noch zu viert.")]),
  S(licht="dunkel", cam="close", focus="talia", angle=F["talia"] + 20, chars=grp(), lines=[VO("Talia.")]),
- S(licht="hell", cam="close", focus="elias", angle=-110, chars=grp(), lines=[VO("Elias.")]),
+ S(licht="hell", cam="close", focus="elias", angle=-95, key=3.5, exp=0.88, chars=grp(), lines=[VO("Elias.")]),
  S(licht="dunkel", cam="close", focus="lena4", angle=F["lena4"] + 10, chars=grp(lena4={"pose": "mund"}), lines=[VO("Und die kleine Lena.")]),
  S(licht="hell", camPos=[3.3, 3.05, -0.6], camTo=[3.0, 2.7, -0.9], look=[-0.5, 0.3, -3.6], lookTo=[-1.0, 0.3, -4.2], fov=50, focus="laden",
    chars=grp(), lines=[VO("Und draußen jagt etwas, das jedes Geräusch hört.")]),
