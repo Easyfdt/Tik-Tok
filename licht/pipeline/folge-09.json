@@ -1,0 +1,1543 @@
+{
+ "nr": 40,
+ "titel": "Die Nacht der Schatten",
+ "look2": true,
+ "hud": {},
+ "serieName": "WENN DAS LICHT STIRBT",
+ "anzeige": "9",
+ "shots": [
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 3.0,
+   "exp": 0.8,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    -1.2,
+    2.1,
+    4.7
+   ],
+   "camTo": [
+    -0.9,
+    2.0,
+    4.0
+   ],
+   "look": [
+    1.4,
+    1.1,
+    -1.6
+   ],
+   "fov": 50,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Die dunkelste Nacht. Die Familie ist geschwächt, gespalten … und umzingelt.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "klopfen"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.9,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    1.97,
+    1.72,
+    -1.04
+   ],
+   "camTo": [
+    1.68,
+    1.71,
+    -1.08
+   ],
+   "look": [
+    -0.6,
+    1.47,
+    -1.4
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "point",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "thomas",
+     "text": "Stellt die Schränke vor die Tür! Jetzt!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.9,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    -3.1,
+    1.63,
+    4.45
+   ],
+   "camTo": [
+    -2.92,
+    1.62,
+    4.21
+   ],
+   "look": [
+    -1.5,
+    1.38,
+    2.4
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "text": "Finn … bitte sag was. Ich erkenn dich nicht mehr.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "heartbeat"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.4,
+   "exp": 0.9,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    -2.22,
+    1.26,
+    1.16
+   ],
+   "camTo": [
+    -2.32,
+    1.25,
+    1.39
+   ],
+   "look": [
+    -3.0,
+    1.01,
+    3.0
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.9,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    -1.12,
+    1.58,
+    0.96
+   ],
+   "camTo": [
+    -0.89,
+    1.57,
+    1.15
+   ],
+   "look": [
+    0.9,
+    1.33,
+    2.6
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -159,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Papa, sie sind auf dem Dach! Ich höre Schritte über uns!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "steps",
+    "riser"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 3.6,
+   "exp": 0.9,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    0.4,
+    1.5,
+    2.2
+   ],
+   "camTo": [
+    0.4,
+    1.45,
+    1.9
+   ],
+   "look": [
+    0.0,
+    3.4,
+    0.2
+   ],
+   "fov": 52,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 0.9,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    3.04,
+    1.72,
+    2.14
+   ],
+   "camTo": [
+    2.77,
+    1.71,
+    2.01
+   ],
+   "look": [
+    0.7,
+    1.47,
+    1.0
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "point",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "leon",
+     "text": "Wir müssen in den Keller! Dort sind dicke Wände!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 0.9,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    0.09,
+    1.93,
+    -0.3
+   ],
+   "camTo": [
+    0.41,
+    1.92,
+    -0.18
+   ],
+   "look": [
+    2.7,
+    1.68,
+    0.7
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "viktor",
+     "text": "Im Keller ist kein Ausgang. Wenn ihr da runtergeht, seid ihr in einer Falle!",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.4,
+   "exp": 0.9,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    3.2,
+    1.58,
+    1.9
+   ],
+   "camTo": [
+    3.0,
+    1.57,
+    1.96
+   ],
+   "look": [
+    0.9,
+    1.33,
+    2.6
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": 137,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind",
+    "heartbeat"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 3.6,
+   "exp": 0.9,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    1.24,
+    1.72,
+    -0.02
+   ],
+   "camTo": [
+    1.08,
+    1.71,
+    -0.14
+   ],
+   "look": [
+    -0.6,
+    1.47,
+    -1.4
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 28,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "hit",
+    "klopfen"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 1.8,
+   "exp": 0.12,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    0.6,
+    1.6,
+    -0.4
+   ],
+   "camTo": [
+    0.6,
+    1.6,
+    -0.4
+   ],
+   "look": [
+    2.6,
+    1.3,
+    -3.0
+   ],
+   "fov": 46,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      -3.0,
+      3.0
+     ],
+     "face": 137,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "heartbeat"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 4.800000000000001,
+   "exp": 0.85,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    0.5,
+    1.2,
+    -0.8
+   ],
+   "camTo": [
+    0.75,
+    1.18,
+    -1.15
+   ],
+   "look": [
+    2.3,
+    1.0,
+    -2.5
+   ],
+   "fov": 42,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      2.15,
+      -2.2
+     ],
+     "face": 151,
+     "pose": "reach",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.35,
+   "post": 0.9,
+   "min": 2.4,
+   "exp": 0.9,
+   "props": [
+    {
+     "type": "aschekreis",
+     "pos": [
+      -1.0,
+      1.6
+     ],
+     "r": 1.0
+    },
+    {
+     "type": "licht",
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "h": 0.3,
+     "i": 0.6
+    }
+   ],
+   "camPos": [
+    -0.2,
+    2.5,
+    0.9
+   ],
+   "camTo": [
+    0.0,
+    2.45,
+    0.6
+   ],
+   "look": [
+    2.2,
+    0.9,
+    -2.3
+   ],
+   "fov": 48,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "thomas",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "face": 117,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "viktor",
+     "pos": [
+      2.7,
+      0.7
+     ],
+     "face": -81,
+     "pose": "stand",
+     "scared": false,
+     "noBlink": true
+    },
+    {
+     "who": "leon",
+     "pos": [
+      0.7,
+      1.0
+     ],
+     "face": 99,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "sabine",
+     "pos": [
+      -1.5,
+      2.4
+     ],
+     "face": -68,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "mara",
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "face": -169,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "finn2",
+     "pos": [
+      2.15,
+      -2.2
+     ],
+     "face": 151,
+     "pose": "reach",
+     "scared": false,
+     "noBlink": true,
+     "voidEyes": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Öffnet Finn die Tür?",
+     "tone": ""
+    }
+   ]
+  }
+ ]
+}
