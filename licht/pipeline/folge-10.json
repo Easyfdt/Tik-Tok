@@ -1,0 +1,850 @@
+{
+ "nr": 41,
+ "titel": "Das Zeichen im Staub",
+ "look2": true,
+ "hud": {},
+ "serieName": "WENN DAS LICHT STIRBT",
+ "anzeige": "10",
+ "shots": [
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind",
+    "steps"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 3.0,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    }
+   ],
+   "camPos": [
+    0.5,
+    1.75,
+    -0.1
+   ],
+   "camTo": [
+    0.1,
+    1.7,
+    0.2
+   ],
+   "look": [
+    -2.8,
+    1.05,
+    2.85
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -150,
+     "pose": "look",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 148,
+     "pose": "fear",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Ein Versteck. Ein Zeichen an der Wand. Und ein Geheimnis, das nie jemand finden sollte.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    }
+   ],
+   "camPos": [
+    -1.89,
+    0.92,
+    1.92
+   ],
+   "camTo": [
+    -2.06,
+    0.91,
+    2.03
+   ],
+   "look": [
+    -3.4,
+    0.67,
+    2.9
+   ],
+   "fov": 42,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -150,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 148,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "leo",
+     "text": "Mara … die Frau mit den Narben hat gesagt, der Ort braucht immer ein neues Herz.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    }
+   ],
+   "camPos": [
+    -4.33,
+    1.58,
+    1.31
+   ],
+   "camTo": [
+    -4.08,
+    1.57,
+    1.48
+   ],
+   "look": [
+    -2.2,
+    1.33,
+    2.8
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -150,
+     "pose": "reach",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 148,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Was meinst du damit, Leo? Wer hat das gesagt?",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    }
+   ],
+   "camPos": [
+    -2.23,
+    0.92,
+    1.81
+   ],
+   "camTo": [
+    -2.38,
+    0.91,
+    1.95
+   ],
+   "look": [
+    -3.4,
+    0.67,
+    2.9
+   ],
+   "fov": 42,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -150,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 148,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "leo",
+     "text": "Clara. Sie hat gesagt, wir dürfen niemandem trauen – nicht mal Papa.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 5.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    }
+   ],
+   "camPos": [
+    -2.6,
+    1.58,
+    0.53
+   ],
+   "camTo": [
+    -2.56,
+    1.57,
+    0.73
+   ],
+   "look": [
+    -2.2,
+    1.33,
+    2.8
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -150,
+     "pose": "stand",
+     "scared": true,
+     "noBlink": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 148,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind",
+    "riser"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 4.800000000000001,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    }
+   ],
+   "camPos": [
+    -3.3,
+    1.5,
+    0.1
+   ],
+   "camTo": [
+    -3.55,
+    1.45,
+    0.95
+   ],
+   "look": [
+    -4.47,
+    1.35,
+    2.4
+   ],
+   "fov": 44,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -100,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 148,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 2.4,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    }
+   ],
+   "camPos": [
+    -3.05,
+    1.58,
+    1.33
+   ],
+   "camTo": [
+    -2.98,
+    1.57,
+    1.46
+   ],
+   "look": [
+    -2.2,
+    1.33,
+    2.8
+   ],
+   "fov": 44,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -100,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 148,
+     "pose": "stand",
+     "scared": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mara",
+     "text": "Das Zeichen ist überall … in jedem Haus, auf jedem Schild.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "steps",
+    "heartbeat"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 3.6,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    }
+   ],
+   "camPos": [
+    -3.07,
+    0.92,
+    1.03
+   ],
+   "camTo": [
+    -3.1,
+    0.91,
+    1.23
+   ],
+   "look": [
+    -3.4,
+    0.67,
+    2.9
+   ],
+   "fov": 42,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -100,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 135,
+     "pose": "fear",
+     "scared": true,
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "hit"
+   ],
+   "cut": "hard",
+   "pre": 0,
+   "post": 0,
+   "min": 1.8,
+   "exp": 0.12,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    },
+    {
+     "type": "lampe",
+     "pos": [
+      2.44,
+      -1.95
+     ],
+     "rot": -49,
+     "h": 1.15,
+     "i": 12,
+     "drop": 0.5
+    }
+   ],
+   "camPos": [
+    -1.6,
+    1.4,
+    1.6
+   ],
+   "camTo": [
+    -1.6,
+    1.4,
+    1.6
+   ],
+   "look": [
+    2.5,
+    1.4,
+    -2.6
+   ],
+   "fov": 44,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -150,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 148,
+     "pose": "stand",
+     "scared": true
+    },
+    {
+     "who": "clara",
+     "pos": [
+      2.5,
+      -2.5
+     ],
+     "face": -42,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.4,
+   "post": 0.85,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    },
+    {
+     "type": "lampe",
+     "pos": [
+      2.44,
+      -1.95
+     ],
+     "rot": -49,
+     "h": 1.15,
+     "i": 12,
+     "drop": 0.5
+    }
+   ],
+   "camPos": [
+    2.77,
+    1.65,
+    0.09
+   ],
+   "camTo": [
+    2.74,
+    1.64,
+    -0.21
+   ],
+   "look": [
+    2.5,
+    1.4,
+    -2.5
+   ],
+   "fov": 40,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -150,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 148,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "clara",
+     "pos": [
+      2.5,
+      -2.5
+     ],
+     "face": -42,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "clara",
+     "text": "Gut gefunden, Mara. Jetzt weißt du zu viel.",
+     "tone": ""
+    }
+   ]
+  },
+  {
+   "set": "huette",
+   "fx": [
+    "dunkel"
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "cut": "hard",
+   "pre": 0.35,
+   "post": 0.9,
+   "min": 2.4,
+   "exp": 0.95,
+   "props": [
+    {
+     "type": "zeichen",
+     "pos": [
+      -4.47,
+      2.4
+     ],
+     "rot": 90,
+     "h": 1.35,
+     "w": 0.9
+    },
+    {
+     "type": "lampe",
+     "pos": [
+      2.44,
+      -1.95
+     ],
+     "rot": -49,
+     "h": 1.15,
+     "i": 12,
+     "drop": 0.5
+    }
+   ],
+   "camPos": [
+    -1.5,
+    2.2,
+    3.6
+   ],
+   "camTo": [
+    -1.45,
+    2.15,
+    3.3
+   ],
+   "look": [
+    1.2,
+    0.9,
+    -1.6
+   ],
+   "fov": 60,
+   "focus": "main",
+   "chars": [
+    {
+     "who": "mara",
+     "pos": [
+      -2.2,
+      2.8
+     ],
+     "face": -150,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "leo",
+     "pos": [
+      -3.4,
+      2.9
+     ],
+     "face": 148,
+     "pose": "fear",
+     "scared": true
+    },
+    {
+     "who": "clara",
+     "pos": [
+      2.5,
+      -2.5
+     ],
+     "face": -42,
+     "pose": "stare",
+     "scared": false,
+     "noBlink": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "erz",
+     "text": "Ist Clara für … oder gegen die Familie?",
+     "tone": ""
+    }
+   ]
+  }
+ ]
+}
