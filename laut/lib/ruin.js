@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 import { canvasTex, noise, heightCanvas, heightToNormal, rnd, reseed, rep, softTex } from './tex.js';
 
-export function buildRuin(scene) {
+export function buildRuin(scene, opts = {}) {
   reseed(9001);
-  const G = new THREE.Group(); scene.add(G);
+  const G = new THREE.Group(); (opts.parent || scene).add(G);
   const upd = [];
   const mesh = (geo, mat, parent = G, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) => { const m = new THREE.Mesh(geo, mat); m.position.set(...pos); m.rotation.set(...rot); m.scale.set(...scl); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
   const box = (w, h, d, mat, pos, rot, parent) => mesh(new THREE.BoxGeometry(w, h, d), mat, parent, pos, rot);
@@ -51,7 +51,7 @@ export function buildRuin(scene) {
     woodDark: stdM({ map: rep(woodC, 1, 1), color: 0x7a6a5a, roughness: 0.85 }),
     rust: stdM({ map: rustC, roughness: 0.85, metalness: 0.35 }),
     carPaint: stdM({ map: paintRust('#5a6a72'), roughness: 0.75, metalness: 0.25 }),
-    steel: stdM({ color: 0x8a8e94, roughness: 0.55, metalness: 0.6 }),
+    steel: stdM({ color: 0x8a8e94, roughness: 0.72, metalness: 0.45 }),
     darkSteel: stdM({ color: 0x3a3c40, roughness: 0.6, metalness: 0.5 }),
     concrete: stdM({ map: concreteC, roughness: 0.95 }),
     moss: stdM({ map: mossC, roughness: 1 }),
@@ -67,7 +67,7 @@ export function buildRuin(scene) {
     town: stdM({ map: townSign, roughness: 0.6, metalness: 0.2 }),
     open: stdM({ map: openSign, roughness: 0.8 }),
     cardboard: stdM({ color: 0x8a6a44, roughness: 0.95 }),
-    can: stdM({ color: 0x9aa0a4, roughness: 0.45, metalness: 0.65 }),
+    can: stdM({ color: 0x9aa0a4, roughness: 0.78, metalness: 0.3 }),
     cup: stdM({ color: 0xa8acb2, roughness: 0.38, metalness: 0.8 }),
     clawMark: stdM({ color: 0x1a1612, roughness: 1, transparent: true, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false }),
   };
@@ -201,15 +201,52 @@ export function buildRuin(scene) {
   const pole = new THREE.Group(); pole.position.set(-5.5, -0.15, 12); pole.rotation.z = 0.14; G.add(pole); mesh(new THREE.CylinderGeometry(0.1, 0.13, 8, 10), M.woodDark, pole, [0, 4, 0]); box(1.6, 0.1, 0.1, M.woodDark, [0, 7.6, 0], [0, 0, 0], pole);
   { const c = new THREE.CatmullRomCurve3([new THREE.Vector3(-6.6, 7.5, 12), new THREE.Vector3(-2, 4.2, 11), new THREE.Vector3(1.5, 1.2, 10.5), new THREE.Vector3(2.2, -0.12, 10)]); mesh(new THREE.TubeGeometry(c, 40, 0.018, 6), M.black, G); }
 
+  // ---------------- Zusatz-Details (lebendiger, kaputter) ----------------
+  // Plakate an der Innenwand (lesbar, vergilbt, eingerissen)
+  const poster = (txt, sub, col, x, y, z, ry, w = 0.7, h = 0.95) => { const tx = canvasTex(512, 700, (g, W2, H2) => { g.fillStyle = '#d8ccb0'; g.fillRect(0, 0, W2, H2); g.globalAlpha = 0.35; noise(g, W2, H2, 40, '#c0b090'); g.globalAlpha = 1; g.fillStyle = col; g.fillRect(30, 30, W2 - 60, 220); g.fillStyle = '#f0e8d8'; g.font = 'bold 76px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.fillText(txt, W2 / 2, 170); g.fillStyle = '#2a2420'; g.font = 'bold 40px "DejaVu Sans", sans-serif'; sub.forEach((l, i) => g.fillText(l, W2 / 2, 330 + i * 60)); g.fillStyle = 'rgba(80,60,30,0.35)'; for (let i = 0; i < 6; i++) { const gx = rnd() * W2, gr = g.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, 'rgba(90,70,40,0)'); gr.addColorStop(1, 'rgba(90,70,40,0.5)'); g.fillStyle = gr; g.fillRect(gx, 0, 10 + rnd() * 20, H2); } g.clearRect(W2 - 140, H2 - 120, 140, 120); g.beginPath(); g.moveTo(W2 - 140, H2); g.lineTo(W2, H2 - 160); g.lineTo(W2, H2); g.fillStyle = 'rgba(0,0,0,0)'; });
+    const m = mesh(new THREE.PlaneGeometry(w, h), stdM({ map: tx, roughness: 0.95, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }), G, [x, y, z], [0, ry, 0.02 * (rnd() - 0.5)]); m.castShadow = false; return m; };
+  poster('VERMISST', ['Familie Brandt', 'zuletzt gesehen', 'am Marktplatz', 'Bitte melden!'], '#8a2a22', -3.86, 1.75, -5.6, Math.PI / 2);
+  poster('EVAKUIERUNG', ['Sammelpunkt:', 'Funkstation', 'am Felshügel', 'KEIN LÄRM!'], '#2a4a6a', 3.86, 1.6, -1.4, -Math.PI / 2, 0.75, 1.0);
+  poster('ANGEBOT', ['Schrauben-Set', 'nur 4,99 €', 'Eisenwaren', 'Krüger'], '#c08a20', 0.9, 1.85, -6.86, 0, 0.6, 0.8);
+  // Hängende Deckenlampe (aus) an zwei Ketten, eine gerissen – pendelt kaum merklich
+  const hl = new THREE.Group(); hl.position.set(1.4, H - 0.02, -2.0); G.add(hl);
+  const chainM = M.darkSteel; mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.9, 6), chainM, hl, [-0.25, -0.45, 0]); mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.5, 6), chainM, hl, [0.25, -0.25, 0]);
+  const shade = new THREE.Group(); shade.position.set(0, -0.9, 0); shade.rotation.z = 0.35; hl.add(shade); box(0.9, 0.08, 0.22, stdM({ color: 0xd8d8d0, roughness: 0.6 }), [0, 0, 0], [0, 0, 0], shade); box(0.86, 0.03, 0.18, stdM({ color: 0x3a3a3a, roughness: 0.9 }), [0, -0.05, 0], [0, 0, 0], shade);
+  upd.push(t => { hl.rotation.z = Math.sin(t * 0.5) * 0.015; });
+  // Herabhängende Kabel aus dem Deckenloch
+  for (let i = 0; i < 4; i++) { const x = -1.4 + i * 0.7, z = -2.7 - rnd() * 1.5, L = 0.6 + rnd() * 1.2; const c = new THREE.CatmullRomCurve3([new THREE.Vector3(x, H, z), new THREE.Vector3(x + 0.1, H - L * 0.5, z + 0.05), new THREE.Vector3(x + 0.05 + rnd() * 0.2, H - L, z + 0.1)]); mesh(new THREE.TubeGeometry(c, 16, 0.008, 5), M.black, G); }
+  // Papiere/Zettel und Laub auf dem Boden
+  const paperM = stdM({ color: 0xd8d0bc, roughness: 0.95, side: THREE.DoubleSide }), leafM = stdM({ color: 0x6a4a28, roughness: 0.95, side: THREE.DoubleSide });
+  for (let i = 0; i < 26; i++) { const m = mesh(new THREE.PlaneGeometry(0.21, 0.29), paperM, G, [-3.5 + rnd() * 7, 0.004 + i * 0.0003, -6.5 + rnd() * 6.2], [-Math.PI / 2 + (rnd() - 0.5) * 0.1, 0, rnd() * 6]); m.castShadow = false; }
+  for (let i = 0; i < 60; i++) { const m = mesh(new THREE.PlaneGeometry(0.07, 0.05), leafM, G, [-3.6 + rnd() * 7.2, 0.003 + i * 0.0001, -1.8 + rnd() * 1.7], [-Math.PI / 2, 0, rnd() * 6]); m.castShadow = false; }
+  for (let i = 0; i < 80; i++) { const m = mesh(new THREE.PlaneGeometry(0.07, 0.05), leafM, G, [-10 + rnd() * 20, 0.002 + (i % 9) * 0.0002, 0.2 + rnd() * 2.9], [-Math.PI / 2, 0, rnd() * 6]); m.castShadow = false; }
+  // Einkaufswagen, umgekippt
+  const cart = new THREE.Group(); cart.position.set(2.6, 0.3, -1.4); cart.rotation.set(0, 0.7, Math.PI / 2 - 0.1); G.add(cart);
+  for (let i = 0; i <= 6; i++) { box(0.012, 0.5, 0.012, M.steel, [-0.3 + i * 0.1, 0.25, 0.25], [0, 0, 0], cart); box(0.012, 0.5, 0.012, M.steel, [-0.3 + i * 0.1, 0.25, -0.25], [0, 0, 0], cart); }
+  for (let i = 0; i <= 5; i++) box(0.012, 0.5, 0.012, M.steel, [0.3, 0.25, -0.25 + i * 0.1], [0, 0, 0], cart);
+  for (const y of [0.02, 0.5]) { box(0.62, 0.015, 0.015, M.steel, [0, y, 0.25], [0, 0, 0], cart); box(0.62, 0.015, 0.015, M.steel, [0, y, -0.25], [0, 0, 0], cart); box(0.015, 0.015, 0.5, M.steel, [0.3, y, 0], [0, 0, 0], cart); box(0.015, 0.015, 0.5, M.steel, [-0.3, y, 0], [0, 0, 0], cart); }
+  for (const z of [-0.22, 0.22]) mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 12), M.tire, cart, [-0.28, -0.05, z], [Math.PI / 2, 0, 0]);
+  // Spinnweben in den Ecken (dünne, matte Fäden)
+  const webM = new THREE.MeshBasicMaterial({ color: 0xc8c8c0, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false });
+  for (const [cx, cz, sx, sz] of [[-3.87, -6.87, 1, 1], [3.87, -6.87, -1, 1], [-3.87, -0.2, 1, -1]]) { const web = new THREE.Group(); web.position.set(cx, H - 0.02, cz); G.add(web); for (let k = 0; k < 7; k++) { const a = k / 6 * Math.PI / 2; const c = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(sx * Math.cos(a) * 0.3, -Math.sin(a) * 0.3 - 0.05, sz * Math.cos(a) * 0.15), new THREE.Vector3(sx * Math.cos(a) * 0.55, -Math.sin(a) * 0.55, sz * Math.cos(a) * 0.3)]); const m = new THREE.Mesh(new THREE.TubeGeometry(c, 8, 0.002, 3), webM); web.add(m); } }
+  // Pfütze im Laden (Regenwasser durch das Deckenloch) – matt spiegelnd
+  mesh(new THREE.CircleGeometry(0.7, 28), stdM({ color: 0x1e2226, roughness: 0.25, metalness: 0.3, transparent: true, opacity: 0.7, polygonOffset: true, polygonOffsetFactor: -1, depthWrite: false }), G, [0.2, 0.003, -4.4], [-Math.PI / 2, 0, 0], [1, 0.6, 1]).castShadow = false;
+  // zweites Auto weiter hinten (umgekippt) + Mülltonnen + Absperrbake
+  const car2 = new THREE.Group(); car2.position.set(6.5, 0.6, 12.5); car2.rotation.set(0, -0.5, Math.PI - 0.08); G.add(car2); box(3.8, 0.9, 1.7, M.carPaint, [0, 0, 0], [0, 0, 0], car2); box(2.0, 0.6, 1.5, M.carPaint, [-0.3, 0.7, 0], [0, 0, 0], car2); for (const x of [-1.2, 1.2]) for (const z of [-0.85, 0.85]) mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 18), M.tire, car2, [x, -0.45, z], [Math.PI / 2, 0, 0]);
+  for (const [x, z, r] of [[4.6, 2.4, 0.2], [5.2, 2.6, -1.5]]) { const b = new THREE.Group(); b.position.set(x, 0, z); b.rotation.set(r < 0 ? Math.PI / 2 : 0, r, 0); if (r < 0) b.position.y = 0.32; G.add(b); mesh(new THREE.CylinderGeometry(0.3, 0.27, 0.95, 16), stdM({ map: paintRust('#2a4a3a'), roughness: 0.75, metalness: 0.3 }), b, [0, 0.48, 0]); mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 16), M.darkSteel, b, [0, 0.98, 0]); }
+  const bake = new THREE.Group(); bake.position.set(-1.0, -0.15, 5.0); bake.rotation.set(0, 0.3, 1.45); G.add(bake); box(0.25, 1.0, 0.1, stdM({ map: canvasTex(64, 256, (g, w, h) => { for (let y = -h; y < h; y += 40) { g.fillStyle = (y / 40) % 2 ? '#c82a1a' : '#e8e0d0'; g.save(); g.translate(0, y); g.transform(1, 0.5, 0, 1, 0, 0); g.fillRect(0, 0, w, 40); g.restore(); } }), roughness: 0.7 }), [0, 0.5, 0], [0, 0, 0], bake);
+  // Vögel (Krähen) auf der Hausfassade gegenüber – bewegen nur den Kopf
+  const crowM = stdM({ color: 0x0c0c0e, roughness: 0.7 }); const crows = [];
+  for (const [x, y] of [[2.0, 6.62], [2.5, 6.62], [-8.2, 3.62]]) { const c = new THREE.Group(); c.position.set(x, y - 0.15, 16.7); c.rotation.y = Math.PI; G.add(c); box(0.12, 0.12, 0.26, crowM, [0, 0.08, 0], [0.3, 0, 0], c); const hd = new THREE.Group(); hd.position.set(0, 0.18, 0.12); c.add(hd); box(0.08, 0.08, 0.1, crowM, [0, 0, 0], [0, 0, 0], hd); box(0.02, 0.02, 0.07, stdM({ color: 0x2a2a2a }), [0, -0.01, 0.07], [0, 0, 0], hd); crows.push(hd); }
+  upd.push(t => crows.forEach((h, i) => { h.rotation.y = Math.sin(t * 0.7 + i * 2) * 0.6; }));
   // ---------------- Licht, Nebel, Staub ----------------
-  scene.background = new THREE.Color(0x6e7884);
-  scene.fog = new THREE.FogExp2(0x6e7884, 0.075);
-  const hemi = new THREE.HemisphereLight(0x9aa8b8, 0x3a3430, 1.1); scene.add(hemi);
+  if (!opts.engine) { scene.background = new THREE.Color(0x6e7884); scene.fog = new THREE.FogExp2(0x6e7884, 0.075); }
+  const hemi = new THREE.HemisphereLight(0x9aa8b8, 0x3a3430, 1.1); G.add(hemi);
   // kaltes, diffuses Tageslicht von oben (fällt durch das Deckenloch und die Front) – konstant, keine Bewegung
   const sun = new THREE.DirectionalLight(0xc8d4e0, 2.4); sun.position.set(-3, 14, 6); sun.target.position.set(0, 0, -2); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
-  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 14, bottom: -10, near: 1, far: 40 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3; scene.add(sun, sun.target);
+  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 14, bottom: -10, near: 1, far: 40 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3; G.add(sun, sun.target);
   // weiches Fülllicht innen (warm-grau, wie Licht von Staub reflektiert)
-  const fillIn = new THREE.PointLight(0xb8b0a0, 14, 10, 1.4); fillIn.position.set(0.5, 2.7, -2.2); scene.add(fillIn);
+  const fillIn = new THREE.PointLight(0xb8b0a0, 14, 10, 1.4); fillIn.position.set(0.5, 2.7, -2.2); G.add(fillIn);
   // Lichtschacht unter dem Deckenloch (statische, weiche Volumen-Ebenen)
   const shaftM = new THREE.MeshBasicMaterial({ map: canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); const gx = g.createLinearGradient(0, 0, w, 0); gx.addColorStop(0, 'rgba(0,0,0,1)'); gx.addColorStop(0.5, 'rgba(0,0,0,0)'); gx.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = gx; g.fillRect(0, 0, w, h); }), color: 0xc8d4e0, transparent: true, opacity: 0.11, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6 + i * 0.25, H), shaftM); m.position.set(-0.35 - 0.12 * i, H / 2, -3.5 + (i - 2) * 0.12); m.rotation.set(0, i * 0.6, -0.18); m.userData.noAO = true; G.add(m); }
@@ -224,5 +261,5 @@ export function buildRuin(scene) {
     wisps.forEach(w => { const u = w.userData; w.position.x = ((u.x0 + 12 + t * u.v) % 24) - 12; w.quaternion.copy(cam.quaternion); const d = w.position.distanceTo(cam.position); const edge = Math.min(1, (12 - Math.abs(w.position.x)) / 3); w.material.opacity = 0.18 * Math.min(1, Math.max(0, (d - 2.5) / 3)) * Math.max(0, edge); });
   });
 
-  return { G, cup, loosePlank, door, backDoor, update: (t, cam) => upd.forEach(f => f(t, cam)), benchTop: new THREE.Vector3(-3.35, 0.955, -3.2) };
+  return { G, cup, loosePlank, door, backDoor, sun, hemi, fillIn, shaftM, dustM, update: (t, cam) => upd.forEach(f => f(t, cam)), benchTop: new THREE.Vector3(-3.35, 0.955, -3.2) };
 }
