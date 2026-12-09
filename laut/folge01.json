@@ -273,25 +273,25 @@
    "post": 0.14,
    "min": 1.4,
    "dof": true,
-   "namesAll": true,
+   "namesAll": false,
    "licht": "hell",
    "camPos": [
-    -4.5,
-    6.5,
+    2.2,
+    6.2,
     13.0
    ],
    "camTo": [
-    -2.6,
+    0.8,
     3.4,
     8.8
    ],
    "look": [
-    0,
+    -0.6,
     2.4,
     0
    ],
    "lookTo": [
-    -0.6,
+    -0.8,
     2.1,
     -0.5
    ],
@@ -353,8 +353,8 @@
    "pre": 0.08,
    "post": 0.14,
    "min": 1.4,
-   "dof": true,
-   "namesAll": true,
+   "dof": false,
+   "namesAll": false,
    "licht": "daemmer",
    "camPos": [
     -0.6,

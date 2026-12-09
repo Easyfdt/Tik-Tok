@@ -31,9 +31,9 @@ shots = [
  S(licht="dunkel", pre=0, post=0, min=1.5, cup=[-3.02, -3.0, 0, 1.5], cam="tief", focus="lena4", angle=-90, dist=1.7, push=0.35, h=-0.35,
    chars=grp(lena4={"pose": "mund", "noBlink": True}), ton=[[0.0, "breath", 1.3, 1.0]], lines=[]),
  # --- ICH-ERZÄHLUNG: Stadt, Ruine, die Gruppe (jeder mit Namen)
- S(licht="hell", camPos=[-4.5, 6.5, 13.0], camTo=[-2.6, 3.4, 8.8], look=[0, 2.4, 0], lookTo=[-0.6, 2.1, -0.5], fov=46, focus="strasse",
+ S(licht="hell", camPos=[2.2, 6.2, 13.0], camTo=[0.8, 3.4, 8.8], look=[-0.6, 2.4, 0], lookTo=[-0.8, 2.1, -0.5], fov=46, focus="strasse", namesAll=False,
    chars=grp(), lines=[VO("Ich bin Jonas. In Bruchgrund bedeutet ein einziger Laut den Tod.")]),
- S(licht="daemmer", camPos=[-0.6, 1.2, -4.3], camTo=[-1.2, 1.0, -4.6], look=[-2.9, 0.6, -6.3], lookTo=[-3.2, 0.4, -5.6], fov=48, focus="laden",
+ S(licht="daemmer", dof=False, namesAll=False, camPos=[-0.6, 1.2, -4.3], camTo=[-1.2, 1.0, -4.6], look=[-2.9, 0.6, -6.3], lookTo=[-3.2, 0.4, -5.6], fov=48, focus="laden",
    chars=grp(), lines=[VO("Wir sind nur noch zu viert.")]),
  S(licht="dunkel", cam="close", focus="talia", angle=F["talia"] + 20, chars=grp(), lines=[VO("Talia.")]),
  S(licht="hell", cam="close", focus="elias", angle=-110, chars=grp(), lines=[VO("Elias.")]),

@@ -258,7 +258,7 @@ export function buildRuin(scene, opts = {}) {
     for (let i = 0; i < 6; i++) { const x = rnd() * w, gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(60,50,30,0.5)'); gr.addColorStop(1, 'rgba(60,50,30,0)'); g.fillStyle = gr; g.fillRect(x, 0, 4 + rnd() * 10, h); } });
   mesh(new THREE.PlaneGeometry(2.0, 1.0), stdM({ map: tileTex, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2 }), G, [-2.85, 1.42, -6.86]);
   const kit = new THREE.Group(); kit.position.set(-2.85, 0, -6.55); G.add(kit);
-  box(1.95, 0.82, 0.58, cabM, [0, 0.41, 0], [0, 0, 0], kit); box(1.9, 0.78, 0.02, cabIn, [0, 0.42, 0.28], [0, 0, 0], kit);
+  box(1.95, 0.82, 0.58, cabM, [0, 0.41, 0], [0, 0, 0], kit); box(1.9, 0.76, 0.02, cabIn, [0, 0.42, 0.312], [0, 0, 0], kit);
   // Arbeitsplatte gebrochen: ein Teil abgesackt
   box(1.1, 0.04, 0.62, stdM({ color: 0x6a645a, roughness: 0.7 }), [-0.42, 0.84, 0], [0, 0, 0], kit); box(0.85, 0.04, 0.62, stdM({ color: 0x6a645a, roughness: 0.7 }), [0.55, 0.78, 0.02], [0.05, 0, -0.16], kit);
   // Spüle (verbeult) + Wasserhahn, Rohr abgerissen
@@ -271,7 +271,7 @@ export function buildRuin(scene, opts = {}) {
   box(0.9, 0.6, 0.32, cabM, [0.55, 1.0, 0.1], [0.3, 0.2, -0.35], kit);
   // Kühlschrank umgekippt, Tür offen, Inhalt verstreut
   const fr = new THREE.Group(); fr.position.set(-3.25, 0.33, -5.45); fr.rotation.set(0, 0.35, Math.PI / 2); G.add(fr);
-  box(1.6, 0.66, 0.64, stdM({ map: grimeTex('#cfcbbf'), roughness: 0.65 }), [0, 0, 0], [0, 0, 0], fr); box(1.5, 0.6, 0.02, cabIn, [0, 0, 0.33], [0, 0, 0], fr);
+  box(1.6, 0.66, 0.64, stdM({ map: grimeTex('#cfcbbf'), roughness: 0.65 }), [0, 0, 0], [0, 0, 0], fr); box(1.5, 0.6, 0.02, cabIn, [0, 0, 0.342], [0, 0, 0], fr);
   const frd = new THREE.Group(); frd.position.set(0, 0.33, 0.33); fr.add(frd); frd.rotation.x = -1.2; box(1.6, 0.02, 0.62, stdM({ map: grimeTex('#cfcbbf'), roughness: 0.65 }), [0, 0, 0.31], [0, 0, 0], frd);
   // zerbrochene Teller, Tassen, Töpfe, Besteck
   for (let i = 0; i < 26; i++) { const r = 0.03 + rnd() * 0.06, a = rnd() * 6.28; const sh2 = new THREE.Shape(); sh2.moveTo(0, 0); sh2.absarc(0, 0, r, a, a + 0.6 + rnd() * 1.6, false); sh2.lineTo(0, 0);
