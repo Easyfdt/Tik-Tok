@@ -1,0 +1,29 @@
+{
+  "speed": 1.08,
+  "end": 77.6,
+  "hits": [3.55, 62.6, 69.3],
+  "scenes": [
+    {"img": "01.png", "t": 0.0,   "zoom": "in"},
+    {"img": "12.png", "t": 3.55,  "zoom": "in", "fx": "shake,flash"},
+    {"img": "02.png", "t": 6.16,  "zoom": "out", "pan": "r"},
+    {"img": "03.png", "t": 10.9,  "zoom": "in"},
+    {"img": "03.png", "t": 13.85, "zoom": "in", "crop": 1.35, "pan": "d"},
+    {"img": "04.png", "t": 18.1,  "zoom": "in"},
+    {"img": "05.png", "t": 21.55, "zoom": "in", "pan": "l"},
+    {"img": "06.png", "t": 24.3,  "zoom": "in", "pan": "r"},
+    {"img": "07.png", "t": 30.3,  "zoom": "in", "fx": "dark"},
+    {"img": "08.png", "t": 32.7,  "zoom": "out"},
+    {"img": "08.png", "t": 36.0,  "zoom": "in", "crop": 1.4, "pan": "r"},
+    {"img": "07.png", "t": 38.05, "zoom": "out", "crop": 1.2},
+    {"img": "09.png", "t": 41.8,  "zoom": "in"},
+    {"img": "09.png", "t": 45.5,  "zoom": "in", "crop": 1.45, "pan": "u", "fx": "dark"},
+    {"img": "10.png", "t": 47.95, "zoom": "in"},
+    {"img": "10.png", "t": 53.5,  "zoom": "in", "crop": 1.6, "pan": "r"},
+    {"img": "11.png", "t": 57.9,  "zoom": "in"},
+    {"img": "01.png", "t": 62.57, "zoom": "in", "crop": 1.15, "fx": "shake,flash"},
+    {"img": "12.png", "t": 64.6,  "zoom": "in", "fx": "shake"},
+    {"img": "12.png", "t": 69.25, "zoom": "in", "crop": 1.35, "fx": "shake,flash"},
+    {"img": "13.png", "t": 71.25, "zoom": "out"},
+    {"img": "01.png", "t": 74.95, "zoom": "in", "fx": "dark"}
+  ]
+}
