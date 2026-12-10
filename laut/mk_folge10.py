@@ -74,7 +74,7 @@ shots = [
    chars=[who("elias", ELIAS_C, J, pose="stand", scared=False)], ton=[[0.0, "rattern", 3.6, 0.4, 2.8]],
    lines=[L("elias", "Und jetzt? Wohin fahren wir?", Q("tired, curious, quietly"), V4)]),
  # --- FINALE + A/B
- S(**SUN, bahnhof=OUT(fahrt=lin(310, 360, 7.5), sonne=1.0), pre=0.1, post=0.4, min=6.0, camPos=[BX + 40.0, 8.0, 14.0], camTo=[BX + 44.0, 9.5, 13.0], look=[BX + 14.0, 1.6, -3.45], lookTo=[BX + 60.0, 4.0, -10.0], fov=50, focus="gleis", key=2, namesAll=False, ride=True,
+ S(**SUN, bahnhof=OUT(fahrt=lin(310, 360, 7.5), sonne=1.0), pre=0.1, post=0.4, min=6.0, camPos=[BX + 322.0, 14.0, 20.0], camTo=[BX + 326.0, 15.0, 19.0], look=[BX + 318.0, 1.6, -3.45], lookTo=[BX + 372.0, 3.0, -8.0], fov=50, focus="gleis", key=2, namesAll=False,
    chars=[], ton=[[0.0, "rattern", 7.5, 0.5, 2.8], [0.0, "motor", 7.5, 0.3]],
    subs=False, lines=[L("erz", "Ihr habt überlebt. Aber wohin jetzt? Fahrt ihr weiter in die fremde Stadt – oder zurück nach Bruchgrund, um die anderen zu holen? Folge elf zeigt, wie es weitergeht.")]),
 ]
