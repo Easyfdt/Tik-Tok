@@ -130,6 +130,9 @@ export function buildBahnhof(parent, at = [160, 0, 0]) {
   for (let i = 0; i < 14; i++) { const h = mesh(new THREE.SphereGeometry(30 + rnd() * 30, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), std({ color: 0x0a0e12, roughness: 1 }), [X0 + 40 + i * 50, -2, -3.45 + (i % 2 ? -1 : 1) * (70 + rnd() * 20)], [0, 0, 0], [1, 0.35, 1], OUT); h.castShadow = false; }
   const skyO = mesh(new THREE.SphereGeometry(300, 24, 12), new THREE.MeshBasicMaterial({ color: 0x1c2846, side: THREE.BackSide, fog: false }), [0, 0, 0], [0, 0, 0], [1, 1, 1], Z); skyO.castShadow = skyO.receiveShadow = false;
   const moonO = mesh(new THREE.CircleGeometry(5, 24), new THREE.MeshBasicMaterial({ color: 0xdde4f0, fog: false }), [80, 110, -220], [0, 0, 0], [1, 1, 1], Z); moonO.lookAt(new THREE.Vector3(0, 0, 0).add(G.position)); moonO.castShadow = false;
+  const sunO = mesh(new THREE.CircleGeometry(14, 32), new THREE.MeshBasicMaterial({ color: 0xffc070, fog: false }), [280, -10, -60], [0, 0, 0], [1, 1, 1], Z); sunO.lookAt(new THREE.Vector3(0, 0, 0).add(G.position)); sunO.castShadow = false; sunO.visible = false;
+  const glowO = mesh(new THREE.CircleGeometry(40, 32), new THREE.MeshBasicMaterial({ color: 0xff8a40, fog: false, transparent: true, opacity: 0.35, depthWrite: false }), [282, -10, -61], [0, 0, 0], [1, 1, 1], Z); glowO.lookAt(new THREE.Vector3(0, 0, 0).add(G.position)); glowO.castShadow = false; glowO.visible = false;
+  const cNight = new THREE.Color(0x1c2846), cDawn = new THREE.Color(0xd08a68), lNight = new THREE.Color(0xa8b8e0), lDawn = new THREE.Color(0xffb878);
   // Mondlicht, das mit dem Zug mitwandert (Schatten bleiben scharf um den Zug)
   const moonR = new THREE.DirectionalLight(0xa8b8e0, 0); moonR.castShadow = true; moonR.shadow.mapSize.set(2048, 2048); Object.assign(moonR.shadow.camera, { left: -26, right: 26, top: 14, bottom: -14, near: 1, far: 80 }); moonR.shadow.normalBias = 0.04; moonR.target = Z; G.add(moonR);
   const fill = new THREE.HemisphereLight(0x8090c0, 0x2a2420, 0); G.add(fill);
@@ -144,7 +147,9 @@ export function buildBahnhof(parent, at = [160, 0, 0]) {
     const zu = on ? ramp(k.zug, lt, 0) : 0; headSp.intensity = 80 * zu; head.material = zu > 0.05 ? M.glow : M.black; cabL.intensity = 2.5 * zu + (k.cab ?? 0); gauges.forEach(g => g.visible = zu > 0.05);
     lever.rotation.z = -0.6 * ramp(k.hebel, lt, 0);
     const fx = on ? ramp(k.fahrt, lt, 0) : 0; Z.position.x = fx; const ab = on ? ramp(k.ab, lt, 0) : 0; wagons[1].position.x = wagons[1].userData.x0 - ab; wheels.forEach(w => w.rotation.y = -fx / 0.42);
-    const out = on && !!k.draussen; moonR.intensity = out ? 1.3 * ramp(k.mond, lt, 1) : 0; moonR.position.set(fx + 12, 20, 10); if (out) moon.intensity = 0;
+    const out = on && !!k.draussen, so = out ? ramp(k.sonne, lt, 0) : 0; moonR.intensity = out ? 1.3 * ramp(k.mond, lt, 1) * (1 + 2.2 * so) : 0; moonR.color.copy(lNight).lerp(lDawn, so);
+    moonR.position.set(fx + 12 + 30 * so, 20 - 12 * so, 10 - 6 * so); if (out) moon.intensity = 0; skyO.material.color.copy(cNight).lerp(cDawn, so); moonO.visible = so < 0.5;
+    sunO.visible = glowO.visible = so > 0.02; sunO.position.y = -12 + 34 * so; glowO.position.y = sunO.position.y; fill.intensity = on ? (k.fill ?? 0.8) * (1 + 1.5 * so) : 0;
     door.rotation.y = -1.6 * (on ? ramp(k.tuer, lt, 0) : 0);
   }
   const rideX = (shot, lt, ab) => shot.bahnhof ? ramp(shot.bahnhof.fahrt, lt, 0) - (ab ? ramp(shot.bahnhof.ab, lt, 0) : 0) : 0;
