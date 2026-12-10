@@ -332,5 +332,73 @@ export function buildRuin(scene, opts = {}) {
     wisps.forEach(w => { const u = w.userData; w.position.x = ((u.x0 + 12 + t * u.v) % 24) - 12; w.quaternion.copy(cam.quaternion); const d = w.position.distanceTo(cam.position); const edge = Math.min(1, (12 - Math.abs(w.position.x)) / 3); w.material.opacity = 0.18 * Math.min(1, Math.max(0, (d - 2.5) / 3)) * Math.max(0, edge); });
   });
 
-  return { G, cup, loosePlank, door, backDoor, sun, hemi, fillIn, shaftM, dustM, update: (t, cam) => upd.forEach(f => f(t, cam)), benchTop: new THREE.Vector3(-3.35, 0.955, -3.2) };
+  // ================= HINTERHOF (Folge 2+): hinter der Hintertür, z = -7 … -17 =================
+  reseed(9100);
+  // Hintertür an Scharnier (x 2.125) – shot.backOpen öffnet sie nach außen
+  const backPivot = new THREE.Group(); backPivot.position.set(2.125, 0, -6.9); G.add(backPivot); backPivot.updateMatrixWorld();
+  G.children.filter(o => o !== backPivot && o.isMesh && o.position.x > 2.1 && o.position.x < 3.1 && o.position.z > -6.93 && o.position.z < -6.84 && o.position.y < 2.3).forEach(o => backPivot.attach(o));
+  const cobC = canvasTex(512, 512, (g, w, h) => { noise(g, w, h, 18, '#5e5c58'); for (let y = 0; y < h; y += 32) for (let x = (y / 32) % 2 ? -16 : 0; x < w; x += 32) { const c = 70 + rnd() * 30 | 0; g.fillStyle = `rgb(${c},${c - 2},${c - 6})`; g.beginPath(); g.roundRect?.(x + 2, y + 2, 28, 28, 6); g.fill(); }
+    g.strokeStyle = 'rgba(20,20,18,0.6)'; for (let i = 0; i < 8; i++) crackPath(g, rnd() * w, rnd() * h, 24, rnd() * 6.28, 2, 'rgba(25,25,22,0.7)'); }, [4, 4]);
+  const yard = mesh(new THREE.PlaneGeometry(18, 10.5), stdM({ map: cobC, roughness: 0.93 }), G, [0, 0.0, -12.2], [-Math.PI / 2, 0, 0]); yard.castShadow = false;
+  // Schicht: nasse Stellen / Moos zwischen den Steinen
+  const wetT = canvasTex(512, 512, (g, w, h) => { g.clearRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const x = rnd() * w, y = rnd() * h, gr = g.createRadialGradient(x, y, 4, x, y, 20 + rnd() * 70); const moss = rnd() < 0.4; gr.addColorStop(0, moss ? 'rgba(50,66,30,0.6)' : 'rgba(18,20,22,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); } });
+  const wy = mesh(new THREE.PlaneGeometry(18, 10.5), stdM({ map: wetT, transparent: true, depthWrite: false, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), G, [0, 0.003, -12.2], [-Math.PI / 2, 0, 0]); wy.castShadow = false; wy.userData.noAO = true;
+  box(0.62, H, 0.25, M.plaster, [1.8, H / 2, -7]); // Lücke links der Hintertür schließen (sonst Blick in den Hof)
+  // Rückfassade des Ladens: Obergeschoss mit leeren Fenstern + Regenrinne
+  box(8.5, 3.2, 0.25, M.plasterOut, [0, H + 1.6, -7.0]); for (const x of [-2.6, 0, 2.6]) { box(1.0, 1.3, 0.27, M.black, [x, H + 1.6, -7.0]); box(1.15, 0.08, 0.3, M.concrete, [x, H + 0.9, -7.12]); }
+  mesh(new THREE.CylinderGeometry(0.05, 0.05, H + 3.2, 10), M.rust, G, [-3.9, (H + 3.2) / 2, -7.2]); box(8.4, 0.1, 0.14, M.rust, [0, H + 3.15, -7.2]);
+  claw(G, 3.3, 2.0, -7.14, Math.PI, 1.0);
+  // Nachbargebäude links (hohe Brandwand, Fenster vernagelt) und rechts (Ziegelmauer, halb eingestürzt)
+  const wallL = stdM({ map: rep(plasterC, 3, 2), normalMap: rep(plasterN, 3, 2), color: 0x9a9286, roughness: 0.95 });
+  box(0.4, 7, 11, wallL, [-7.6, 3.5, -12.5]); for (const z of [-9.5, -13, -16]) for (const y of [1.6, 4.6]) { box(0.42, 1.3, 0.9, M.black, [-7.6, y, z]); for (let k = 0; k < 3; k++) box(0.05, 0.14, 1.05, M.woodDark, [-7.36, y - 0.4 + k * 0.4, z], [0.2 * (rnd() - 0.5), 0, 0]); }
+  const brickC = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#3a3430'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 22) for (let x = (y / 22) % 2 ? -24 : 0; x < w; x += 48) { const r = 110 + rnd() * 40 | 0; g.fillStyle = `rgb(${r},${r * 0.5 | 0},${r * 0.38 | 0})`; g.fillRect(x + 2, y + 2, 44, 18); } }, [3, 1.5]);
+  const brickW = stdM({ map: brickC, roughness: 0.95 });
+  box(0.4, 2.6, 6, brickW, [6.8, 1.3, -10.5]); box(0.4, 1.2, 3.5, brickW, [6.8, 0.6, -15.2], [0, 0, 0.05]);
+  for (let i = 0; i < 70; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 1.4; box(0.22, 0.07, 0.11, M.brick, [6.2 + Math.cos(a) * r * 0.6, 0.04 + rnd() * 0.35 * (1 - r / 1.4), -13.6 + Math.sin(a) * r], [rnd() * 3, rnd() * 3, rnd() * 3]); }
+  // Holzzaun hinten mit Tor-Lücke (x 2.6 … 4.2) – Ausgang zur Gasse
+  for (let x = -7.3; x < 6.6; x += 0.17) { if (x > 2.6 && x < 4.2) continue; const tilt = (rnd() - 0.5) * 0.08, hh = 1.9 + rnd() * 0.25; if (rnd() < 0.06) continue; box(0.14, hh, 0.035, M.woodDark, [x, hh / 2, -17.2], [0, 0, tilt]); }
+  box(14, 0.09, 0.05, M.woodDark, [-0.4, 0.5, -17.15]); box(14, 0.09, 0.05, M.woodDark, [-0.4, 1.5, -17.15]);
+  const gate = new THREE.Group(); gate.position.set(4.2, 0, -17.2); gate.rotation.y = 1.1; G.add(gate); for (let k = 0; k < 9; k++) box(0.15, 1.9, 0.035, M.woodDark, [-0.1 - k * 0.17, 0.98, 0], [0, 0, 0], gate); box(1.5, 0.09, 0.05, M.woodDark, [-0.75, 0.5, 0.03], [0, 0, 0.4], gate);
+  // GROSSER MÜLLCONTAINER (Versteck): grün, rostig, Deckel halb offen, Krallenspuren
+  const dump = new THREE.Group(); dump.position.set(-2.4, 0, -10.6); dump.rotation.y = 0.12; G.add(dump); const dM = stdM({ map: paintRust('#2e5a3a'), roughness: 0.75, metalness: 0.35 });
+  box(2.0, 1.15, 1.15, dM, [0, 0.72, 0], [0, 0, 0], dump); box(2.08, 0.06, 1.2, M.darkSteel, [0, 1.32, 0], [0, 0, 0], dump);
+  const lid1 = box(0.98, 0.05, 1.2, dM, [-0.5, 1.37, 0.0], [0, 0, 0], dump); const lid2 = box(0.98, 0.05, 1.2, dM, [0.5, 1.55, -0.45], [-0.75, 0, 0], dump);
+  for (const [x, z] of [[-0.85, 0.45], [0.85, 0.45], [-0.85, -0.45], [0.85, -0.45]]) mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 14), M.tire, dump, [x, 0.08, z], [Math.PI / 2, 0, 0]);
+  claw(dump, -0.4, 1.05, 0.58, 0, 0.7); claw(dump, 0.3, 1.0, 0.58, 0, 0.6);
+  for (let i = 0; i < 9; i++) mesh(new THREE.DodecahedronGeometry(0.1 + rnd() * 0.12, 0), stdM({ color: [0x2a2a2c, 0x3a3020, 0x5a5048][i % 3], roughness: 0.8, flatShading: true }), G, [-2.4 + (rnd() - 0.5) * 2.4, 0.08, -9.7 + rnd() * 0.5], [rnd() * 3, rnd() * 3, rnd() * 3], [1, 0.7, 1]); // Müllsäcke
+  // Mülltonnen (eine umgekippt, Inhalt verstreut)
+  for (const [x, z, fall] of [[5.4, -8.0, 0], [5.95, -8.3, 0], [4.9, -8.9, 1]]) { const b = new THREE.Group(); b.position.set(x, fall ? 0.32 : 0, z); b.rotation.set(fall ? Math.PI / 2 : 0, fall ? 0.7 : rnd(), 0); G.add(b); mesh(new THREE.CylinderGeometry(0.3, 0.27, 0.95, 16), stdM({ map: paintRust(fall ? '#3a3a3c' : '#4a4a30'), roughness: 0.75, metalness: 0.3 }), b, [0, 0.48, 0]); mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 16), M.darkSteel, b, [0, fall ? -0.25 : 0.98, fall ? 0.4 : 0]); }
+  for (let i = 0; i < 14; i++) mesh(new THREE.PlaneGeometry(0.12 + rnd() * 0.15, 0.1 + rnd() * 0.12), stdM({ color: [0xd8d0c0, 0xb0a890, 0x8a7a60][i % 3], roughness: 0.9, side: THREE.DoubleSide }), G, [4.4 + (rnd() - 0.5) * 1.8, 0.012, -9.4 + (rnd() - 0.5) * 1.4], [-Math.PI / 2, 0, rnd() * 6]).castShadow = false;
+  // Paletten-Stapel + lose Bretter
+  for (let k = 0; k < 4; k++) { const pg = new THREE.Group(); pg.position.set(1.4 + (rnd() - 0.5) * 0.1, k * 0.15, -13.4); pg.rotation.y = 0.3 + (rnd() - 0.5) * 0.15; G.add(pg); for (let s = 0; s < 5; s++) box(0.12, 0.025, 1.2, M.wood, [-0.5 + s * 0.25, 0.135, 0], [0, 0, 0], pg); for (const x of [-0.5, 0, 0.5]) box(0.1, 0.1, 1.2, M.woodDark, [x, 0.07, 0], [0, 0, 0], pg); }
+  for (let i = 0; i < 5; i++) box(0.14, 0.025, 1.0 + rnd() * 0.6, M.wood, [0.2 + rnd() * 1.4, 0.015, -12.0 - rnd() * 0.8], [0, rnd() * 3, 0]);
+  // Wäscheleine mit vergessener Wäsche (bewegt sich kaum merklich)
+  const poleM = stdM({ map: paintRust('#6a6a60'), roughness: 0.7, metalness: 0.4 }); for (const x of [-6.6, -1.2]) mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.3, 10), poleM, G, [x, 1.15, -14.6]);
+  mesh(new THREE.CylinderGeometry(0.006, 0.006, 5.4, 4), M.darkSteel, G, [-3.9, 2.1, -14.6], [0, 0, Math.PI / 2]).castShadow = false;
+  const grime2 = (col) => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#' + col.toString(16).padStart(6, '0'); g.fillRect(0, 0, w, h); for (let i = 0; i < 12; i++) { const x = rnd() * w, y = rnd() * h, gr = g.createRadialGradient(x, y, 1, x, y, 8 + rnd() * 20); gr.addColorStop(0, 'rgba(60,50,40,0.45)'); gr.addColorStop(1, 'rgba(60,50,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); } const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(40,30,20,0.4)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const cloths = []; for (const [x, w, hh, col] of [[-5.9, 0.7, 0.9, 0xb04030], [-4.9, 0.55, 0.6, 0xd8d4c8], [-3.9, 0.9, 1.1, 0x405a80], [-2.6, 0.5, 0.75, 0xc8b060], [-1.9, 0.45, 0.5, 0xd8d4c8]]) { const m = mesh(new THREE.PlaneGeometry(w, hh, 4, 4), stdM({ map: grime2(col), roughness: 0.95, side: THREE.DoubleSide }), G, [x, 2.1 - hh / 2, -14.6]); m.geometry.translate(0, -0.0, 0); m.userData.x = x; cloths.push(m); }
+  upd.push((t) => cloths.forEach((c, i) => { c.rotation.x = Math.sin(t * 0.6 + i * 1.7) * 0.06; }));
+  // alter Lieferwagen (Kastenwagen), Hecktür offen, Reifen platt, Krallenspuren
+  const van = new THREE.Group(); van.position.set(4.6, 0, -14.4); van.rotation.y = -0.35; G.add(van); const vM = stdM({ map: paintRust('#c8c4b4'), roughness: 0.75, metalness: 0.2 });
+  box(1.9, 1.9, 3.6, vM, [0, 1.25, -0.3], [0, 0, 0], van); box(1.9, 1.3, 1.2, vM, [0, 0.95, 2.0], [0, 0, 0], van); box(1.8, 0.6, 0.05, stdM({ color: 0x1a2026, roughness: 0.4 }), [0, 1.35, 2.58], [-0.35, 0, 0], van);
+  for (const [x, z, fl] of [[-0.95, 1.8, 0], [0.95, 1.8, 1], [-0.95, -1.3, 0], [0.95, -1.3, 0]]) mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 20), M.tire, van, [x, fl ? 0.26 : 0.36, z], [0, 0, Math.PI / 2], [1, 1, fl ? 0.75 : 1]);
+  const vd = new THREE.Group(); vd.position.set(0.95, 0.3, -2.1); vd.rotation.y = -1.9; van.add(vd); box(0.92, 1.85, 0.04, vM, [-0.46, 0.93, 0], [0, 0, 0], vd);
+  box(1.8, 1.8, 0.02, M.black, [0, 1.25, -2.08], [0, 0, 0], van); claw(van, 0.96, 1.9, 0.6, Math.PI / 2, 1.1);
+  mesh(new THREE.PlaneGeometry(1.4, 0.4), stdM({ map: canvasTex(512, 128, (g, w, h) => { g.fillStyle = 'rgba(0,0,0,0)'; g.clearRect(0, 0, w, h); g.fillStyle = '#2a4a7a'; g.font = 'bold 64px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BÄCKEREI HAHN', w / 2, h / 2); }), transparent: true, roughness: 0.8 }), van, [0.955, 1.6, 0.0], [0, Math.PI / 2, 0]);
+  // KELLERLUKE (zwei Stahlklappen im Boden) – für später
+  const hatch = new THREE.Group(); hatch.position.set(-5.4, 0, -9.0); G.add(hatch); box(1.5, 0.18, 1.2, M.concrete, [0, 0.09, 0], [0, 0, 0], hatch); const hatchDoors = [-0.36, 0.36].map(x => box(0.7, 0.03, 1.05, stdM({ map: paintRust('#4a4a48'), roughness: 0.7, metalness: 0.5 }), [x, 0.195, 0], [0, 0, 0], hatch));
+  box(1.56, 0.06, 0.06, M.rust, [0, 0.2, 0.6], [0, 0, 0], hatch); box(1.56, 0.06, 0.06, M.rust, [0, 0.2, -0.6], [0, 0, 0], hatch); for (const x of [-0.5, 0.5]) mesh(new THREE.TorusGeometry(0.06, 0.012, 6, 14), M.rust, hatch, [x * 0.7, 0.22, 0.25], [Math.PI / 2, 0, 0]);
+  for (let k = 0; k < 7; k++) mesh(new THREE.TorusGeometry(0.035, 0.009, 5, 10), M.darkSteel, hatch, [-0.1 + k * 0.035, 0.215, 0.25 + (k % 2) * 0.01], [k % 2 ? Math.PI / 2 : 0, 0, 0]); // Kette
+  box(0.05, 0.05, 0.3, M.rust, [0, 0.23, 0], [0, 0, 0], hatch);
+  // Hoflaterne (aus), schief; Pfützen; Unkraut und Schutt
+  const hofL = new THREE.Group(); hofL.position.set(-6.8, 0, -12.0); hofL.rotation.z = 0.08; G.add(hofL); mesh(new THREE.CylinderGeometry(0.05, 0.07, 3.6, 10), poleM, hofL, [0, 1.8, 0]); box(0.5, 0.05, 0.05, poleM, [0.25, 3.55, 0], [0, 0, 0], hofL); mesh(new THREE.CylinderGeometry(0.12, 0.2, 0.18, 10), M.darkSteel, hofL, [0.48, 3.45, 0]);
+  for (const [x, z, r] of [[0.6, -9.6, 0.9], [-4.2, -12.4, 0.7], [3.2, -11.4, 0.6]]) { const p = mesh(new THREE.CircleGeometry(r, 24), stdM({ color: 0x1c2024, roughness: 0.12, metalness: 0.6, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), G, [x, 0.006, z], [-Math.PI / 2, 0, 0], [1, 0.6 + rnd() * 0.3, 1]); p.castShadow = false; }
+  for (let i = 0; i < 26; i++) weedTuft(-7.2 + rnd() * 13.8, 0, -7.4 - rnd() * 9.6, 8, 0.8, rnd() < 0.5);
+  for (let i = 0; i < 18; i++) weedTuft(-7.0 + rnd() * 13.5, 0, -17.0 + rnd() * 0.3, 10, 1.2, rnd() < 0.5);
+  for (let i = 0; i < 90; i++) { const sz = 0.03 + rnd() * rnd() * 0.18; mesh(new THREE.DodecahedronGeometry(sz, 0), rnd() < 0.5 ? M.rubble : M.brick, G, [-7 + rnd() * 13.5, sz * 0.4, -7.5 - rnd() * 9.4], [rnd() * 3, rnd() * 3, rnd() * 3]); }
+  // Nebel im Hof (weich, langsam, nahe der Kamera ausgeblendet)
+  const hofWisps = []; for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(5, 1.4), fogM.clone()); m.position.set(-7 + rnd() * 14, 0.4 + rnd() * 0.7, -9 - rnd() * 8); m.userData = { x0: m.position.x, v: 0.06 + rnd() * 0.06 }; G.add(m); hofWisps.push(m); }
+  upd.push((t, cam) => { if (!cam || !cam.isCamera) return; hofWisps.forEach(w => { const u = w.userData; w.position.x = ((u.x0 + 8 + t * u.v) % 16) - 8; w.quaternion.copy(cam.quaternion); const d = w.position.distanceTo(cam.position); const edge = Math.min(1, (8 - Math.abs(w.position.x)) / 2.5); w.material.opacity = 0.16 * Math.min(1, Math.max(0, (d - 2.5) / 3)) * Math.max(0, edge); }); });
+  Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 20, bottom: -20, near: 1, far: 50 }); sun.shadow.camera.updateProjectionMatrix();
+  return { G, cup, loosePlank, door, backDoor, backPivot, hatchDoors, sun, hemi, fillIn, shaftM, dustM, update: (t, cam) => upd.forEach(f => f(t, cam)), benchTop: new THREE.Vector3(-3.35, 0.955, -3.2) };
 }
