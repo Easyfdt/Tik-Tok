@@ -97,6 +97,27 @@ def ev_glocke(L=6.0):
     x += hp(rng.standard_normal(n), 1500) * np.exp(-t * 30) * 0.3  # Klöppelschlag
     return x * env(n, 0.003, 0.5) * 0.45
 
+def ev_motor(L=6.0):
+    # Dieselmotor: Anlasser-Stottern, dann tiefes pulsierendes Brummen (Zündtakt), langsam hochdrehend
+    n = int(L * SR); t = np.arange(n) / SR
+    f = 9 + 7 * np.clip(t / 3.0, 0, 1)  # Zündfrequenz
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    puls = (0.5 + 0.5 * np.sin(ph)) ** 3
+    body = sum(a * np.sin(ph * h) for h, a in [(4, 0.6), (6, 0.35), (8, 0.25), (11, 0.12)])
+    x = body * (0.4 + 0.6 * puls) + lp(rng.standard_normal(n), 400) * puls * 0.8
+    start = np.clip(t / 0.9, 0, 1)
+    crank = np.where(t < 0.9, np.sin(2 * np.pi * 5 * t) ** 8, 1.0)
+    return x * start * crank * env(n, 0.05, 0.6) * 0.5
+def ev_rattern(L=6.0, rate=1.6):
+    # Räder über Schienenstöße: klack-klack, im Takt
+    n = int(L * SR); y = np.zeros(n); c = ev_click()[: int(0.1 * SR)] * 0.9
+    tt = 0.0
+    while tt < L - 0.3:
+        for off in (0.0, 0.12):
+            i = int((tt + off) * SR); j = min(n, i + len(c)); y[i:j] += c[: j - i] * (1.0 if off == 0 else 0.8)
+        tt += 1.0 / rate
+    return lp(y, 2500) * 1.6 + lp(rng.standard_normal(n), 200) * 0.08
+
 def main():
     cues = json.load(open(sys.argv[1])); dur = cues['dur']; n = int(dur * SR)
     t = np.arange(n) / SR
@@ -110,7 +131,7 @@ def main():
     for e in cues['events']:
         ty = e['type']
         x = {'roll': lambda: ev_roll(e.get('len', 2)), 'clank': ev_clank, 'click': ev_click, 'hiss': lambda: ev_hiss(e.get('len', 1.4)),
-             'creak': ev_creak, 'scrape': ev_scrape, 'breath': lambda: ev_breath(e.get('len', 1.2)), 'sting': ev_sting, 'glocke': lambda: ev_glocke(e.get('len', 6.0)),
+             'creak': ev_creak, 'scrape': ev_scrape, 'breath': lambda: ev_breath(e.get('len', 1.2)), 'sting': ev_sting, 'glocke': lambda: ev_glocke(e.get('len', 6.0)), 'motor': lambda: ev_motor(e.get('len', 6.0)), 'rattern': lambda: ev_rattern(e.get('len', 6.0), e.get('off', 1.6) or 1.6),
              'knack': lambda: clip('knacken.mp3', e.get('off', 0.5), e.get('len', 2.0), 0.85), 'nah': lambda: clip('monster_nah.mp3', e.get('off', 0.0), e.get('len', 4.0), 0.8), 'diele': lambda: clip('diele.mp3', e.get('off', 0.0), e.get('len', 2.0), 0.8), 'hit': lambda: clip('hit.mp3', e.get('off', 0.0), e.get('len', 3.0), 0.95),
              'heart': lambda: load('heartbeat.mp3')[: int(e.get('len', 3) * SR)] * env(int(e.get('len', 3) * SR), 0.1, 0.4) * 0.9,
              'riser': lambda: load('riser.mp3')[: int(e.get('len', 5) * SR)] * 0.5}[ty]()
