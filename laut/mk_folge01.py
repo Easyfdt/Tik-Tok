@@ -32,7 +32,7 @@ def POV(n, push=0.12, fov=48, **k):  # Ich-Perspektive auf einen Freund, der dic
     cp = [EYE[0] - ux * b, EYE[1] - 0.06, EYE[2] - uz * b]; ct = [cp[0] + ux * push, cp[1] - 0.02, cp[2] + uz * push]
     return dict(camPos=cp, camTo=ct, look=[P[n][0], HEAD_Y[n] - 0.22, P[n][1]], fov=fov, focus=n, **k)
 def me(skip=(), **ov):  # Gruppe ohne dich; Freunde schauen dich an
-    d = {n: {"face": ME_FACE(n)} for n in ("talia", "lena4", "elias")}
+    d = {n: {"face": ME_FACE(n), "noBlink": True} for n in ("talia", "lena4", "elias")}
     for n, o in ov.items(): d.setdefault(n, {}).update(o)
     return grp(skip=("jonas4",) + tuple(skip), **d)
 DIR = ((CUP[0] - P["jonas4"][0]), (CUP[1] - P["jonas4"][1])); _dl = math.hypot(*DIR); DIR = (DIR[0] / _dl, DIR[1] / _dl)
@@ -85,7 +85,7 @@ shots = [
    chars=me(elias=ELP, talia={"pose": "fear"}, lena4={"pose": "mund"}), ton=[[0.2, "knack", 1.3, 1.2, 4.0], [0.9, "nah", 1.5, 0.6, 6.0]], lines=[]),
  S(licht="hell", cupFloor=True, pre=0, post=0, min=1.5, camPos=[EYE[0] - 1.5, 1.5, EYE[2] - 0.3], camTo=[EYE[0] - 1.65, 1.5, EYE[2] + 0.1], look=[-2.0, 0.2, 3.0], fov=48, focus="fenster",
    schatten=[8.0, -3.0, 0.05, 1.1, 3.2], chars=grp(skip=("jonas4",), elias=ELP), ton=[[0.0, "nah", 1.6, 1.1, 7.0], [0.15, "knack", 0.9, 1.2, 3.3], [0.55, "hit", 2.5, 1.0]], lines=[]),
- S(cupFloor=True, camPos=[EYE[0], EYE[1] - 0.02, EYE[2]], camTo=[EYE[0] - 0.08, EYE[1] - 0.04, EYE[2] - 0.05], look=[-2.0, 1.0, 3.0], fov=46, roll=-6, focus="fenster", povHands="stop", licht="daemmer",
+ S(cupFloor=True, camPos=[EYE[0], EYE[1] - 0.02, EYE[2]], camTo=[EYE[0] - 0.08, EYE[1] - 0.04, EYE[2] - 0.05], look=[-2.0, 1.0, 3.0], fov=46, roll=-6, focus="fenster", povHands="low", licht="daemmer",
    chars=me(elias=ELP, talia={"pose": "fear"}), ton=[[0.0, "knack", 1.0, 1.0, 2.6]], lines=[L("erz", "Er hat euch gehört.")]),
  # --- HARTER CLIFFHANGER + A/B (Felder kommen in der Nachbearbeitung)
  S(licht="dunkel", cupFloor=True, pre=0.1, post=0.4, min=6.0, camPos=[-2.7, 0.45, -0.55], camTo=[-2.25, 0.5, -0.85], look=[0.2, 1.0, -2.3], lookTo=[0.3, 0.95, -2.4], fov=50, focus="laden", namesAll=False,
