@@ -57,7 +57,7 @@ shots = [
  S(licht="hell", key=3, exp=1.35, camPos=[TUER.EYE[0], TUER.EYE[1] - 0.05, TUER.EYE[2]], camTo=[TUER.EYE[0] + 0.03, TUER.EYE[1] - 0.08, TUER.EYE[2] - 0.12],
    look=[2.3, 1.0, -6.9], fov=50, focus="hinten", povHands="reach", namesAll=False, chars=TUER.grp(), ton=[[0.3, "breath", 1.4, 0.8]],
    lines=[L("erz", "Du legst die Hand auf die Klinke …")]),
- S(licht="hell", pre=0, post=0, min=2.6, backOpen=[0, 1.75, 0.2, 2.4], camPos=[1.6, 0.35, -6.2], camTo=[1.7, 0.4, -6.35], look=[2.6, 1.1, -7.0], fov=40, focus="hinten", namesAll=False,
+ S(licht="hell", pre=0, post=0, min=2.2, backOpen=[0, 0.45, 0.3, 2.2], camPos=[1.6, 0.35, -6.2], camTo=[1.7, 0.4, -6.35], look=[2.6, 1.1, -7.0], fov=40, focus="hinten", namesAll=False,
    chars=TUER.grp(), ton=[[0.3, "diele", 1.6, 1.0]], lines=[], duck=True),
  S(licht="dunkel", backOpen=1.75, **TUER.pov("elias", fov=44), chars=TUER.me(elias={"pose": "fear"}), lines=[L("elias", "Langsam … die quietscht.", Q("quietly, tense"), V4)]),
  # --- DER HINTERHOF
@@ -78,7 +78,6 @@ shots = [
  S(licht="hell", backOpen=1.75, pre=0, post=0, min=4.0, camPos=[5.2, 0.7, -11.4], camTo=[5.1, 0.7, -11.3], look=[2.5, 1.5, -7.4], lookTo=[2.3, 1.4, -8.6], fov=42, focus="hinten", namesAll=False,
    mon={"p": [2.6, -6.4, 2.3, -8.6], "t": [0.3, 3.8], "speed": 0.55, "search": 1}, chars=VERSTECK.grp(base=HOCK),
    ton=[[0.0, "nah", 4.0, 0.9, 0.0], [0.8, "knack", 1.4, 1.1, 0.4], [2.6, "knack", 1.2, 1.0, 2.0]], lines=[], duck=True),
- S(licht="dunkel", backOpen=1.75, fill=0.25, key=2.5, **VERSTECK.pov("lena4", fov=52), chars=VERSTECK.me(lena4={"pose": "mund", "sit": True}, talia=HOCK, elias=HOCK), ton=[[0.2, "knack", 1.2, 0.8, 3.0]], lines=[]),
  S(licht="daemmer", backOpen=1.75, pre=0, post=0, min=5.2, camPos=[-1.35, 0.55, -11.3], camTo=[-1.3, 0.6, -11.15], look=[2.0, 1.6, -9.4], lookTo=[2.6, 1.5, -12.0], fov=44, focus="hof", namesAll=False,
    mon={"p": [2.3, -8.6, 2.9, -12.6], "t": [0.0, 5.2], "speed": 0.5, "search": 1}, chars=VERSTECK.grp(base=HOCK),
    ton=[[0.0, "nah", 5.2, 0.8, 4.0], [1.5, "knack", 1.4, 1.0, 1.0]], lines=[L("erz", "Zum ersten Mal siehst du ihn. Den Schattenläufer.")], duck=True),
@@ -100,8 +99,6 @@ shots = [
    ton=[[0.0, "knack", 1.3, 1.3, 3.3], [0.6, "hit", 1.8, 0.8]], lines=[L("erz", "Und der Schattenläufer dreht sich um.")]),
  S(licht="dunkel", backOpen=1.75, fill=0.25, key=2.5, **VERSTECK.pov("talia", fov=44), chars=VERSTECK.me(talia=HOCK, elias=HOCK, lena4={"pose": "mund", "sit": True}), ton=[[0.3, "knack", 1.0, 0.9, 2.6]],
    lines=[L("talia", "Wenn wir die Luke aufmachen, hört er uns.", Q("quietly, scared"), V4)]),
- S(licht="dunkel", backOpen=1.75, fill=0.25, key=2.5, **VERSTECK.pov("elias", fov=54), chars=VERSTECK.me(elias={"pose": "fear", "sit": True}, talia=HOCK, lena4=HOCK),
-   lines=[L("elias", "Und wenn wir's nicht tun …?", Q("quietly, desperate"), V4)]),
  # --- HARTER CLIFFHANGER + A/B
  S(licht="daemmer", backOpen=1.75, pre=0.1, post=0.4, min=6.0, camPos=[-6.9, 0.45, -12.0], camTo=[-6.7, 0.5, -11.7], look=[-4.9, 0.6, -9.4], lookTo=[-5.1, 0.6, -9.2], fov=50, knock=[0.8, 4.0], focus="luke", namesAll=False,
    chars=VERSTECK.grp(base=HOCK, lena4={"pose": "mund", "sit": True}), ton=[[0.0, "heart", 7.0, 0.7], [0.8, "clank", 0, 0.9], [2.6, "knack", 1.2, 0.8, 1.0], [4.0, "clank", 0, 0.8]],

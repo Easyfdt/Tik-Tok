@@ -21,6 +21,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { buildRuin } from '/laut/lib/ruin.js';
 import { makeMonster } from '/laut/lib/monster.js';
+import { buildKeller } from '/laut/lib/keller.js';
 
 const W = 1080, H = 1920;
 const TL = await (await fetch(new URLSearchParams(location.search).get('tl'))).json();
@@ -976,6 +977,7 @@ addSet('heimat', g => {
 // Licht pro Einstellung: shot.licht = 'hell' (kaltes Tageslicht, Nebel hell) | 'dunkel' (nur Restlicht durchs Deckenloch) | 'daemmer'
 addSet('bruchgrund', g => {
   const R = buildRuin(scene, { parent: g, engine: true }); g.userData.R = R;
+  const KL = buildKeller(g, [40, 0, 0]);
   // Schattenläufer nur als Schatten (Folge 1: Monster nie direkt sichtbar) – eigene Ebene, nur die Schattenkamera sieht ihn
   // Schatten-Silhouette am Boden (weich, multiplikativ, kein z-Fighting dank polygonOffset)
   const shTex = canvasTex(512, 512, c => { c.translate(256, 256); c.fillStyle = 'rgba(0,0,0,1)'; c.strokeStyle = 'rgba(0,0,0,1)'; c.lineCap = 'round';
@@ -1000,15 +1002,20 @@ addSet('bruchgrund', g => {
     if (shot.schatten) { const [x0, x1, s0, s1, zz] = shot.schatten, kk = Math.min(1, Math.max(0, (lt - s0) / (s1 - s0))); MS.root.visible = lt > s0 - 0.01 && lt < s1 + 0.01; MS.root.position.set(x0 + (x1 - x0) * kk, 0, zz ?? 1.6); MS.root.rotation.y = x1 > x0 ? Math.PI / 2 : -Math.PI / 2; MS.root.traverse(o => shot.debugMon ? o.layers.enable(0) : o.layers.disable(0)); shadowDecal.visible = MS.root.visible; shadowDecal.position.set(MS.root.position.x + 0.4, shot.schattenY ?? 0.04, MS.root.position.z - 1.8); shadowDecal.rotation.z = x1 > x0 ? -Math.PI / 2 + 0.25 : Math.PI / 2 - 0.25; shadowDecal.scale.set(1 + Math.sin(t * 2.1) * 0.03, 1, 1); shadowDecal.material.opacity = 0.9 * Math.min(1, (lt - s0) / 0.4, (s1 - lt) / 0.4); MS.update(t, { walk: 1, speed: 0.8, jaw: 0.1, search: 1 }); } else { MS.root.visible = false; shadowDecal.visible = false; }
     // Hintertür: shot.backOpen = Winkel oder [w0, w1, t0, t1] (weich animiert)
     { const b = shot.backOpen; let w = 0; if (Array.isArray(b)) { const q = Math.min(1, Math.max(0, (lt - b[2]) / (b[3] - b[2]))); w = b[0] + (b[1] - b[0]) * q * q * (3 - 2 * q); } else if (b != null) w = b; R.backPivot.rotation.y = w; }
+    // Kellerluke öffnen (shot.lukeAuf = Winkel oder [a, b, t0, t1])
+    { const v = shot.lukeAuf; let w = 0; if (Array.isArray(v)) { const q = Math.min(1, Math.max(0, (lt - v[2]) / (v[3] - v[2]))); w = v[0] + (v[1] - v[0]) * q * q * (3 - 2 * q); } else if (v != null) w = v; R.hatchDoors.lukeAuf = w; }
+    // Keller (x = 40): eigenes Licht, Sonne/Hof-Licht aus
+    if (shot.keller) { R.sun.intensity = 0; R.hemi.intensity = 0.05; R.fillIn.intensity = 0; R.shaftM.opacity = 0; R.dustM.opacity = 0; }
+    KL.update(t, lt, shot.keller ? shot : {}, camera);
     // Kellerluke: Klopfen von unten (shot.knock = [t, …]) hebt die Klappen kurz an
-    R.hatchDoors.forEach((d, i) => { let y = 0.195, rx = 0; for (const k of (shot.knock || [])) { const dt = lt - k - i * 0.03; if (dt > 0 && dt < 0.35) { const e3 = Math.sin(dt / 0.35 * Math.PI); y += 0.025 * e3; rx += (i ? -1 : 1) * 0.03 * e3; } } d.position.y = y; d.rotation.z = rx; });
+    R.hatchDoors.forEach((d, i) => { let y = 0.195, rx = 0; const la = R.hatchDoors.lukeAuf || 0; if (la > 0) { const sg = i ? -1 : 1; d.position.set(sg * (-0.71 + 0.35 * Math.cos(la)), 0.195 + 0.35 * Math.sin(la), 0); d.rotation.z = sg * la; return; } d.position.x = i ? 0.36 : -0.36; for (const k of (shot.knock || [])) { const dt = lt - k - i * 0.03; if (dt > 0 && dt < 0.35) { const e3 = Math.sin(dt / 0.35 * Math.PI); y += 0.025 * e3; rx += (i ? -1 : 1) * 0.03 * e3; } } d.position.y = y; d.rotation.z = rx; });
     // Monster sichtbar (ab Folge 2): shot.mon = { p: [x0, z0, x1, z1], t: [s0, s1], walk, speed, jaw, search, rear, ry }
     if (shot.mon) { const m = shot.mon, q = Math.min(1, Math.max(0, (lt - m.t[0]) / (m.t[1] - m.t[0]))), e2 = q * q * (3 - 2 * q); MS.root.visible = true; shadowDecal.visible = false;
       MS.root.position.set(m.p[0] + (m.p[2] - m.p[0]) * e2, m.y ?? 0, m.p[1] + (m.p[3] - m.p[1]) * e2); MS.root.rotation.y = m.ry2 != null ? m.ry + (m.ry2 - m.ry) * e2 : (m.ry ?? Math.atan2(m.p[2] - m.p[0], m.p[3] - m.p[1]));
       MS.root.traverse(o => o.layers.enable(0)); MS.update(t, { walk: m.walk ?? (q > 0 && q < 1 ? 1 : 0.2), speed: m.speed ?? 0.7, jaw: m.jaw ?? 0.1, search: m.search ?? 1, rear: m.rear ?? 0 }); }
     R.update(t, camera); });
   const v = (x, y, z) => [x, y + 1.2, z];
-  return { main: v(0, 0, -2.4), laden: v(0, 0, -3.5), werkbank: v(-3.0, 0, -3.2), theke: v(1.3, 0, -3.6), fenster: v(-2.0, 0, -0.6), tuer: v(1.15, 0, 0.3), hinten: v(2.6, 0, -6.4), hof: v(0, 0, -11.5), container: v(-2.4, 0, -10.6), zaun: v(3.4, 0, -17), luke: v(-5.4, 0, -9), wagen: v(4.6, 0, -14.4), strasse: v(0, -0.15, 7), gegenueber: v(0, -0.15, 15) };
+  return { main: v(0, 0, -2.4), laden: v(0, 0, -3.5), werkbank: v(-3.0, 0, -3.2), theke: v(1.3, 0, -3.6), fenster: v(-2.0, 0, -0.6), tuer: v(1.15, 0, 0.3), hinten: v(2.6, 0, -6.4), hof: v(0, 0, -11.5), container: v(-2.4, 0, -10.6), zaun: v(3.4, 0, -17), luke: v(-5.4, 0, -9), keller: v(40, 0, 0), kwand: v(42.9, 0.1, -0.6), ktunnel: v(40, -0.3, -4.5), ktreppe: v(37.8, 0.3, 2.6), kkerzen: v(40.6, -0.6, 2.2), wagen: v(4.6, 0, -14.4), strasse: v(0, -0.15, 7), gegenueber: v(0, -0.15, 15) };
 });
 // Schneesturm (gemeinsam, folgt der Kamera, deterministisch)
 const sharedSnow = (() => { const N = 9000, p = new Float32Array(N * 3), b = new Float32Array(N * 4); for (let i = 0; i < N; i++) { b.set([(rnd() - 0.5) * 26, rnd() * 14, (rnd() - 0.5) * 26, rnd()], i * 4); }
@@ -1347,7 +1354,7 @@ function placeCamera(shot, lt, p, t) {
 const out = document.getElementById('out').getContext('2d');
 const grain = document.createElement('canvas'); grain.width = grain.height = 256;
 { const g = grain.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = rnd() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
-const SPK = { jonas: ['JONAS', '#ff9a4a'], mia: ['MIA', '#c890ff'], ben: ['BEN', '#ff7a6a'], lara: ['LARA', '#8fd0ff'], tim: ['TIM', '#7fe0a0'], sechster: ['DER SECHSTE', '#9aa4b0'], wirt: ['DER HÜTTENWIRT', '#d8b080'], larakind: ['LARA (8)', '#f0e6d0'], lena: ['LENA', '#ff6b6b'], mats: ['MATS', '#8fd18a'], jakob: ['JAKOB', '#7fb2ff'], maedchen: ['DAS MÄDCHEN', '#ff4a4a'], altmats: ['DER ALTE MATS', '#c0c0c0'], stimme: ['STIMME AUS 2063', '#9fd0ff'], uhrmacher: ['DER UHRMACHER', '#ffd27a'], leo: ['LEO', '#9fd8ff'], thomas: ['THOMAS', '#ffb070'], sabine: ['SABINE', '#e8a0c0'], leon: ['LEON', '#9fe0b0'], mara: ['MARA', '#c0b0ff'], finn: ['FINN', '#7fd0ff'], finn2: ['FINN', '#7fd0ff'], unbekannt: ['DER UNBEKANNTE', '#a8b0c0'], marta: ['MARTA', '#e0c090'], viktor: ['VIKTOR', '#b8a890'], clara: ['CLARA', '#9fd0b8'], arthur: ['ARTHUR', '#d8c8a0'], jonas4: ['JONAS', '#c8d890'], talia: ['TALIA', '#7fd8e0'], elias: ['ELIAS', '#ff8a6a'], lena4: ['LENA', '#ffd84a'], jonasvo: [null, '#c8d890'], erz: [null, '#ffffff'] };
+const SPK = { unten: ['STIMME VON UNTEN', '#c8b0ff'], jonas: ['JONAS', '#ff9a4a'], mia: ['MIA', '#c890ff'], ben: ['BEN', '#ff7a6a'], lara: ['LARA', '#8fd0ff'], tim: ['TIM', '#7fe0a0'], sechster: ['DER SECHSTE', '#9aa4b0'], wirt: ['DER HÜTTENWIRT', '#d8b080'], larakind: ['LARA (8)', '#f0e6d0'], lena: ['LENA', '#ff6b6b'], mats: ['MATS', '#8fd18a'], jakob: ['JAKOB', '#7fb2ff'], maedchen: ['DAS MÄDCHEN', '#ff4a4a'], altmats: ['DER ALTE MATS', '#c0c0c0'], stimme: ['STIMME AUS 2063', '#9fd0ff'], uhrmacher: ['DER UHRMACHER', '#ffd27a'], leo: ['LEO', '#9fd8ff'], thomas: ['THOMAS', '#ffb070'], sabine: ['SABINE', '#e8a0c0'], leon: ['LEON', '#9fe0b0'], mara: ['MARA', '#c0b0ff'], finn: ['FINN', '#7fd0ff'], finn2: ['FINN', '#7fd0ff'], unbekannt: ['DER UNBEKANNTE', '#a8b0c0'], marta: ['MARTA', '#e0c090'], viktor: ['VIKTOR', '#b8a890'], clara: ['CLARA', '#9fd0b8'], arthur: ['ARTHUR', '#d8c8a0'], jonas4: ['JONAS', '#c8d890'], talia: ['TALIA', '#7fd8e0'], elias: ['ELIAS', '#ff8a6a'], lena4: ['LENA', '#ffd84a'], jonasvo: [null, '#c8d890'], erz: [null, '#ffffff'] };
 function wrap(text, maxW) { const words = text.split(' '), lines = []; let l = ''; for (const w of words) { const t = l ? l + ' ' + w : w; if (out.measureText(t).width > maxW && l) { lines.push(l); l = w; } else l = t; } lines.push(l); return lines; }
 function subtitle(s, t) {
   const p = (t - s.t0) / (s.t1 - s.t0), a = Math.min(1, (t - s.t0) / 0.15, (s.t1 - t) / 0.15);
