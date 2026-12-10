@@ -30,7 +30,7 @@ export function buildKeller(parent, at = [40, 0, 0]) {
   for (let i = 0; i < 40; i++) box(0.2, 0.065, 0.1, M.brick, [(rnd() - 0.5) * 1.6, 0.04 + rnd() * 0.12, -3.5 + rnd() * 0.6], [rnd() * 3, rnd() * 3, rnd() * 3]); // Schutt davor
   // Tunnel dahinter (dunkel, 7 m) mit ferner Laterne
   mesh(new THREE.PlaneGeometry(1.3, 7), M.floor, [0, 0.01, -7.5], [-Math.PI / 2, 0, 0]); for (const x of [-0.65, 0.65]) mesh(new THREE.PlaneGeometry(7, 1.6), M.brickC, [x, 0.8, -7.5], [0, x < 0 ? Math.PI / 2 : -Math.PI / 2, 0]);
-  mesh(new THREE.PlaneGeometry(1.3, 7), M.brickC, [0, 1.6, -7.5], [Math.PI / 2, 0, 0]); mesh(new THREE.PlaneGeometry(1.3, 1.6), M.black, [0, 0.8, -11], [0, 0, 0]);
+  mesh(new THREE.PlaneGeometry(1.3, 7), M.brickC, [0, 1.6, -7.5], [Math.PI / 2, 0, 0]);
   const lantern = new THREE.Group(); lantern.position.set(0.25, 0, -9.6); G.add(lantern); box(0.14, 0.2, 0.14, M.iron, [0, 0.1, 0], [0, 0.3, 0], lantern);
   const flame = mesh(new THREE.SphereGeometry(0.045, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffc070 }), [0, 0.14, 0], [0, 0, 0], [1, 1.4, 1], lantern); flame.castShadow = false;
   const lanternL = new THREE.PointLight(0xffa850, 0, 5, 1.6); lanternL.position.set(0.25, 0.35, -9.4); G.add(lanternL);
@@ -85,7 +85,7 @@ export function buildKeller(parent, at = [40, 0, 0]) {
     const k = shot.keller || {}; let luke = ramp(k.luke, lt);
     if (k.schatten) { const [a, b] = k.schatten; if (lt > a && lt < b) luke *= 0.15 + 0.85 * Math.abs((lt - a) / (b - a) * 2 - 1) ** 2; } // Monster läuft über die Luke
     hatchSpot.intensity = 40 * luke; slit.material.color.setScalar(0.1 + 0.75 * luke); shafts.forEach(m => { m.material.opacity = 0.12 * luke; if (cam && cam.isCamera) { const d = m.getWorldPosition(new THREE.Vector3()).distanceTo(cam.position); m.material.opacity *= Math.min(1, Math.max(0, (d - 0.8) / 1.5)); } });
-    hatchIn.rotation.x = -ramp(k.offen, lt); dustM.opacity = 0.3 * luke;
+    hatchIn.rotation.x = -ramp(k.offen, lt); hatchIn.position.y = H + 0.02 + (k.knock || []).reduce((a, t0) => a + (lt > t0 && lt < t0 + 0.25 ? Math.sin((lt - t0) / 0.25 * Math.PI) * 0.03 : 0), 0); dustM.opacity = 0.3 * luke;
     const kz = ramp(k.kerzen, lt); candleL.intensity = 10 * kz; flames.forEach((f, i) => { f.visible = kz > 0.05; f.scale.set(1, 1.8 + Math.sin(t * 3 + i * 2) * 0.08, 1); });
     const la = ramp(k.laterne, lt); lanternL.intensity = 9 * la; flame.visible = la > 0.05; fill.intensity = k.fill ?? 0.55;
     dust.forEach(d => { const u = d.userData; d.position.set(u.x + Math.sin(t * 0.3 + u.ph) * 0.1, u.y + Math.sin(t * 0.2 + u.ph) * 0.12, u.z + Math.cos(t * 0.25 + u.ph) * 0.1); d.visible = !cam || d.position.clone().add(G.position).distanceTo(cam.position) > 1.0; });

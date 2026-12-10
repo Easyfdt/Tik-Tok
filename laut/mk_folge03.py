@@ -50,7 +50,7 @@ shots = [
  # --- WER HAT GEKLOPFT?
  S(licht="dunkel", fogCol=0x0c0a08, fogD=0.035, hemi=0.3, keller=K(), **UNTEN.pov("elias", fov=48), chars=UNTEN.me(), fill=0.3, key=3,
    lines=[L("elias", "Wer … wer hat geklopft?", Q("quietly, nervous"), V4)]),
- S(licht="dunkel", fogCol=0x0c0a08, fogD=0.035, hemi=0.3, keller=K(), camPos=[KX + 1.4, 1.2, -0.6], camTo=[KX + 1.3, 1.15, -0.3], look=[KX + 1.9, 0.3, 1.6], lookTo=[KX + 0.6, 0.55, 2.2], fov=50, focus="kkerzen", namesAll=False,
+ S(licht="dunkel", fogCol=0x0c0a08, fogD=0.035, hemi=0.3, keller=K(), camPos=[KX + 1.4, 1.2, -0.6], camTo=[KX + 1.3, 1.15, -0.3], look=[KX + 0.75, 0.4, 2.1], lookTo=[KX + 0.55, 0.5, 2.3], fov=50, focus="kkerzen", namesAll=False,
    chars=UNTEN.grp(talia={"face": 60}, elias={"face": 70}), lines=[L("erz", "Hier unten ist niemand. Aber die Kerzen brennen noch.")]),
  S(licht="dunkel", fogCol=0x0c0a08, fogD=0.035, hemi=0.3, keller=K(), **UNTEN.pov("lena4", fov=52), chars=UNTEN.me(), fill=0.3, key=3,
    lines=[L("lena4", "Hier hat jemand gewohnt …", Q("very quietly, uneasy"), V4)]),
