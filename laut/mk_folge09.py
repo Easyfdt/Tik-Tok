@@ -65,7 +65,7 @@ shots = [
    mon={"p": [BX - 10.6, -3.45, BX - 9.6, -3.45], "t": [0.6, 3.2], "y": 0.6, "y2": 2.9, "speed": 0.4, "search": 0, "jaw": 0.9, "ride": True, "ry": 1.57},
    chars=[], ton=[[0.0, "rattern", 4.6, 0.6, 3.2], [0.9, "hit", 0.5, 0.9], [1.0, "scrape", 0, 1.0], [1.6, "sting", 2.0, 0.9]], duck=True,
    lines=[L("erz", "Dann krallt sich etwas an die Kante. Er ist gesprungen.")]),
- S(**DR, bahnhof=OUT(fahrt=lin(655, 665, 3.4)), camPos=[BX - 7.4, RY + 1.5, -2.8], camTo=[BX - 7.45, RY + 1.48, -2.85], look=[BX - 4.6, RY + 1.4, -3.7], fov=48, focus="talia", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
+ S(**DR, bahnhof=OUT(fahrt=lin(675, 685, 3.4)), camPos=[BX - 7.4, RY + 1.5, -2.8], camTo=[BX - 7.45, RY + 1.48, -2.85], look=[BX - 4.6, RY + 1.4, -3.7], fov=48, focus="talia", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
    chars=[who("talia", bx(-4.6, -3.7), bx(-6.4, -3.0), y=RY)], ton=[[0.0, "rattern", 3.4, 0.6, 3.2], [0.0, "heart", 3.4, 0.7]],
    lines=[L("talia", "Er ist auf unserem Wagen! Weg hier!", Q("panicked, quietly"), V4)]),
  S(**DR, bahnhof=OUT(fahrt=lin(660, 670, 3.8)), camPos=[BX + 4.2, 1.45, -2.6], camTo=[BX + 4.25, 1.44, -2.68], look=[MIRA_C[0], 1.15, MIRA_C[1]], fov=46, focus="mira", fill=0.25, key=0.9, namesAll=False, ride=True,
