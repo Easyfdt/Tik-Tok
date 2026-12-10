@@ -23,7 +23,7 @@ def MON(p, t, **o): d = dict(ROOFM); d.update({"p": p, "t": t}); d.update(o); re
 
 shots = [
  # --- HOOK: der Sprung
- S(**DR, bahnhof=OUT(fahrt=lin(200, 225, 4.6)), pre=0.05, min=4.6, camPos=[BX - 4.0, 3.6, -3.0], camTo=[BX - 3.6, 1.7, -1.5], look=[BX - 4.0, 3.0, -3.45], lookTo=[BX + 3.0, 1.4, -3.0], fov=56, focus="zug", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
+ S(**DR, bahnhof=OUT(fahrt=lin(200, 225, 4.6)), pre=0.05, min=4.6, camPos=[BX - 3.0, 3.6, -3.45], camTo=[BX - 1.2, 2.3, -1.7], look=[BX - 8.0, 3.5, -3.45], lookTo=[BX - 7.0, 3.2, -3.45], fov=52, focus="zug", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
    mon=MON([BX - 9.0, -3.45, BX - 7.0, -3.45], [0.0, 4.6], y=2.9, jaw=0.9), chars=[], ton=[[0.0, "rattern", 4.6, 0.8, 3.2], [1.6, "hit", 0.6, 1.0], [2.0, "breath", 1.6, 0.6]], duck=True,
    lines=[L("erz", "Du springst. Talia direkt hinter dir. Ihr hechtet nach vorne, in den Führerstand.")]),
  S(**DR, bahnhof=OUT(fahrt=lin(225, 245, 4.2), cab=1.5), pre=0.05, min=4.2, camPos=[BX + 4.4, 1.5, -2.5], camTo=[BX + 4.42, 1.52, -2.55], look=[BX + 4.8, 2.6, -3.4], lookTo=[BX + 4.6, 2.9, -3.5], fov=58, focus="lok", fill=0.6, key=0.8, namesAll=False, ride=True,
@@ -48,7 +48,7 @@ shots = [
  S(**DR, bahnhof=OUT(fahrt=lin(340, 352, 3.2), sonne=0.22, cab=1.5), camPos=[BX + 4.2, 1.75, -2.35], camTo=[BX + 4.22, 1.74, -2.45], look=[TALIA_C[0], 1.55, TALIA_C[1]], fov=58, focus="talia", fill=0.5, key=1.0, namesAll=False, ride=True,
    chars=[who("talia", TALIA_C, J)], ton=[[0.0, "rattern", 3.2, 0.5, 3.2], [1.6, "hit", 0.5, 0.8]],
    lines=[L("talia", "Die Tür! Halt sie zu!", Q("panicked, urgent, quietly"), V4)]),
- S(**DR, bahnhof=OUT(fahrt=lin(352, 368, 4.6), sonne=0.25, cab=1.5), pre=0.05, min=4.6, camPos=[BX + 4.75, 1.6, -3.1], camTo=[BX + 4.78, 1.58, -2.95], look=DOOR, fov=50, povHands="stop", focus="lok", fill=0.6, key=0.9, namesAll=False, ride=True,
+ S(**DR, bahnhof=OUT(fahrt=lin(352, 368, 4.6), sonne=0.25, cab=1.5), pre=0.05, min=4.6, camPos=[BX + 4.7, 1.6, -3.7], camTo=[BX + 4.72, 1.58, -3.55], look=DOOR, fov=54, povHands="stop", focus="lok", fill=0.6, key=0.9, namesAll=False, ride=True,
    chars=[], ton=[[0.0, "rattern", 4.6, 0.5, 3.2], [0.8, "hit", 0.5, 1.0], [1.9, "hit", 0.5, 1.0], [3.0, "hit", 0.5, 1.0], [0.0, "heart", 4.6, 0.7]],
    lines=[L("erz", "Du stemmst dich gegen die Tür. Sie bebt unter seinen Schlägen.")]),
  S(**DR, bahnhof=OUT(fahrt=lin(368, 380, 3.2), sonne=0.3, cab=1.5), camPos=[BX + 4.2, 1.45, -2.6], camTo=[BX + 4.25, 1.44, -2.68], look=[MIRA_C[0], 1.15, MIRA_C[1]], fov=46, focus="mira", fill=0.6, key=0.9, namesAll=False, ride=True,
@@ -64,17 +64,17 @@ shots = [
  S(**SUN, bahnhof=OUT(fahrt=lin(440, 480, 5.0), sonne=1.0), pre=0.05, min=5.0, camPos=[BX + 3.0, 4.4, -3.45], camTo=[BX + 2.6, 4.5, -3.45], look=[BX - 20.0, 1.0, -1.0], lookTo=[BX - 30.0, 0.5, 0.0], fov=46, focus="zug", key=2, namesAll=False, ride=True,
    mon={"p": [BX + 425.0, 1.4, BX + 425.0, 1.4], "t": [0.0, 5.0], "y": -1.3, "speed": 0, "walk": 0, "search": 0, "jaw": 0.2, "ry": 0.0}, chars=[], ton=[[0.0, "rattern", 5.0, 0.6, 3.2]],
    lines=[L("erz", "Er bleibt zurück, im Licht. Und rührt sich nicht mehr.")]),
- S(**SUN, bahnhof=OUT(fahrt=lin(480, 490, 3.6), sonne=1.0, cab=1.0), camPos=[BX + 4.2, 1.75, -2.35], camTo=[BX + 4.22, 1.74, -2.45], look=[TALIA_C[0], 1.55, TALIA_C[1]], fov=58, focus="talia", fill=0.8, key=1.4, namesAll=False, ride=True,
+ S(**SUN, bahnhof=OUT(fahrt=lin(480, 490, 3.6), sonne=1.0, cab=0), camPos=[BX + 4.2, 1.75, -2.35], camTo=[BX + 4.22, 1.74, -2.45], look=[TALIA_C[0], 1.55, TALIA_C[1]], fov=58, focus="talia", fill=0.8, key=1.4, namesAll=False, ride=True,
    chars=[who("talia", TALIA_C, J, pose="stand", scared=False)], ton=[[0.0, "rattern", 3.6, 0.4, 2.8]],
    lines=[L("talia", "Es ist vorbei. Wirklich vorbei.", Q("relieved, emotional, quietly"), V4)]),
- S(**SUN, bahnhof=OUT(fahrt=lin(490, 500, 3.8), sonne=1.0, cab=1.0), camPos=[BX + 4.2, 1.45, -2.6], camTo=[BX + 4.25, 1.44, -2.68], look=[MIRA_C[0], 1.15, MIRA_C[1]], fov=46, focus="mira", fill=0.8, key=1.4, namesAll=False, ride=True,
+ S(**SUN, bahnhof=OUT(fahrt=lin(490, 500, 3.8), sonne=1.0, cab=0), camPos=[BX + 4.2, 1.45, -2.6], camTo=[BX + 4.25, 1.44, -2.68], look=[MIRA_C[0], 1.15, MIRA_C[1]], fov=46, focus="mira", fill=0.8, key=1.4, namesAll=False, ride=True,
    chars=[mira(MIRA_C, face=face_to(MIRA_C, bx(4.2, -2.6)), scared=False)], ton=[[0.0, "rattern", 3.8, 0.4, 2.8]],
    lines=[L("mira", "Papa wäre stolz auf uns.", Q("soft, emotional"), V4)]),
- S(**SUN, bahnhof=OUT(fahrt=lin(300, 310, 3.6), sonne=1.0, cab=1.0), camPos=[BX + 4.3, 1.65, -4.3], camTo=[BX + 4.32, 1.64, -4.2], look=[ELIAS_C[0], 1.45, ELIAS_C[1]], fov=52, focus="elias", fill=0.8, key=1.4, namesAll=False, ride=True,
+ S(**SUN, bahnhof=OUT(fahrt=lin(300, 310, 3.6), sonne=1.0, cab=0), camPos=[BX + 4.3, 1.65, -4.3], camTo=[BX + 4.32, 1.64, -4.2], look=[ELIAS_C[0], 1.45, ELIAS_C[1]], fov=52, focus="elias", fill=0.8, key=1.4, namesAll=False, ride=True,
    chars=[who("elias", ELIAS_C, J, pose="stand", scared=False)], ton=[[0.0, "rattern", 3.6, 0.4, 2.8]],
    lines=[L("elias", "Und jetzt? Wohin fahren wir?", Q("tired, curious, quietly"), V4)]),
  # --- FINALE + A/B
- S(**SUN, bahnhof=OUT(fahrt=lin(310, 360, 7.5), sonne=1.0), pre=0.1, post=0.4, min=6.0, camPos=[BX + 40.0, 6.0, 9.0], camTo=[BX + 44.0, 7.5, 8.0], look=[BX + 14.0, 1.6, -3.45], lookTo=[BX + 60.0, 4.0, -10.0], fov=50, focus="gleis", key=2, namesAll=False, ride=True,
+ S(**SUN, bahnhof=OUT(fahrt=lin(310, 360, 7.5), sonne=1.0), pre=0.1, post=0.4, min=6.0, camPos=[BX + 40.0, 8.0, 14.0], camTo=[BX + 44.0, 9.5, 13.0], look=[BX + 14.0, 1.6, -3.45], lookTo=[BX + 60.0, 4.0, -10.0], fov=50, focus="gleis", key=2, namesAll=False, ride=True,
    chars=[], ton=[[0.0, "rattern", 7.5, 0.5, 2.8], [0.0, "motor", 7.5, 0.3]],
    subs=False, lines=[L("erz", "Ihr habt überlebt. Aber wohin jetzt? Fahrt ihr weiter in die fremde Stadt – oder zurück nach Bruchgrund, um die anderen zu holen? Folge elf zeigt, wie es weitergeht.")]),
 ]
