@@ -102,20 +102,30 @@ export function buildBahnhof(parent, at = [160, 0, 0]) {
   const head = mesh(new THREE.CircleGeometry(0.18, 16), M.glow, [6.07, 1.0, 0], [0, Math.PI / 2, 0], [1, 1, 1], Z); head.castShadow = false;
   const headSp = new THREE.SpotLight(0xffe0b0, 0, 40, 0.35, 0.6, 1.2); headSp.position.set(6.2, 1.0, 0); headSp.target.position.set(20, 0.2, 0); Z.add(headSp, headSp.target);
   // Wagen
-  for (const [x0, i] of [[-1.0, 0], [-11.0, 1]]) { const wg = new THREE.Group(); wg.position.set(x0 - 4.6, 0, 0); Z.add(wg);
+  const wagons = []; for (const [x0, i] of [[-1.0, 0], [-11.0, 1]]) { const wg = new THREE.Group(); wg.position.set(x0 - 4.6, 0, 0); Z.add(wg); wagons.push(wg); wg.userData.x0 = x0 - 4.6;
+    box(0.6, 0.25, 0.25, M.iron, [4.85, -0.15, 0], [0, 0, 0], wg); // Kupplung vorne
     box(9.2, 2.6, 2.6, M.wag, [0, 1.15, 0], [0, 0, 0], wg); mesh(new THREE.CylinderGeometry(1.35, 1.35, 9.2, 16, 1, false, 0, Math.PI), M.wagD, [0, 2.45, 0], [0, 0, Math.PI / 2], [0.35, 1, 1], wg);
     box(9.4, 0.3, 2.7, M.lokD, [0, -0.25, 0], [0, 0, 0], wg); wheelSet(-3.6, 3.6, wg); }
 
   // ---------- Strecke ins Freie (x 22 … 720): Gleis, Masten, Bäume, Hügel ----------
   const OUT = new THREE.Group(); G.add(OUT); const X0 = 22, X1 = 720, OL = X1 - X0;
-  box(OL, 0.5, 4.4, M.ball, [X0 + OL / 2, -1.2, -3.45], [0, 0, 0], OUT);
+  const B0 = 560, B1 = 660, BL = B1 - B0; // alte Eisenbrücke über die Schlucht
+  box(B0 - X0, 0.5, 4.4, M.ball, [(X0 + B0) / 2, -1.2, -3.45], [0, 0, 0], OUT); box(X1 - B1, 0.5, 4.4, M.ball, [(B1 + X1) / 2, -1.2, -3.45], [0, 0, 0], OUT);
   for (const z of [-2.75, -4.15]) box(OL, 0.14, 0.09, M.rail, [X0 + OL / 2, -0.88, z], [0, 0, 0], OUT);
   { const n = Math.floor(OL / 0.75), im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 0.08, 2.2), M.sleeper, n), m4 = new THREE.Matrix4(); for (let i = 0; i < n; i++) { m4.makeTranslation(X0 + 0.3 + i * 0.75, -0.93, -3.45); im.setMatrixAt(i, m4); } im.receiveShadow = true; OUT.add(im); }
-  const grassM = std({ color: 0x141a16, roughness: 1 }); const gr = mesh(new THREE.PlaneGeometry(OL + 40, 160), grassM, [X0 + OL / 2, -1.3, -3.45], [-Math.PI / 2, 0, 0], [1, 1, 1], OUT); gr.castShadow = false;
-  { const pm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 6.5, 0.18), M.wood, Math.ceil(OL / 30)), m4 = new THREE.Matrix4(); for (let i = 0; i < pm.count; i++) { m4.makeTranslation(X0 + 8 + i * 30, 1.9, 0.6); pm.setMatrixAt(i, m4); } OUT.add(pm);
-    const cm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.1, 1.6), M.wood, pm.count); for (let i = 0; i < cm.count; i++) { m4.makeTranslation(X0 + 8 + i * 30, 4.6, 0.6); cm.setMatrixAt(i, m4); } OUT.add(cm); }
+  const grassM = std({ color: 0x141a16, roughness: 1 }); for (const [a, b] of [[X0 - 20, B0], [B1, X1 + 20]]) { const gr = mesh(new THREE.PlaneGeometry(b - a, 160), grassM, [(a + b) / 2, -1.3, -3.45], [-Math.PI / 2, 0, 0], [1, 1, 1], OUT); gr.castShadow = false; }
+  { const rockM = std({ color: 0x24221f, roughness: 1 }), steelM = std({ color: 0x3a3430, roughness: 0.7, metalness: 0.5 });
+    for (const x of [B0, B1]) { const w = box(6, 40, 160, rockM, [x + (x === B0 ? -3 : 3), -21.3, -3.45], [0, 0, 0], OUT); w.castShadow = false; }
+    const river = mesh(new THREE.PlaneGeometry(BL + 20, 160), std({ color: 0x0a1418, roughness: 0.4, metalness: 0.2, envMapIntensity: 0 }), [(B0 + B1) / 2, -38, -3.45], [-Math.PI / 2, 0, 0], [1, 1, 1], OUT); river.castShadow = false;
+    box(BL, 0.3, 3.6, steelM, [(B0 + B1) / 2, -1.12, -3.45], [0, 0, 0], OUT); // Fahrbahn
+    for (const s of [-1, 1]) { const z = -3.45 + s * 2.0; box(BL, 0.35, 0.3, steelM, [(B0 + B1) / 2, -0.9, z], [0, 0, 0], OUT); box(BL, 0.35, 0.3, steelM, [(B0 + B1) / 2, 4.2, z], [0, 0, 0], OUT);
+      for (let x = B0; x <= B1 + 0.01; x += 5) { box(0.25, 5.1, 0.25, steelM, [x, 1.65, z], [0, 0, 0], OUT); if (x < B1) box(0.18, 7.2, 0.18, steelM, [x + 2.5, 1.65, z], [0, 0, (Math.floor((x - B0) / 5) % 2 ? 1 : -1) * Math.atan2(5, 5.1)], OUT); } }
+    for (let x = B0; x <= B1 + 0.01; x += 10) box(0.2, 0.2, 4.0, steelM, [x, 4.2, -3.45], [0, 0, 0], OUT); // Querstreben oben
+    for (const x of [B0 + 33, B0 + 67]) { const p = box(5, 37, 5, rockM, [x, -19.8, -3.45], [0, 0, 0], OUT); p.castShadow = false; } }
+  { const pm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 6.5, 0.18), M.wood, Math.ceil(OL / 30)), m4 = new THREE.Matrix4(); for (let i = 0; i < pm.count; i++) { const px = X0 + 8 + i * 30; m4.makeTranslation(px, (px > B0 - 2 && px < B1 + 2) ? -200 : 1.9, 0.6); pm.setMatrixAt(i, m4); } OUT.add(pm);
+    const cm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.1, 1.6), M.wood, pm.count); for (let i = 0; i < cm.count; i++) { const px = X0 + 8 + i * 30; m4.makeTranslation(px, (px > B0 - 2 && px < B1 + 2) ? -200 : 4.6, 0.6); cm.setMatrixAt(i, m4); } OUT.add(cm); }
   { const treeM = std({ color: 0x0c140f, roughness: 1 }), trunkM = std({ color: 0x1a120c, roughness: 1 }), n = 260, cone = new THREE.InstancedMesh(new THREE.ConeGeometry(1.6, 6, 6), treeM, n), tr = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.2, 1.6, 6), trunkM, n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
-    for (let i = 0; i < n; i++) { const side = rnd() < 0.5 ? -1 : 1, x = X0 + 10 + rnd() * (OL - 10), z = -3.45 + side * (7 + rnd() * 30), k = 0.7 + rnd() * 0.9; sc.set(k, k, k); ps.set(x, -1.3 + 0.8 * k + 3 * k, z); m4.compose(ps, q, sc); cone.setMatrixAt(i, m4); ps.set(x, -1.3 + 0.8 * k, z); m4.compose(ps, q, sc); tr.setMatrixAt(i, m4); }
+    for (let i = 0; i < n; i++) { const side = rnd() < 0.5 ? -1 : 1; let x = X0 + 10 + rnd() * (OL - 10); if (x > B0 - 6 && x < B1 + 6) x = B0 - 6 - rnd() * 100; const z = -3.45 + side * (7 + rnd() * 30), k = 0.7 + rnd() * 0.9; sc.set(k, k, k); ps.set(x, -1.3 + 0.8 * k + 3 * k, z); m4.compose(ps, q, sc); cone.setMatrixAt(i, m4); ps.set(x, -1.3 + 0.8 * k, z); m4.compose(ps, q, sc); tr.setMatrixAt(i, m4); }
     cone.castShadow = true; OUT.add(cone, tr); }
   for (let i = 0; i < 14; i++) { const h = mesh(new THREE.SphereGeometry(30 + rnd() * 30, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), std({ color: 0x0a0e12, roughness: 1 }), [X0 + 40 + i * 50, -2, -3.45 + (i % 2 ? -1 : 1) * (70 + rnd() * 20)], [0, 0, 0], [1, 0.35, 1], OUT); h.castShadow = false; }
   const skyO = mesh(new THREE.SphereGeometry(300, 24, 12), new THREE.MeshBasicMaterial({ color: 0x1c2846, side: THREE.BackSide, fog: false }), [0, 0, 0], [0, 0, 0], [1, 1, 1], Z); skyO.castShadow = skyO.receiveShadow = false;
@@ -133,10 +143,10 @@ export function buildBahnhof(parent, at = [160, 0, 0]) {
     const la = on ? ramp(k.lampen, lt, 1) : 0; lamps.forEach(l => l.intensity = 6 * la); lampF.forEach(f => f.visible = la > 0.05);
     const zu = on ? ramp(k.zug, lt, 0) : 0; headSp.intensity = 80 * zu; head.material = zu > 0.05 ? M.glow : M.black; cabL.intensity = 2.5 * zu + (k.cab ?? 0); gauges.forEach(g => g.visible = zu > 0.05);
     lever.rotation.z = -0.6 * ramp(k.hebel, lt, 0);
-    const fx = on ? ramp(k.fahrt, lt, 0) : 0; Z.position.x = fx; wheels.forEach(w => w.rotation.y = -fx / 0.42);
+    const fx = on ? ramp(k.fahrt, lt, 0) : 0; Z.position.x = fx; const ab = on ? ramp(k.ab, lt, 0) : 0; wagons[1].position.x = wagons[1].userData.x0 - ab; wheels.forEach(w => w.rotation.y = -fx / 0.42);
     const out = on && !!k.draussen; moonR.intensity = out ? 1.3 * ramp(k.mond, lt, 1) : 0; moonR.position.set(fx + 12, 20, 10); if (out) moon.intensity = 0;
     door.rotation.y = -1.6 * (on ? ramp(k.tuer, lt, 0) : 0);
   }
-  const rideX = (shot, lt) => shot.bahnhof ? ramp(shot.bahnhof.fahrt, lt, 0) : 0;
+  const rideX = (shot, lt, ab) => shot.bahnhof ? ramp(shot.bahnhof.fahrt, lt, 0) - (ab ? ramp(shot.bahnhof.ab, lt, 0) : 0) : 0;
   return { G, update, rideX, at: new THREE.Vector3(...at) };
 }
