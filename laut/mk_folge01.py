@@ -6,7 +6,7 @@ Licht wechselt hell/daemmer/dunkel (shot.licht). 'ton' = fokussierte Einzelgerä
 [dt, typ, len, gain] – werden von laut/tools/post_laut.py auf die Timeline gelegt."""
 import json, math, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-L = lambda w, t, tone="": {"who": w, "text": t, "tone": tone}
+L = lambda w, t, tone="", model=None: {"who": w, "text": t, "tone": tone, **({"model": model} if model else {})}
 VO = lambda t: L("jonasvo", t, "quiet tense first-person narration")
 B = dict(set="bruchgrund", cut="hard", pre=0.08, post=0.14, min=1.4, dof=True, namesAll=True)
 def S(**k): d = dict(B); d.update(k); return d
@@ -49,30 +49,30 @@ shots = [
    chars=grp(skip=("jonas4",)), ton=[[0.0, "roll", 1.3, 0.9]], lines=[]),
  S(licht="hell", pre=0, post=0, min=2.3, cup=[-2.985, -2.97, 0, 0.3], cupFall=0.3, camPos=[-2.75, 1.08, -1.7], camTo=[-2.8, 1.05, -1.95], look=[-3.05, 0.96, -3.2], lookTo=[-2.8, 0.25, -3.1], fov=50, focus="werkbank",
    chars=grp(), ton=[[0.62, "clank", 0, 1.5], [0.66, "sting", 0, 0.55]], lines=[]),
- S(licht="dunkel", cupFloor=True, cam="frosch", focus="talia", angle=-125, dist=1.6, chars=grp(talia={"pose": "fear"}), lines=[L("talia", "Nicht bewegen …", "terrified whisper")]),
- S(licht="dunkel", cupFloor=True, cam="dutch", focus="jonas4", angle=-100, roll=-10, chars=grp(), lines=[L("jonas4", "Kein Ton.", "calm, urgent whisper")]),
+ S(licht="dunkel", cupFloor=True, cam="frosch", focus="talia", angle=-125, dist=1.6, chars=grp(talia={"pose": "fear"}), lines=[L("talia", "Nicht bewegen …", "[quietly, terrified, close to the microphone]", "eleven_v4")]),
+ S(licht="dunkel", cupFloor=True, cam="dutch", focus="jonas4", angle=-100, roll=-10, chars=grp(), lines=[L("jonas4", "Kein Ton.", "[quietly, calm but urgent, close to the microphone]", "eleven_v4")]),
  # --- STILLE: der Schatten (Monster selbst unsichtbar)
  S(licht="dunkel", cupFloor=True, cam="close", focus="jonas4", angle=-60, chars=grp(), lines=[VO("Ich hielt den Atem an. Und dann sah ich seinen Schatten.")]),
  S(licht="hell", cupFloor=True, pre=0, post=0, min=4.2, camPos=[EYE[0] - 1.6, 1.6, EYE[2] - 0.7], camTo=[EYE[0] - 1.85, 1.55, EYE[2] - 0.2], look=[-2.0, 0.2, 3.0], lookTo=[-2.2, 0.15, 3.2], fov=46, focus="fenster",
    schatten=[-11.0, 7.0, 0.3, 4.2, 3.6], chars=grp(skip=("jonas4",), lena4={"pose": "mund"}),
-   ton=[[0.2, "heart", 3.9, 0.8], [1.4, "click", 0, 1.0], [2.3, "click", 0, 0.8], [3.2, "click", 0, 1.0]], lines=[], duck=True),
- S(licht="dunkel", cupFloor=True, cam="close", focus="lena4", angle=-80, chars=grp(lena4={"pose": "mund"}), lines=[L("lena4", "Ist er weg …?", "tiny frightened whisper")]),
+   ton=[[0.2, "heart", 3.9, 0.7], [0.3, "nah", 3.9, 0.9, 0.0], [1.3, "knack", 1.4, 1.1, 0.4], [2.9, "knack", 1.2, 1.0, 2.0]], lines=[], duck=True),
+ S(licht="dunkel", cupFloor=True, cam="close", focus="lena4", angle=-80, chars=grp(lena4={"pose": "mund"}), ton=[[0.1, "knack", 1.3, 0.8, 3.0]], lines=[L("lena4", "Ist er weg …?", "[very quietly, frightened, close to the microphone]", "eleven_v4")]),
  S(licht="dunkel", cupFloor=True, cam="ots", over="lena4", focus="jonas4", side=-1,
-   chars=grp(jonas4={"face": face_to(P["jonas4"], P["lena4"])}, lena4={"face": face_to(P["lena4"], P["jonas4"])}), lines=[L("jonas4", "Nein. Er hört zu.", "barely audible whisper")]),
+   chars=grp(jonas4={"face": face_to(P["jonas4"], P["lena4"])}, lena4={"face": face_to(P["lena4"], P["jonas4"])}), ton=[[0.6, "knack", 1.4, 0.9, 1.8]], lines=[L("jonas4", "Nein. Er hört zu.", "[quietly, tense, close to the microphone]", "eleven_v4")]),
  # --- CLIFFHANGER-AUFBAU: Elias, das lose Brett
  S(licht="hell", cupFloor=True, camPos=[0.5, 0.4, -2.95], camTo=[0.7, 0.45, -2.95], look=[1.75, 1.35, -2.95], fov=50, key=4, focus="elias",
-   chars=grp(elias={"face": face_to(P["elias"], P["lena4"])}), lines=[L("elias", "Ich komm zu euch rüber …", "nervous whisper")]),
- S(licht="dunkel", cupFloor=True, cam="close", focus="talia", angle=150, namesAll=False, chars=grp(talia={"pose": "finger", "face": face_to(P["talia"], P["elias"])}), lines=[L("talia", "Elias, nicht!", "sharp whisper")]),
+   chars=grp(elias={"face": face_to(P["elias"], P["lena4"])}), lines=[L("elias", "Ich komm zu euch rüber …", "[quietly, nervous, close to the microphone]", "eleven_v4")]),
+ S(licht="dunkel", cupFloor=True, cam="close", focus="talia", angle=150, namesAll=False, chars=grp(talia={"pose": "finger", "face": face_to(P["talia"], P["elias"])}), lines=[L("talia", "Elias, nicht!", "[sharp, hushed, urgent]", "eleven_v4")]),
  S(licht="dunkel", cupFloor=True, pre=0, post=0, min=2.6, plank=1.2, camPos=[2.75, 0.3, -0.85], camTo=[2.6, 0.28, -1.05], look=[1.15, 0.15, -2.4], fov=32, focus="tuer",
-   chars=grp(elias={"pose": "sneak", "pos": [1.55, -2.85], "move": [-0.4, 0.55], "speed": 0.22, "face": -35}), ton=[[1.2, "scrape", 0, 1.6]], lines=[], duck=True, namesAll=False),
+   chars=grp(elias={"pose": "sneak", "pos": [1.55, -2.85], "move": [-0.4, 0.55], "speed": 0.22, "face": -35}), ton=[[1.2, "diele", 1.4, 1.4]], lines=[], duck=True, namesAll=False),
  S(licht="hell", cupFloor=True, pre=0, post=0, min=1.6, camPos=[3.3, 3.1, -0.6], camTo=[3.05, 2.75, -0.85], look=[0.4, 0.4, -2.4], fov=48, focus="laden",
-   chars=grp(elias=ELP, talia={"pose": "fear"}, lena4={"pose": "mund"}), ton=[[0.3, "click", 0, 1.2], [0.8, "click", 0, 1.3]], lines=[]),
+   chars=grp(elias=ELP, talia={"pose": "fear"}, lena4={"pose": "mund"}), ton=[[0.2, "knack", 1.3, 1.2, 4.0], [0.9, "nah", 1.5, 0.6, 6.0]], lines=[]),
  S(licht="hell", cupFloor=True, pre=0, post=0, min=1.5, camPos=[EYE[0] - 1.5, 1.5, EYE[2] - 0.3], camTo=[EYE[0] - 1.65, 1.5, EYE[2] + 0.1], look=[-2.0, 0.2, 3.0], fov=48, focus="fenster",
-   schatten=[8.0, -3.0, 0.05, 1.1, 3.2], chars=grp(skip=("jonas4",), elias=ELP), ton=[[0.05, "scrape", 0, 1.2], [0.2, "hiss", 1.2, 1.3], [0.6, "sting", 0, 0.9]], lines=[]),
- S(licht="dunkel", cupFloor=True, cam="extreme", focus="jonas4", angle=-80, chars=grp(elias=ELP), lines=[VO("Er hat uns gehört.")]),
+   schatten=[8.0, -3.0, 0.05, 1.1, 3.2], chars=grp(skip=("jonas4",), elias=ELP), ton=[[0.0, "nah", 1.6, 1.1, 7.0], [0.15, "knack", 0.9, 1.2, 3.3], [0.55, "hit", 2.5, 1.0]], lines=[]),
+ S(licht="dunkel", cupFloor=True, cam="extreme", focus="jonas4", angle=-80, chars=grp(elias=ELP), ton=[[0.0, "knack", 1.0, 1.0, 2.6]], lines=[VO("Er hat uns gehört.")]),
  # --- HARTER CLIFFHANGER + A/B (Felder kommen in der Nachbearbeitung)
  S(licht="dunkel", cupFloor=True, pre=0.1, post=0.4, min=6.0, camPos=[-2.7, 0.45, -0.55], camTo=[-2.25, 0.5, -0.85], look=[0.2, 1.0, -2.3], lookTo=[0.3, 0.95, -2.4], fov=50, focus="laden", namesAll=False,
-   chars=grp(elias=ELP, talia={"pose": "fear"}, lena4={"pose": "mund"}), ton=[[0.0, "heart", 7.0, 0.7]],
+   chars=grp(elias=ELP, talia={"pose": "fear"}, lena4={"pose": "mund"}), ton=[[0.0, "heart", 7.0, 0.7], [1.0, "knack", 1.2, 0.8, 1.0], [3.5, "knack", 1.0, 0.7, 1.5]],
    subs=False, lines=[L("erz", "Was tust du? Jede Folge ein neues Überlebens-Dilemma – folge Mystery Lost für Folge zwei.")]),
 ]
 ep = {"nr": 101, "titel": "Das erste Knacken", "look2": True, "hud": {}, "serieName": "KEIN EINZIGER LAUT", "anzeige": "1", "shots": shots}

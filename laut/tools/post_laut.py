@@ -55,6 +55,7 @@ for s in shots:
     for x in s.get('ton') or []:
         e = {'t': round(s['t0'] + x[0], 3), 'type': x[1], 'gain': x[3] if len(x) > 3 else 1.0}
         if len(x) > 2 and x[2]: e['len'] = x[2]
+        if len(x) > 4: e['off'] = x[4]
         ev.append(e)
     if s.get('duck'): duck.append([s['t0'], s['t1']])
 cues = {'dur': round(TOT, 3), 'events': ev, 'duck': duck + [[CL, TOT + 1]]}

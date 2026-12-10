@@ -29,6 +29,15 @@ def load(name):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', ASSETS + name, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
 
+SFX2 = __file__.rsplit('/tools/', 1)[0] + '/assets/sfx/'
+def clip(name, off=0.0, L=None, peak=0.8):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', SFX2 + name, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+    x = x[int(off * SR):] if L is None else x[int(off * SR): int((off + L) * SR)]
+    if len(x) == 0: return np.zeros(1)
+    x = x / (np.max(np.abs(x)) + 1e-9) * peak
+    return x * env(len(x), 0.03, min(0.4, len(x) / SR * 0.3))
+
 def drone(dur):
     n = int(dur * SR); t = np.arange(n) / SR
     lfo = 0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * t)
@@ -94,6 +103,7 @@ def main():
         ty = e['type']
         x = {'roll': lambda: ev_roll(e.get('len', 2)), 'clank': ev_clank, 'click': ev_click, 'hiss': lambda: ev_hiss(e.get('len', 1.4)),
              'creak': ev_creak, 'scrape': ev_scrape, 'breath': lambda: ev_breath(e.get('len', 1.2)), 'sting': ev_sting,
+             'knack': lambda: clip('knacken.mp3', e.get('off', 0.5), e.get('len', 2.0), 0.85), 'nah': lambda: clip('monster_nah.mp3', e.get('off', 0.0), e.get('len', 4.0), 0.8), 'diele': lambda: clip('diele.mp3', e.get('off', 0.0), e.get('len', 2.0), 0.8), 'hit': lambda: clip('hit.mp3', e.get('off', 0.0), e.get('len', 3.0), 0.95),
              'heart': lambda: load('heartbeat.mp3')[: int(e.get('len', 3) * SR)] * env(int(e.get('len', 3) * SR), 0.1, 0.4) * 0.9,
              'riser': lambda: load('riser.mp3')[: int(e.get('len', 5) * SR)] * 0.5}[ty]()
         x = x * e.get('gain', 1.0)
