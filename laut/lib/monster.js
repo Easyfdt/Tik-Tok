@@ -44,7 +44,7 @@ export function makeMonster(opts = {}) {
   const fiberN = heightToNormal(fiberH, 3.2, [3, 2]);
   const fiberC = canvasTex(512, 512, (g, w, h) => { noise(g, w, h, 14, '#0e0e10'); g.globalAlpha = 0.35; for (let i = 0; i < 500; i++) { g.strokeStyle = rnd() < 0.5 ? '#1c1a1e' : '#040404'; g.lineWidth = 1; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 40 + rnd() * 60, y + (rnd() - 0.5) * 6); g.stroke(); } }, [3, 2]);
   const skin = new THREE.MeshPhysicalMaterial({ color: 0x18171a, map: fiberC, normalMap: fiberN, normalScale: new THREE.Vector2(1.1, 1.1), roughness: 0.82, sheen: 0.35, sheenRoughness: 0.8, sheenColor: new THREE.Color(0x30343c) });
-  const wet = new THREE.MeshPhysicalMaterial({ color: 0x0a0a0c, normalMap: fiberN, normalScale: new THREE.Vector2(0.35, 0.35), roughness: 0.4, clearcoat: 0.7, clearcoatRoughness: 0.32 });
+  const wet = new THREE.MeshPhysicalMaterial({ color: 0x0a0a0c, normalMap: fiberN, normalScale: new THREE.Vector2(0.35, 0.35), roughness: 0.6, clearcoat: 0.25, clearcoatRoughness: 0.6 });
   const tooth = new THREE.MeshPhysicalMaterial({ color: 0xcfcabc, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.5 });
   const gum = new THREE.MeshPhysicalMaterial({ color: 0x2a0a0c, roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.4 });
   const claw = new THREE.MeshPhysicalMaterial({ color: 0x2a2622, roughness: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.5 });
@@ -95,7 +95,7 @@ export function makeMonster(opts = {}) {
   // Fühler am Hinterkopf (zuckt, richtet sich auf Geräusche aus)
   const feelerBase = joint(head, [0, 0.13, -0.18]);
   const feeler = new TaperTube(wet, 28, 8, 0.022, 0.004, feelerBase);
-  const feelerTip = mesh(new THREE.SphereGeometry(0.012, 12, 10), wet, feeler.tip, [0, 0.004, 0]);
+  const feelerTip = mesh(new THREE.SphereGeometry(0.012, 12, 10), skin, feeler.tip, [0, 0.004, 0]);
 
   // Sechs Tentakel-Arme mit Krallen
   const arms = [];
