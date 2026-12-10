@@ -39,7 +39,7 @@ shots = [
    chars=[mira(MIRA_C, face=face_to(MIRA_C, bx(4.2, -2.6)))], ton=[[0.0, "motor", 3.4, 0.5], [0.0, "rattern", 3.4, 0.5, 3.2]],
    lines=[L("mira", "Minuten. Vielleicht weniger.", Q("tense, quietly"), V4)]),
  # --- ER KOMMT NÄHER
- S(**DR, bahnhof=OUT(fahrt=lin(290, 320, 5.0), sonne=[0.05, 0.18, 0, 5.0, "lin"]), pre=0.05, min=5.0, camPos=[BX + 12.0, 5.5, 5.0], camTo=[BX + 11.0, 5.3, 4.6], look=[BX - 3.0, 3.0, -3.45], lookTo=[BX + 0.5, 3.1, -3.45], fov=44, focus="zug", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
+ S(**DR, bahnhof=OUT(fahrt=lin(290, 320, 5.0), sonne=[0.05, 0.18, 0, 5.0, "lin"]), pre=0.05, min=5.0, camPos=[BX + 314.0, 5.5, 6.5], camTo=[BX + 317.0, 5.5, 6.2], look=[BX + 287.0, 3.0, -3.45], lookTo=[BX + 318.0, 3.1, -3.45], fov=44, focus="zug", fill=1.2, key=0, rim=4, namesAll=False,
    mon=MON([BX - 6.0, -3.45, BX - 1.5, -3.45], [0.3, 5.0], y=2.9, speed=0.6), chars=[], ton=[[0.0, "rattern", 5.0, 0.7, 3.2], [1.5, "click", 0, 0.9], [3.0, "click", 0, 0.9]], duck=True,
    lines=[L("erz", "Am Horizont wird der Himmel heller. Aber er ist schneller.")]),
  S(**DR, bahnhof=OUT(fahrt=lin(320, 340, 4.4), sonne=0.2, cab=1.5), pre=0.05, min=4.4, camPos=[BX + 7.5, 3.4, 1.2], camTo=[BX + 7.3, 3.3, 1.0], look=[BX + 4.8, 3.3, -3.45], fov=46, focus="lok", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
@@ -55,7 +55,7 @@ shots = [
    chars=[mira(MIRA_C, face=face_to(MIRA_C, bx(4.2, -2.6)), scared=False)], ton=[[0.0, "rattern", 3.2, 0.5, 3.2], [1.0, "hit", 0.5, 0.8]],
    lines=[L("mira", "Gleich! Haltet durch! Seht doch!", Q("urgent, hopeful"), V4)]),
  # --- SONNENAUFGANG
- S(**SUN, bahnhof=OUT(fahrt=lin(380, 420, 5.6), sonne=[0.3, 1.0, 0.4, 4.6, "lin"]), pre=0.05, min=5.6, camPos=[BX + 30.0, 2.6, 6.0], camTo=[BX + 31.0, 2.4, 5.6], look=[BX + 8.0, 2.4, -3.45], lookTo=[BX + 60.0, 4.0, -8.0], fov=50, focus="gleis", key=2, namesAll=False, ride=True,
+ S(**SUN, bahnhof=OUT(fahrt=lin(380, 420, 5.6), sonne=[0.3, 1.0, 0.4, 4.6, "lin"]), pre=0.05, min=5.6, camPos=[BX + 382.0, 4.0, 9.0], camTo=[BX + 386.0, 4.2, 8.6], look=[BX + 392.0, 2.4, -3.45], lookTo=[BX + 450.0, 6.0, -12.0], fov=50, focus="gleis", key=2, namesAll=False,
    mon=MON([BX + 4.6, -3.2, BX + 4.6, -3.2], [0.0, 5.6], y=3.05, jaw=0.6), chars=[], ton=[[0.0, "rattern", 5.6, 0.6, 3.2], [1.0, "riser", 4.0, 0.7]],
    lines=[L("erz", "Dann bricht die Sonne über die Hügel.")]),
  S(**SUN, bahnhof=OUT(fahrt=lin(420, 440, 4.8), sonne=1.0), pre=0.05, min=4.8, camPos=[BX + 7.5, 3.6, 1.6], camTo=[BX + 7.6, 3.5, 1.8], look=[BX + 4.6, 3.3, -3.2], lookTo=[BX + 4.4, 1.0, 0.0], fov=48, focus="lok", key=2, namesAll=False, ride=True,
