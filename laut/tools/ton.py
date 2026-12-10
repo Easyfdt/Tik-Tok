@@ -89,6 +89,14 @@ def ev_sting():
     x = np.sin(2 * np.pi * 42 * t) * np.exp(-t * 1.2) + lp(rng.standard_normal(n), 120) * np.exp(-t * 3) * 1.5
     return x * 0.8
 
+def ev_glocke(L=6.0):
+    # Kirchenglocke: inharmonische Teiltöne (Hum, Prime, Terz, Quinte, Oktave), langer Ausklang
+    n = int(L * SR); t = np.arange(n) / SR; f0 = 196.0
+    parts = [(0.5, 1.0, 0.35), (1.0, 0.9, 0.6), (1.19, 0.55, 0.9), (1.5, 0.4, 1.1), (2.0, 0.5, 1.4), (2.51, 0.25, 2.0), (3.0, 0.18, 2.6)]
+    x = sum(a * np.sin(2 * np.pi * f0 * r * t + 0.4 * np.sin(2 * np.pi * 1.7 * t)) * np.exp(-t * d) for r, a, d in parts)
+    x += hp(rng.standard_normal(n), 1500) * np.exp(-t * 30) * 0.3  # Klöppelschlag
+    return x * env(n, 0.003, 0.5) * 0.45
+
 def main():
     cues = json.load(open(sys.argv[1])); dur = cues['dur']; n = int(dur * SR)
     t = np.arange(n) / SR
@@ -102,7 +110,7 @@ def main():
     for e in cues['events']:
         ty = e['type']
         x = {'roll': lambda: ev_roll(e.get('len', 2)), 'clank': ev_clank, 'click': ev_click, 'hiss': lambda: ev_hiss(e.get('len', 1.4)),
-             'creak': ev_creak, 'scrape': ev_scrape, 'breath': lambda: ev_breath(e.get('len', 1.2)), 'sting': ev_sting,
+             'creak': ev_creak, 'scrape': ev_scrape, 'breath': lambda: ev_breath(e.get('len', 1.2)), 'sting': ev_sting, 'glocke': lambda: ev_glocke(e.get('len', 6.0)),
              'knack': lambda: clip('knacken.mp3', e.get('off', 0.5), e.get('len', 2.0), 0.85), 'nah': lambda: clip('monster_nah.mp3', e.get('off', 0.0), e.get('len', 4.0), 0.8), 'diele': lambda: clip('diele.mp3', e.get('off', 0.0), e.get('len', 2.0), 0.8), 'hit': lambda: clip('hit.mp3', e.get('off', 0.0), e.get('len', 3.0), 0.95),
              'heart': lambda: load('heartbeat.mp3')[: int(e.get('len', 3) * SR)] * env(int(e.get('len', 3) * SR), 0.1, 0.4) * 0.9,
              'riser': lambda: load('riser.mp3')[: int(e.get('len', 5) * SR)] * 0.5}[ty]()

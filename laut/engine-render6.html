@@ -1020,7 +1020,7 @@ addSet('bruchgrund', g => {
       MS.root.traverse(o => o.layers.enable(0)); MS.update(t, { walk: m.walk ?? (q > 0 && q < 1 ? 1 : 0.2), speed: m.speed ?? 0.7, jaw: m.jaw ?? 0.1, search: m.search ?? 1, rear: m.rear ?? 0 }); }
     R.update(t, camera); });
   const v = (x, y, z) => [x, y + 1.2, z];
-  return { main: v(0, 0, -2.4), laden: v(0, 0, -3.5), werkbank: v(-3.0, 0, -3.2), theke: v(1.3, 0, -3.6), fenster: v(-2.0, 0, -0.6), tuer: v(1.15, 0, 0.3), hinten: v(2.6, 0, -6.4), hof: v(0, 0, -11.5), container: v(-2.4, 0, -10.6), zaun: v(3.4, 0, -17), luke: v(-5.4, 0, -9), keller: v(40, 0, 0), kwand: v(42.9, 0.1, -0.6), ktunnel: v(40, -0.3, -4.5), ktreppe: v(37.8, 0.3, 2.6), kkerzen: v(40.6, -0.6, 2.2), kanal: v(40, 0, -14.4), kirche: v(80, 0, -9), altar: v(80, 1, -17), gitter: v(76.4, 0, -4), tor: v(80, 1.5, 0), turmtuer: v(75.8, 1, -0.5), stube: v(80, 1.2, 30), glocke: v(80, 2.2, 30), karte: v(81.2, 0, 29.4), nest: v(42.3, 0.3, -16.3), leiter: v(36.4, 1.5, -19.6), wasser: v(40.6, -0.5, -14.4), wagen: v(4.6, 0, -14.4), strasse: v(0, -0.15, 7), gegenueber: v(0, -0.15, 15) };
+  return { main: v(0, 0, -2.4), laden: v(0, 0, -3.5), werkbank: v(-3.0, 0, -3.2), theke: v(1.3, 0, -3.6), fenster: v(-2.0, 0, -0.6), tuer: v(1.15, 0, 0.3), hinten: v(2.6, 0, -6.4), hof: v(0, 0, -11.5), container: v(-2.4, 0, -10.6), zaun: v(3.4, 0, -17), luke: v(-5.4, 0, -9), keller: v(40, 0, 0), kwand: v(42.9, 0.1, -0.6), ktunnel: v(40, -0.3, -4.5), ktreppe: v(37.8, 0.3, 2.6), kkerzen: v(40.6, -0.6, 2.2), kanal: v(40, 0, -14.4), kirche: v(80, 0, -9), altar: v(80, 1, -17), gitter: v(76.4, 0, -4), tor: v(80, 1.5, 0), turmtuer: v(75.8, 1, -0.5), stube: v(80, 1.2, 30), glocke: v(80, 2.2, 30), karte: v(81.2, 0, 29.4), dach: v(87, -1.8, 30), nachbar: v(94.8, -3.9, 30), nest: v(42.3, 0.3, -16.3), leiter: v(36.4, 1.5, -19.6), wasser: v(40.6, -0.5, -14.4), wagen: v(4.6, 0, -14.4), strasse: v(0, -0.15, 7), gegenueber: v(0, -0.15, 15) };
 });
 // Schneesturm (gemeinsam, folgt der Kamera, deterministisch)
 const sharedSnow = (() => { const N = 9000, p = new Float32Array(N * 3), b = new Float32Array(N * 4); for (let i = 0; i < N; i++) { b.set([(rnd() - 0.5) * 26, rnd() * 14, (rnd() - 0.5) * 26, rnd()], i * 4); }
@@ -1521,7 +1521,7 @@ function renderAt(i, tOv) {
     c.rotation.y = (spec.face ?? 0) * Math.PI / 180;
     poseChar(c, spec.pose || 'stand', t + (spec.dt || 0), { ...spec, cold: (COLD.includes(shot.set) || spec.cold) && !spec.warm, closeup: TL.look2 && ['close', 'extreme', 'dutch', 'frosch', 'ots'].includes(shot.cam) && shot.focus === n }, p);
     if (c.userData.head) c.userData.head.visible = !spec.noHead;
-    if (spec.y != null) c.position.y = spec.y; if (spec.alpha != null) c.traverse(o => { if (o.material && !o.material.userData.a0) { o.material = o.material.clone(); o.material.userData.a0 = 1; } if (o.material) { o.material.transparent = spec.alpha < 1; o.material.opacity = spec.alpha; } });
+    if (spec.y != null) c.position.y = spec.y2 != null ? spec.y + (spec.y2 - spec.y) * mk : spec.y; if (spec.alpha != null) c.traverse(o => { if (o.material && !o.material.userData.a0) { o.material = o.material.clone(); o.material.userData.a0 = 1; } if (o.material) { o.material.transparent = spec.alpha < 1; o.material.opacity = spec.alpha; } });
     if (c.userData.lamp) c.userData.lamp.intensity = 40 * (fx.includes('flicker') && hash(Math.floor(t * 18)) < 0.25 ? 0.15 : 1);
   }
   // Umgebung

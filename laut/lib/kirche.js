@@ -125,6 +125,26 @@ export function buildKirche(parent, at = [80, 0, 0]) {
   const lampT = new THREE.PointLight(0xffb060, 0, 6, 1.5); lampT.position.set(1.85, 0.9, 1.6); T.add(lampT); const lampG = new THREE.Group(); lampG.position.set(1.85, 0, 1.75); T.add(lampG); box(0.14, 0.2, 0.14, M.iron, [0, 0.1, 0], [0, 0.3, 0], lampG);
   const lampF = mesh(new THREE.SphereGeometry(0.04, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffc070 }), [0, 0.14, 0], [0, 0, 0], [1, 1.4, 1], lampG); lampF.castShadow = false;
 
+  // ---------- Kirchendach + Nachbardach vor dem +x-Bogen der Glockenstube (Folge 6: Flucht übers Dach) ----------
+  const tileT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#2a1a16'; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 32) for (let x = (y / 32) % 2 ? -24 : 0; x < w; x += 48) { const r = 70 + rnd() * 40 | 0; g.fillStyle = `rgb(${r},${r * 0.55 | 0},${r * 0.45 | 0})`; g.fillRect(x + 2, y + 2, 44, 28); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(x + 2, y + 24, 44, 6); }
+    for (let i = 0; i < 9; i++) { g.fillStyle = '#0a0808'; g.fillRect(rnd() * w, rnd() * h, 48, 32); } // fehlende Ziegel
+  }, [3, 4]);
+  const tileM = std({ map: tileT, color: 0x9a8a80, roughness: 0.95 });
+  const R = new THREE.Group(); R.position.set(0, 0, 30); G.add(R); const dx = 8.6, dy = -3.2, len = Math.hypot(dx, dy), rAng = Math.atan2(-dy, dx);
+  const roof = mesh(new THREE.BoxGeometry(len, 0.12, 7), tileM, [2.3 + dx / 2, -0.35 + dy / 2, 0], [0, 0, -rAng], [1, 1, 1], R);
+  box(len, 0.2, 0.2, M.stoneD, [2.3 + dx / 2, -0.2 + dy / 2, 0], [0, 0, -rAng], R); // First/Grat-Leiste
+  box(0.5, 0.25, 7.2, M.stone, [11.1, -3.65, 0], [0, 0, 0], R); // Traufe/Rinne
+  box(7, 0.3, 9, M.stoneD, [14.8, -4.1, 0], [0, 0, 0], R); // Flachdach Nachbarhaus
+  box(7, 0.8, 0.3, M.stone, [14.8, -3.55, 4.4], [0, 0, 0], R); box(7, 0.8, 0.3, M.stone, [14.8, -3.55, -4.4], [0, 0, 0], R);
+  box(0.9, 1.6, 0.9, M.stoneD, [16.5, -3.15, -2.2], [0, 0.2, 0], R); // Schornstein
+  const hatchR = box(1.0, 0.08, 1.0, M.wood, [15.5, -3.92, 1.8], [0, 0, 0], R); // Dachluke Nachbarhaus
+  mesh(new THREE.PlaneGeometry(1.0, 1.0), M.black, [15.5, -3.945, 1.8], [-Math.PI / 2, 0, 0], [1, 1, 1], R).castShadow = false;
+  box(9, 7, 0.4, M.stone, [6.6, -7.3, 3.6], [0, 0, 0], R); box(9, 7, 0.4, M.stone, [6.6, -7.3, -3.6], [0, 0, 0], R); // Kirchenwand unter dem Dach
+  const ground = mesh(new THREE.PlaneGeometry(80, 80), std({ color: 0x0a0c10, roughness: 1 }), [10, -12, 0], [-Math.PI / 2, 0, 0], [1, 1, 1], R); ground.castShadow = false;
+  const roofL = new THREE.DirectionalLight(0xa8b8e0, 0); roofL.position.set(20, 14, 12); roofL.target = R; R.add(roofL);
+  const roofF = new THREE.HemisphereLight(0x7a88b0, 0x201a14, 0); roofF.position.set(8, 0, 0); R.add(roofF);
+
   // ---------- Steuerung ----------
   const ramp = (v, lt, d = 0) => Array.isArray(v) ? (() => { const q = Math.min(1, Math.max(0, (lt - v[2]) / (v[3] - v[2]))); return v[0] + (v[1] - v[0]) * q * q * (3 - 2 * q); })() : (v ?? d);
   function update(t, lt, shot, cam) {
@@ -136,7 +156,7 @@ export function buildKirche(parent, at = [80, 0, 0]) {
     fill.intensity = on && !st ? (k.fill ?? 0.7) : 0;
     const to = ramp(k.tor, lt, 0); torSpot.intensity = on && !st ? 60 * Math.min(1, to / 1.0) : 0; torOut.material.color.setRGB(0.1 + 0.2 * Math.min(1, to), 0.13 + 0.25 * Math.min(1, to), 0.19 + 0.33 * Math.min(1, to)); torL.rotation.y = -ramp(k.tor, lt, 0); torR.rotation.y = ramp(k.tor, lt, 0); grate.rotation.z = ramp(k.gitter, lt, 0);
     const gl = ramp(k.glocke, lt, 0); bell.rotation.z = Math.sin(t * 2.2) * 0.35 * gl; ropeM.position.y = (TH - 0.9) / 2 - Math.max(0, Math.sin(t * 2.2)) * 0.15 * gl;
-    moonT.intensity = st ? 1.0 : 0; fillT.intensity = st ? (k.fill ?? 0.6) : 0; lampT.intensity = st ? 1.6 * ramp(k.lampe, lt, 1) : 0; lampF.visible = st && ramp(k.lampe, lt, 1) > 0.05; backdrop.visible = st;
+    moonT.intensity = st ? 1.0 : 0; fillT.intensity = st ? (k.fill ?? 0.6) : 0; lampT.intensity = st ? 1.6 * ramp(k.lampe, lt, 1) : 0; lampF.visible = st && ramp(k.lampe, lt, 1) > 0.05; backdrop.visible = st; R.visible = st; roofL.intensity = st ? 1.2 * (k.dach ?? 0) : 0; roofF.intensity = st ? 0.5 * (k.dach ?? 0) : 0; hatchR.rotation.x = -ramp(k.luke, lt, 0);
   }
   return { G, update, at: new THREE.Vector3(...at) };
 }

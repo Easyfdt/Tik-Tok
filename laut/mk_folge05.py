@@ -69,6 +69,8 @@ shots = [
  S(**KIR, kirche=KC(tor=1.3), pre=0.05, post=0.1, min=4.6, camPos=[CX + 0.2, 1.2, -6.0], camTo=[CX + 0.15, 1.18, -5.7], look=[CX, 1.3, 0.2], lookTo=[CX - 2.0, 1.2, -1.2], fov=46, focus="tor", key=1.5, namesAll=False,
    mon={"p": [CX, 1.0, CX - 2.6, -1.8], "t": [0.0, 4.6], "speed": 0.55, "search": 1}, chars=[], ton=[[0.0, "nah", 4.6, 0.9, 3.0], [1.0, "knack", 1.2, 1.0, 0.5], [2.8, "knack", 1.2, 1.1, 1.8]], duck=True,
    lines=[L("erz", "Er ist hier. Und er geht direkt auf die Turmtreppe zu.")]),
+ S(**KIR, kirche=ST(), **STUBE.pov("lena4", fov=50), chars=STUBE.me(lena4={"pose": "mund"}) + [mira(MIRA_S, face=0)], fill=0.08, key=1.4,
+   ton=[[0.5, "knack", 1.2, 0.6, 2.0], [1.6, "knack", 1.0, 0.7, 0.4]], lines=[L("lena4", "Er kommt die Treppe hoch …", Q("very quietly, terrified"), V4)]),
  S(**KIR, kirche=ST(), camPos=[MIRA_S[0] - 0.8, 1.0, MIRA_S[1] + 1.2], camTo=[MIRA_S[0] - 0.7, 0.98, MIRA_S[1] + 1.05], look=[MIRA_S[0], 0.8, MIRA_S[1]], fov=36, focus="mira", key=1, fill=0.08, namesAll=False,
    chars=STUBE.grp() + [mira(MIRA_S, face=face_to(MIRA_S, STUBE.P["jonas4"]), pose="fear")],
    lines=[L("mira", "Wenn die Glocke läutet, rennen beide hierher. Und wir sind weg. Übers Dach.", Q("quietly, urgent"), V4)]),
