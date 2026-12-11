@@ -42,7 +42,7 @@ shots = [
  S(**DR, bahnhof=OUT(fahrt=lin(290, 320, 5.0), sonne=[0.05, 0.18, 0, 5.0, "lin"]), pre=0.05, min=5.0, camPos=[BX + 314.0, 5.5, 6.5], camTo=[BX + 317.0, 5.5, 6.2], look=[BX + 287.0, 3.0, -3.45], lookTo=[BX + 318.0, 3.1, -3.45], fov=44, focus="zug", fill=1.2, key=0, rim=4, namesAll=False,
    mon=MON([BX - 6.0, -3.45, BX - 1.5, -3.45], [0.3, 5.0], y=2.9, speed=0.6), chars=[], ton=[[0.0, "rattern", 5.0, 0.7, 3.2], [1.5, "click", 0, 0.9], [3.0, "click", 0, 0.9]], duck=True,
    lines=[L("erz", "Am Horizont wird der Himmel heller. Aber er ist schneller.")]),
- S(**DR, bahnhof=OUT(fahrt=lin(320, 340, 4.4), sonne=0.2, cab=1.5), pre=0.05, min=4.4, camPos=[BX + 7.5, 3.4, 1.2], camTo=[BX + 7.3, 3.3, 1.0], look=[BX + 4.8, 3.3, -3.45], fov=46, focus="lok", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
+ S(**DR, bahnhof=OUT(fahrt=lin(320, 340, 4.4), sonne=0.2, cab=1.5), pre=0.05, min=4.4, camPos=[BX + 8.2, 3.6, -0.9], camTo=[BX + 8.0, 3.5, -1.0], look=[BX + 4.6, 3.3, -3.45], fov=58, focus="lok", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
    mon=MON([BX + 2.8, -3.45, BX + 4.6, -3.2], [0.3, 4.4], y=3.05, jaw=0.9), chars=[], ton=[[0.0, "rattern", 4.4, 0.6, 3.2], [2.0, "scrape", 0, 1.0], [2.4, "hiss", 1.4, 0.9]], duck=True,
    lines=[L("erz", "Jetzt ist er auf dem Führerstand. Direkt über der Tür.")]),
  S(**DR, bahnhof=OUT(fahrt=lin(340, 352, 3.2), sonne=0.22, cab=1.5), camPos=[BX + 4.2, 1.75, -2.35], camTo=[BX + 4.22, 1.74, -2.45], look=[TALIA_C[0], 1.55, TALIA_C[1]], fov=58, focus="talia", fill=0.5, key=1.0, namesAll=False, ride=True,
