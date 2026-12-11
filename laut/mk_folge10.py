@@ -22,13 +22,21 @@ ROOFM = {"y": 3.05, "speed": 0.3, "search": 0, "jaw": 0.7, "ride": True, "ry": 1
 def MON(p, t, **o): d = dict(ROOFM); d.update({"p": p, "t": t}); d.update(o); return d
 
 shots = [
- # --- HOOK: der Sprung
- S(**DR, bahnhof=OUT(fahrt=lin(200, 225, 4.6)), pre=0.05, min=4.6, camPos=[BX - 3.0, 3.6, -3.45], camTo=[BX - 1.2, 2.3, -1.7], look=[BX - 8.0, 3.5, -3.45], lookTo=[BX - 7.0, 3.2, -3.45], fov=52, focus="zug", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
-   mon=MON([BX - 9.0, -3.45, BX - 7.0, -3.45], [0.0, 4.6], y=2.9, jaw=0.9), chars=[], ton=[[0.0, "rattern", 4.6, 0.8, 3.2], [1.6, "hit", 0.6, 1.0], [2.0, "breath", 1.6, 0.6]], duck=True,
+ # --- HOOK: Überblick – der Zug in der Nacht
+ S(**DR, bahnhof=OUT(fahrt=lin(166, 202, 7.8)), pre=0.05, min=7.6, camPos=[BX + 214.0, 10.0, 5.0], camTo=[BX + 216.0, 10.5, 5.5], look=[BX + 183.0, 1.6, -3.45], lookTo=[BX + 194.0, 1.6, -3.45], fov=46, focus="zug", fill=1.2, key=0, rim=4, namesAll=True,
+   mon=MON([BX - 17.0, -3.45, BX - 14.5, -3.45], [0.0, 7.8], y=2.9, speed=0.5, jaw=0.6), chars=[who("talia", bx(-3.0, -3.45), bx(6.0, -3.45), y=RY, ride=True, pose="stand")], ton=[[0.0, "rattern", 7.8, 0.8, 3.2], [0.0, "motor", 7.8, 0.4], [6.2, "click", 0, 0.9]], duck=True,
+   lines=[L("erz", "Der Zug rast durch die Nacht. Vorne die Lok. Hinten auf dem Dach: er.")]),
+ # --- der Sprung zur Lok
+ S(**DR, bahnhof=OUT(fahrt=lin(202, 228, 6.0), tuer=1.0, cab=1.5), pre=0.05, min=5.9, camPos=[BX - 3.5, 3.8, -3.45], camTo=[BX + 1.4, 2.7, -2.9], look=[BX + 5.0, 2.4, -3.45], lookTo=[BX + 5.2, 1.5, -3.3], fov=58, focus="lok", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
+   chars=[], ton=[[0.0, "rattern", 4.6, 0.8, 3.2], [1.4, "hit", 0.6, 1.0], [2.0, "breath", 1.6, 0.6], [3.4, "clank", 0, 0.7]],
    lines=[L("erz", "Du springst. Talia direkt hinter dir. Ihr hechtet nach vorne, in den Führerstand.")]),
- S(**DR, bahnhof=OUT(fahrt=lin(225, 245, 4.2), cab=1.5), pre=0.05, min=4.2, camPos=[BX + 4.4, 1.5, -2.5], camTo=[BX + 4.42, 1.52, -2.55], look=[BX + 4.8, 2.6, -3.4], lookTo=[BX + 4.6, 2.9, -3.5], fov=58, focus="lok", fill=0.6, key=0.8, namesAll=False, ride=True,
-   chars=[who("lena4", LENA_C, bx(4.6, -3.4)), who("elias", ELIAS_C, bx(4.6, -3.4))], ton=[[0.0, "rattern", 4.2, 0.6, 3.2], [0.8, "scrape", 0, 1.0], [1.8, "scrape", 0, 1.0], [2.9, "scrape", 0, 0.9]],
+ # --- im Führerstand
+ S(**DR, bahnhof=OUT(fahrt=lin(228, 248, 5.2), cab=1.2), pre=0.05, min=5.0, camPos=[BX + 4.0, 1.85, -2.5], camTo=[BX + 4.05, 1.8, -2.55], look=[BX + 5.3, 1.2, -3.6], lookTo=[BX + 5.0, 1.6, -3.7], fov=68, focus="lok", fill=0.7, key=0.9, namesAll=False, ride=True,
+   chars=[mira(MIRA_C, face=face_to(MIRA_C, PULT)), who("lena4", LENA_C, bx(4.6, -3.2)), who("elias", ELIAS_C, bx(4.4, -3.4))], ton=[[0.0, "rattern", 4.4, 0.6, 3.2], [1.0, "scrape", 0, 1.0], [2.0, "scrape", 0, 1.0], [3.0, "scrape", 0, 0.9]],
    lines=[L("erz", "Über euch kratzen Krallen übers Blech. Er folgt euch.")]),
+ S(**DR, bahnhof=OUT(fahrt=lin(248, 260, 5.6)), pre=0.05, min=5.4, camPos=[BX + 1.5, 4.6, -7.2], camTo=[BX + 1.8, 4.5, -7.0], look=[BX - 4.0, 3.3, -3.45], lookTo=[BX + 0.5, 3.4, -3.45], fov=50, focus="zug", fill=1.2, key=0, rim=4, namesAll=False, ride=True,
+   mon=MON([BX - 7.0, -3.45, BX - 3.0, -3.45], [0.0, 5.6], y=2.9, speed=0.5, jaw=0.8), chars=[], ton=[[0.0, "rattern", 4.4, 0.7, 3.2], [1.2, "scrape", 0, 1.0], [2.6, "scrape", 0, 1.0], [3.2, "hiss", 1.0, 0.8]], duck=True,
+   lines=[L("erz", "Er kriecht übers Wagendach. Direkt auf die Lok zu.")]),
  S(**DR, bahnhof=OUT(fahrt=lin(245, 260, 3.4), cab=1.5), camPos=[BX + 5.25, 1.6, -2.45], camTo=[BX + 5.2, 1.6, -2.5], look=[LENA_C[0], 1.05, LENA_C[1]], fov=56, focus="lena4", fill=0.5, key=0.9, namesAll=False, ride=True,
    chars=[who("lena4", LENA_C, J)], ton=[[0.0, "rattern", 3.4, 0.5, 3.2], [1.2, "scrape", 0, 0.8]],
    lines=[L("lena4", "Er ist direkt über uns!", Q("terrified, quietly"), V4)]),
