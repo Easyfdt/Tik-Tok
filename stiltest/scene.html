@@ -1,0 +1,269 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+const Q = new URLSearchParams(location.search);
+const STYLE = Q.get('style') || 'ps1';           // ps1 | sil
+const W = 1080, H = 1920, FPS = 30;
+const SUBS = JSON.parse(Q.get('subs') || '[]');  // [[t0,t1,text],...]
+const PS1 = STYLE === 'ps1', SIL = STYLE === 'sil';
+const LW = PS1 ? 360 : 540, LH = PS1 ? 640 : 960;   // interne Auflösung
+
+// ---------- deterministischer Zufall ----------
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- Renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: !PS1, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(LW, LH, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const glCanvas = renderer.domElement;
+const out = document.createElement('canvas'); out.width = W; out.height = H; document.body.appendChild(out);
+const ctx = out.getContext('2d');
+
+const scene = new THREE.Scene();
+const FOG = PS1 ? 0x1b2433 : 0x9aa0a2;
+scene.background = new THREE.Color(FOG);
+scene.fog = PS1 ? new THREE.FogExp2(FOG, 0.042) : new THREE.Fog(FOG, 4, 60);
+const cam = new THREE.PerspectiveCamera(50, LW / LH, 0.1, 300);
+
+// ---------- Texturen (PS1: kleine, grobe Pixeltexturen) ----------
+function tex(w, h, fn) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  const id = g.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const [r, gg, b] = fn(x, y); const i = (y * w + x) * 4; id.data[i] = r; id.data[i + 1] = gg; id.data[i + 2] = b; id.data[i + 3] = 255; }
+  g.putImageData(id, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const n = () => rnd();
+const T = {
+  dirt: tex(32, 32, () => { const v = 60 + n() * 30; return [v * 0.9, v * 0.75, v * 0.55]; }),
+  grass: tex(32, 32, () => { const v = 30 + n() * 25; return [v * 0.55, v * 0.8, v * 0.5]; }),
+  bark: tex(16, 32, (x) => { const v = 40 + n() * 20 + (x % 4 === 0 ? -15 : 0); return [v * 0.8, v * 0.6, v * 0.45]; }),
+  wood: tex(32, 32, (x, y) => { const v = 55 + n() * 15 + (y % 8 === 0 ? -25 : 0); return [v * 0.85, v * 0.65, v * 0.5]; }),
+  jacket: tex(16, 16, () => { const v = 95 + n() * 20; return [v * 0.62, v * 0.66, v * 0.45]; }),
+  jeans: tex(16, 16, () => { const v = 40 + n() * 12; return [v * 0.5, v * 0.6, v * 0.85]; }),
+  skin: tex(8, 8, () => { const v = 170 + n() * 15; return [v, v * 0.78, v * 0.66]; }),
+  pale: tex(16, 16, () => { const v = 140 + n() * 25; return [v * 0.85, v * 0.88, v * 0.86]; }),
+};
+T.dirt.repeat.set(2, 60); T.grass.repeat.set(40, 40);
+
+const BLACK = new THREE.MeshBasicMaterial({ color: 0x050505 });
+function M(t, color = 0xffffff, extra = {}) {
+  if (SIL) return BLACK;
+  return new THREE.MeshLambertMaterial({ map: t, color, flatShading: true, ...extra });
+}
+
+// ---------- Welt ----------
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), M(T.grass));
+ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const road = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 240), M(T.dirt));
+road.rotation.x = -Math.PI / 2; road.position.y = 0.01; scene.add(road);
+
+const trunkG = new THREE.CylinderGeometry(0.12, 0.22, 1, 6);
+const coneG = new THREE.ConeGeometry(1, 1, 7);
+const leafM = SIL ? BLACK : new THREE.MeshLambertMaterial({ color: 0x1c3324, flatShading: true });
+const trees = [];
+function tree(x, z, h) {
+  const g = new THREE.Group();
+  const tr = new THREE.Mesh(trunkG, M(T.bark)); tr.scale.set(1, h * 0.45, 1); tr.position.y = h * 0.22; g.add(tr);
+  for (let i = 0; i < 4; i++) {
+    const c = new THREE.Mesh(coneG, leafM); const s = (1.7 - i * 0.35) * h / 9;
+    c.scale.set(s * 1.6, h * 0.32, s * 1.6); c.position.y = h * (0.32 + i * 0.17); g.add(c);
+  }
+  g.position.set(x, 0, z); g.rotation.y = rnd() * 6; scene.add(g); trees.push(g);
+}
+for (let i = 0; i < 340; i++) {
+  const side = rnd() < 0.5 ? -1 : 1; const x = side * (3.2 + Math.pow(rnd(), 0.7) * 40); const z = 25 - rnd() * 150;
+  tree(x, z, 7 + rnd() * 7);
+}
+// Hütte mit Licht im Fenster
+const hut = new THREE.Group();
+const body = new THREE.Mesh(new THREE.BoxGeometry(6, 3.2, 5), M(T.wood)); body.position.y = 1.6; hut.add(body);
+const roof = new THREE.Mesh(new THREE.ConeGeometry(4.8, 2.4, 4), M(T.wood, 0x6a5040)); roof.position.y = 4.4; roof.rotation.y = Math.PI / 4; hut.add(roof);
+const win = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.8), new THREE.MeshBasicMaterial({ color: SIL ? 0xe8e2c8 : 0xffc25a, fog: false }));
+win.position.set(-1.4, 1.8, 2.51); hut.add(win);
+hut.position.set(1.2, 0, -78); scene.add(hut);
+const winL = new THREE.PointLight(0xffa040, PS1 ? 8 : 0, 12, 2); winL.position.set(-0.2, 1.8, -74); scene.add(winL);
+
+// ---------- Mensch (realistische Proportionen, Low-Poly) ----------
+function limb(len, r0, r1, mat) {
+  const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, len, 6), mat);
+  m.position.y = -len / 2; g.add(m); return g;
+}
+function human() {
+  const root = new THREE.Group(), J = M(T.jacket), P = M(T.jeans), S = M(T.skin), D = M(null, 0x2a2622);
+  const hips = new THREE.Group(); hips.position.y = 0.95; root.add(hips);
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.17, 0.62, 7), J); torso.position.y = 0.33; torso.scale.z = 0.62; hips.add(torso);
+  const chest = new THREE.Group(); chest.position.y = 0.6; hips.add(chest);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.1, 6), S); neck.position.y = 0.07; chest.add(neck);
+  const head = new THREE.Group(); head.position.y = 0.22; chest.add(head);
+  const skull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.115, 1), S); skull.scale.set(0.9, 1.1, 1); head.add(skull);
+  const hair = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12, 1), D); hair.scale.set(0.95, 0.75, 1.02); hair.position.set(0, 0.04, -0.015); head.add(hair);
+  const mk = (x) => {
+    const sh = limb(0.3, 0.055, 0.05, J); sh.position.set(x, 0.0, 0); sh.rotation.z = Math.sign(x) * 0.07; chest.add(sh);
+    const el = limb(0.28, 0.045, 0.04, J); el.position.y = -0.3; sh.add(el);
+    const hand = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.035), S); hand.position.y = -0.32; el.add(hand);
+    return { sh, el, hand };
+  };
+  const L = mk(-0.23), R = mk(0.23);
+  const leg = (x) => { const th = limb(0.45, 0.08, 0.065, P); th.position.set(x, 0, 0); hips.add(th); const sh = limb(0.45, 0.06, 0.05, P); sh.position.y = -0.45; th.add(sh); const ft = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, 0.25), D); ft.position.set(0, -0.48, 0.06); sh.add(ft); return { th, sh }; };
+  const LL = leg(-0.1), RL = leg(0.1);
+  // Taschenlampe in der rechten Hand
+  const torch = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.2, 6), M(null, 0x303030)); torch.rotation.x = Math.PI / 2; torch.position.set(0, -0.05, 0.08); R.hand.add(torch);
+  return { root, hips, chest, head, L, R, LL, RL, torch };
+}
+const man = human(); scene.add(man.root);
+
+// Lichtkegel der Taschenlampe
+const spot = new THREE.SpotLight(0xfff1d0, PS1 ? 40 : 0, 28, 0.32, 0.5, 1.6); scene.add(spot); scene.add(spot.target);
+const beamM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  uniforms: { col: { value: new THREE.Color(SIL ? 0xffffff : 0xfff0c8) }, op: { value: SIL ? 0.16 : 0.10 } },
+  vertexShader: `varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = uv.y; vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `uniform vec3 col; uniform float op; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float along = pow(vY, 1.6); float edge = pow(abs(dot(vN, vV)), 1.5); gl_FragColor = vec4(col*op*along*edge, 1.0); }` });
+const beam = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 32, 1, true), beamM); scene.add(beam);
+
+// ---------- Monster: groß, dürr, lange Arme ----------
+function monster() {
+  const root = new THREE.Group(), S = SIL ? BLACK : new THREE.MeshLambertMaterial({ map: T.pale, color: 0xb8bcb4, flatShading: true });
+  const hips = new THREE.Group(); hips.position.y = 1.55; root.add(hips);
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.11, 0.95, 6), S); torso.position.y = 0.47; torso.scale.z = 0.55; hips.add(torso);
+  const ribs = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.35, 6), S); ribs.position.y = 0.75; ribs.scale.z = 0.6; hips.add(ribs);
+  const chest = new THREE.Group(); chest.position.y = 0.95; chest.rotation.x = 0.28; hips.add(chest);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.28, 5), S); neck.position.y = 0.14; chest.add(neck);
+  const head = new THREE.Group(); head.position.y = 0.38; chest.add(head);
+  const skull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.13, 0), S); skull.scale.set(0.8, 1.6, 0.9); head.add(skull);
+  const eyeM = new THREE.MeshBasicMaterial({ color: SIL ? 0xffffff : 0x0a0a0a, fog: false });
+  for (const x of [-0.045, 0.045]) { const e = new THREE.Mesh(new THREE.SphereGeometry(SIL ? 0.022 : 0.03, 6, 4), eyeM); e.position.set(x, 0.05, 0.11); head.add(e); }
+  const arm = (x, s) => {
+    const sh = limb(0.75, 0.035, 0.03, S); sh.position.set(x, 0, 0); sh.rotation.z = s * 0.08; chest.add(sh);
+    const el = limb(0.75, 0.03, 0.025, S); el.position.y = -0.75; el.rotation.x = -0.15; sh.add(el);
+    for (let f = 0; f < 4; f++) { const fi = limb(0.22, 0.01, 0.005, S); fi.position.set((f - 1.5) * 0.02, -0.76, 0); fi.rotation.x = 0.1 * f; el.add(fi); }
+    return sh;
+  };
+  const LA = arm(-0.2, -1), RA = arm(0.2, 1);
+  for (const x of [-0.09, 0.09]) { const th = limb(0.8, 0.05, 0.035, S); th.position.set(x, 0, 0); hips.add(th); const sh = limb(0.78, 0.035, 0.025, S); sh.position.y = -0.8; sh.rotation.x = 0.06; th.add(sh); }
+  return { root, head, chest, LA, RA };
+}
+const mon = monster(); scene.add(mon.root);
+
+// ---------- Licht ----------
+scene.add(new THREE.HemisphereLight(0x7a8cb0, 0x201a12, PS1 ? 1.6 : 0));
+const moon = new THREE.DirectionalLight(0x9fb6e8, PS1 ? 1.3 : 0); moon.position.set(-20, 30, 10); scene.add(moon);
+
+// ---------- Ablauf (15 s) ----------
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
+const lv = (a, b, t) => new THREE.Vector3(lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t));
+
+function poseWalk(h, ph, amp) {
+  const s = Math.sin(ph) * amp;
+  h.LL.th.rotation.x = s; h.RL.th.rotation.x = -s;
+  h.LL.sh.rotation.x = Math.max(0, -Math.cos(ph)) * amp * 1.2; h.RL.sh.rotation.x = Math.max(0, Math.cos(ph)) * amp * 1.2;
+  h.L.sh.rotation.x = -s * 0.8; h.L.el.rotation.x = -0.2;
+  h.hips.position.y = 0.95 + Math.abs(Math.cos(ph)) * 0.03 * (amp / 0.45);
+}
+
+function setState(t) {
+  // Mann geht Richtung Hütte (-z), 1.1 m/s, hält bei 8.6 s an, dreht sich ab 10 s um
+  const walkEnd = 8.6, v = 1.1;
+  const tw = Math.min(t, walkEnd) - Math.max(0, t - walkEnd) * 0;
+  const slow = t < walkEnd - 0.6 ? 1 : t > walkEnd ? 0 : (walkEnd - t) / 0.6;
+  const zMan = -2 - v * (t < walkEnd - 0.6 ? t : walkEnd - 0.6 + 0.3 * Math.min(0.6, t - (walkEnd - 0.6)) * 1);
+  man.root.position.set(0.2, 0, zMan);
+  const turn = ease((t - 10.0) / 1.2);
+  man.root.rotation.y = Math.PI + turn * Math.PI * 0.92;   // Blick -z, dann zurück Richtung +z
+  poseWalk(man, t * 5.6, 0.45 * slow);
+  man.head.rotation.y = t > 8.8 && t < 10 ? ease((t - 8.8) / 0.8) * 0.5 : 0;
+  // Taschenlampe: rechter Arm nach vorn
+  const aim = t < 10 ? 0 : ease((t - 11.2) / 2.0);
+  man.R.sh.rotation.x = -1.15; man.R.sh.rotation.z = 0; man.R.el.rotation.x = -0.15;
+  man.R.sh.rotation.y = lerp(0, 0, aim);
+
+  // Monster: steht erst weit hinten im Wald, später nah am Weg
+  const near = t >= 10;
+  const mz = near ? zMan + 7.5 : zMan + 12;
+  const mx = near ? 2.3 : 3.4;
+  mon.root.position.set(mx, 0, mz);
+  mon.root.rotation.y = Math.atan2(man.root.position.x - mx, zMan - mz);
+  mon.head.rotation.z = near ? ease((t - 12.8) / 1.0) * 0.45 : 0;
+  mon.LA.rotation.x = near ? -ease((t - 13.2) / 1.2) * 0.25 : 0;
+
+  // Lichtkegel-Ziel
+  const hand = new THREE.Vector3(); man.R.hand.getWorldPosition(hand);
+  let target;
+  if (t < 10) target = new THREE.Vector3(0.4, 0.0, zMan - 3.2);
+  else {
+    const sweep = ease((t - 10.6) / 2.4);
+    target = lv([-5, 0.6, zMan + 6], [mx, 2.1, mz], sweep);
+  }
+  spot.position.copy(hand); spot.target.position.copy(target);
+  const dir = target.clone().sub(hand).normalize();
+  const blen = Math.min(10, target.distanceTo(hand));
+  beam.scale.set(blen * 0.3, blen, blen * 0.3);
+  beam.position.copy(hand).add(dir.clone().multiplyScalar(blen / 2));
+  beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir);
+
+  // Kamera je Shot
+  let cp, ct;
+  if (t < 5) {            // Shot 1: hinter dem Mann, Hütte in der Ferne
+    const k = t / 5;
+    cp = [0.7, 1.75, zMan + 3.6 - k * 0.5]; ct = [0.0, 1.2, zMan - 18];
+  } else if (t < 10) {     // Shot 2: von vorn, er kommt auf uns zu, hinten im Wald etwas
+    const k = (t - 5) / 5;
+    cp = [-1.1, 1.6, zMan - 4.4 + k * 0.8]; ct = [1.3, 1.5, zMan + 6];
+  } else {                 // Shot 3: über die Schulter auf das Monster
+    const k = ease((t - 10) / 5);
+    cp = [-0.55, 1.75, zMan - 1.5 + k * 0.5]; ct = lv([-1.5, 1.6, zMan + 6], [mx, 2.3, mz], ease((t - 10.4) / 3)).toArray();
+  }
+  cam.position.set(...cp); cam.lookAt(new THREE.Vector3(...ct));
+  return { t };
+}
+
+// ---------- Nachbearbeitung + Untertitel ----------
+const vig = (() => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const r = g.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.7); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, SIL ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.75)');
+  g.fillStyle = r; g.fillRect(0, 0, W, H);
+  // statisches Korn (gleich in jedem Bild – kein Flackern)
+  const id = g.getImageData(0, 0, W, H); let s2 = 99;
+  for (let i = 0; i < id.data.length; i += 4) { s2 = (s2 * 16807) % 2147483647; const v = s2 / 2147483647;
+    if (v < 0.5) { const k = (0.5 - v) * (SIL ? 0.16 : 0.12); const a0 = id.data[i + 3] / 255; const a = a0 + k * (1 - a0); id.data[i + 3] = a * 255; }
+  }
+  g.putImageData(id, 0, 0); return c; })();
+
+function subtitle(t) {
+  const s = SUBS.find(x => t >= x[0] && t < x[1]); if (!s) return;
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = SIL ? 'italic 600 58px Georgia, serif' : '700 56px "Courier New", monospace';
+  const words = s[2].split(' '), lines = []; let cur = '';
+  for (const w of words) { const tt = cur ? cur + ' ' + w : w; if (ctx.measureText(tt).width > W * 0.78) { lines.push(cur); cur = w; } else cur = tt; }
+  lines.push(cur);
+  const y0 = H * 0.72 - (lines.length - 1) * 36;
+  lines.forEach((l, i) => {
+    ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(l, W / 2, y0 + i * 72);
+    ctx.fillStyle = SIL ? '#f2efe6' : '#e9e4d2'; ctx.fillText(l, W / 2, y0 + i * 72);
+  });
+  ctx.restore();
+}
+
+window.renderFrame = (f) => {
+  const t = f / FPS;
+  setState(t);
+  renderer.render(scene, cam);
+  ctx.imageSmoothingEnabled = !PS1;
+  ctx.drawImage(glCanvas, 0, 0, W, H);
+  if (PS1) { // Farbtiefe reduzieren (posterize) ohne zeitliches Rauschen
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  ctx.drawImage(vig, 0, 0);
+  // Ein-/Ausblenden
+  const fade = Math.max(t < 0.6 ? 1 - t / 0.6 : 0, t > 15.3 ? (t - 15.3) / 0.7 : 0);
+  if (fade > 0) { ctx.fillStyle = `rgba(0,0,0,${Math.min(1, fade)})`; ctx.fillRect(0, 0, W, H); }
+  subtitle(t);
+  return out.toDataURL('image/jpeg', 0.92).split(',')[1];
+};
+window.ready = true;
+</script></body></html>
