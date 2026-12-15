@@ -1,0 +1,331 @@
+{
+ "duration": 131.277345,
+ "endT": 127.87734499999999,
+ "shots": [
+  {
+   "name": "hook",
+   "t0": 0,
+   "t1": 11.191122
+  },
+  {
+   "name": "parkplatz",
+   "t0": 11.191122,
+   "t1": 24.118673
+  },
+  {
+   "name": "zettel",
+   "t0": 24.118673,
+   "t1": 37.124590999999995
+  },
+  {
+   "name": "scherz",
+   "t0": 37.124590999999995,
+   "t1": 42.685610999999994
+  },
+  {
+   "name": "aufbruch",
+   "t0": 42.685610999999994,
+   "t1": 51.041732999999994
+  },
+  {
+   "name": "schritte",
+   "t0": 51.041732999999994,
+   "t1": 59.737446999999996
+  },
+  {
+   "name": "takt",
+   "t0": 59.737446999999996,
+   "t1": 67.62744699999999
+  },
+  {
+   "name": "spiegel",
+   "t0": 67.62744699999999,
+   "t1": 73.944998
+  },
+  {
+   "name": "auto",
+   "t0": 73.944998,
+   "t1": 83.68561
+  },
+  {
+   "name": "atem",
+   "t0": 83.68561,
+   "t1": 96.378059
+  },
+  {
+   "name": "flucht",
+   "t0": 96.378059,
+   "t1": 106.43214099999999
+  },
+  {
+   "name": "tagebuch",
+   "t0": 106.43214099999999,
+   "t1": 119.90826299999999
+  },
+  {
+   "name": "stadt",
+   "t0": 119.90826299999999,
+   "t1": 132.277345
+  }
+ ],
+ "fades": [
+  11.191122,
+  24.118673,
+  42.685610999999994,
+  106.43214099999999,
+  119.90826299999999
+ ],
+ "subs": [
+  [
+   0.742,
+   4.696,
+   "Mein Großvater hat mir genau eine Regel hinterlassen."
+  ],
+  [
+   4.696,
+   7.68,
+   "Wenn du nachts im Wald Schritte neben"
+  ],
+  [
+   7.68,
+   11.216121999999999,
+   "dir hörst bleib nicht stehen."
+  ],
+  [
+   11.659122,
+   14.769122,
+   "Ich war vierundzwanzig, als er starb."
+  ],
+  [
+   14.769122,
+   17.644122,
+   "Seine Hütte lag tief im Wald,"
+  ],
+  [
+   17.644122,
+   20.336122,
+   "zwei Kilometer hinter dem letzten Parkplatz."
+  ],
+  [
+   20.336122,
+   23.020122,
+   "Ich sollte sie ausräumen."
+  ],
+  [
+   23.020122,
+   24.143673,
+   "Allein."
+  ],
+  [
+   24.715673,
+   26.736673,
+   "Den Zettel fand ich am ersten Abend,"
+  ],
+  [
+   26.736673,
+   29.110673,
+   "an die Innenseite der Tür genagelt."
+  ],
+  [
+   29.110673,
+   30.873673,
+   "Seine Handschrift."
+  ],
+  [
+   30.873673,
+   35.291673,
+   "Und darunter, kleiner: „Er hält nur an,"
+  ],
+  [
+   35.291673,
+   37.149591,
+   "wenn du anhältst.“"
+  ],
+  [
+   37.674591,
+   39.819590999999996,
+   "Ich hielt es für einen Scherz."
+  ],
+  [
+   39.819590999999996,
+   42.710611,
+   "Großvater war ein seltsamer Mann."
+  ],
+  [
+   43.227610999999996,
+   45.210611,
+   "Am dritten Abend wurde es dunkel,"
+  ],
+  [
+   45.210611,
+   47.510611,
+   "bevor ich zurück am Auto war."
+  ],
+  [
+   47.510611,
+   51.066733,
+   "Nur die Taschenlampe und der schmale Weg."
+  ],
+  [
+   51.509733,
+   53.376732999999994,
+   "Und dann hörte ich es."
+  ],
+  [
+   53.376732999999994,
+   54.633733,
+   "Schritte."
+  ],
+  [
+   54.633733,
+   56.766732999999995,
+   "Links von mir, zwischen den Bäumen."
+  ],
+  [
+   56.766732999999995,
+   59.762447,
+   "Genau in meinem Takt."
+  ],
+  [
+   60.210447,
+   61.242447,
+   "Ich wurde schneller."
+  ],
+  [
+   61.242447,
+   63.062447,
+   "Die Schritte auch."
+  ],
+  [
+   63.062447,
+   64.742447,
+   "Ich wurde langsamer."
+  ],
+  [
+   64.742447,
+   67.777447,
+   "Die Schritte auch."
+  ],
+  [
+   67.777447,
+   70.115447,
+   "Was immer da war –"
+  ],
+  [
+   70.115447,
+   71.792447,
+   "es ging mit mir."
+  ],
+  [
+   71.792447,
+   73.96999799999999,
+   "Wie ein Spiegelbild."
+  ],
+  [
+   74.525998,
+   76.539998,
+   "Dann sah ich das Auto."
+  ],
+  [
+   76.539998,
+   78.381998,
+   "Ich war so erleichtert,"
+  ],
+  [
+   78.381998,
+   79.629998,
+   "dass ich stehen blieb."
+  ],
+  [
+   79.629998,
+   81.736998,
+   "Nur eine Sekunde."
+  ],
+  [
+   81.736998,
+   83.71061,
+   "Um den Schlüssel zu suchen."
+  ],
+  [
+   84.16061,
+   87.41861,
+   "Die Schritte neben mir blieben auch stehen."
+  ],
+  [
+   87.41861,
+   90.78361,
+   "Aber jetzt hörte ich noch etwas."
+  ],
+  [
+   90.78361,
+   92.01061,
+   "Atmen."
+  ],
+  [
+   92.01061,
+   93.41061,
+   "Ganz nah."
+  ],
+  [
+   93.41061,
+   96.403059,
+   "Und viel zu weit oben für einen Menschen."
+  ],
+  [
+   96.923059,
+   99.11305899999999,
+   "Ich habe mich nicht umgedreht."
+  ],
+  [
+   99.11305899999999,
+   103.233059,
+   "Ich bin gerannt, eingestiegen und losgefahren."
+  ],
+  [
+   103.233059,
+   106.457141,
+   "Die Hütte habe ich nie wieder betreten."
+  ],
+  [
+   106.937141,
+   110.707141,
+   "Letzte Woche kam Großvaters Tagebuch mit der Post."
+  ],
+  [
+   110.707141,
+   114.39714099999999,
+   "Auf der letzten Seite stand das Datum seines Todes."
+  ],
+  [
+   114.39714099999999,
+   117.03714099999999,
+   "Und ein einziger Satz:"
+  ],
+  [
+   117.03714099999999,
+   119.93326299999998,
+   "„Heute bin ich stehen geblieben.“"
+  ],
+  [
+   120.590263,
+   124.29726299999999,
+   "Seit gestern höre ich die Schritte wieder."
+  ],
+  [
+   124.29726299999999,
+   126.020263,
+   "Hier."
+  ],
+  [
+   126.020263,
+   127.42734499999999,
+   "In der Stadt."
+  ]
+ ],
+ "title": [
+  11.591122,
+  14.591122,
+  "DIE REGEL"
+ ],
+ "endText": "Wärst du stehen geblieben?"
+}

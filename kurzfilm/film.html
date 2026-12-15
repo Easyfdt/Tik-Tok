@@ -1,0 +1,426 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>html,body{margin:0;background:#000}canvas{display:block}
+@font-face{font-family:Corm;src:url(/laut/assets/fonts/CormorantGaramond-SemiBold.ttf)}</style>
+</head><body>
+<script type="module">
+// Kurzfilm-Engine im PS1-Horror-Stil. Timeline: ?tl=/pfad/timeline.json
+import * as THREE from 'three';
+const Q = new URLSearchParams(location.search);
+const TL = await (await fetch(Q.get('tl'))).json();
+const W = 1080, H = 1920, FPS = 30, LW = 360, LH = 640;
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const lv = (a, b, t) => V(lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t));
+
+await document.fonts.load('40px Corm').catch(() => {});
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(LW, LH, false); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const out = document.createElement('canvas'); out.width = W; out.height = H; document.body.appendChild(out);
+const ctx = out.getContext('2d');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x1b2433, 0.04); scene.background = new THREE.Color(0x1b2433);
+const cam = new THREE.PerspectiveCamera(50, LW / LH, 0.05, 400);
+
+// ---------- Texturen ----------
+function tex(w, h, fn, rep) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); const id = g.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const [r, gg, b] = fn(x, y); const i = (y * w + x) * 4; id.data[i] = r; id.data[i + 1] = gg; id.data[i + 2] = b; id.data[i + 3] = 255; }
+  g.putImageData(id, 0, 0); return canvasTex(c, rep);
+}
+function canvasTex(c, rep) {
+  const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; if (rep) t.repeat.set(...rep); return t;
+}
+const n = () => rnd();
+const T = {
+  dirt: tex(32, 32, () => { const v = 60 + n() * 30; return [v * 0.9, v * 0.75, v * 0.55]; }, [2, 80]),
+  grass: tex(32, 32, () => { const v = 30 + n() * 25; return [v * 0.55, v * 0.8, v * 0.5]; }, [60, 60]),
+  gravel: tex(32, 32, () => { const v = 70 + n() * 40; return [v * 0.8, v * 0.8, v * 0.78]; }, [8, 8]),
+  bark: tex(16, 32, (x) => { const v = 40 + n() * 20 + (x % 4 === 0 ? -15 : 0); return [v * 0.8, v * 0.6, v * 0.45]; }),
+  wood: tex(32, 32, (x, y) => { const v = 70 + n() * 15 + (y % 8 === 0 ? -30 : 0); return [v * 0.85, v * 0.62, v * 0.45]; }),
+  floor: tex(32, 32, (x, y) => { const v = 60 + n() * 15 + (x % 8 === 0 ? -25 : 0); return [v * 0.8, v * 0.6, v * 0.42]; }, [4, 4]),
+  jacket: tex(16, 16, () => { const v = 95 + n() * 20; return [v * 0.62, v * 0.66, v * 0.45]; }),
+  jeans: tex(16, 16, () => { const v = 40 + n() * 12; return [v * 0.5, v * 0.6, v * 0.85]; }),
+  skin: tex(8, 8, () => { const v = 170 + n() * 15; return [v, v * 0.78, v * 0.66]; }),
+  pale: tex(16, 16, () => { const v = 140 + n() * 25; return [v * 0.85, v * 0.88, v * 0.86]; }),
+  asphalt: tex(32, 32, () => { const v = 35 + n() * 18; return [v, v, v * 1.05]; }, [3, 60]),
+  wall: tex(32, 32, () => { const v = 80 + n() * 20; return [v * 0.75, v * 0.72, v * 0.68]; }, [2, 2]),
+  plaster: tex(32, 32, () => { const v = 120 + n() * 15; return [v * 0.85, v * 0.82, v * 0.74]; }, [3, 2]),
+};
+function M(t, color = 0xffffff, extra = {}) { return new THREE.MeshLambertMaterial({ map: t || null, color, flatShading: true, ...extra }); }
+const BASIC = (c) => new THREE.MeshBasicMaterial({ color: c });
+function box(w, h, d, mat, x = 0, y = 0, z = 0, parent = scene) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); parent.add(m); return m; }
+
+// Handschrift-Texturen
+function noteTex(lines, w = 192, h = 240, bg = '#d8cfb4') {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(90,70,40,${rnd() * 0.08})`; g.fillRect(rnd() * w, rnd() * h, 3, 3); }
+  g.fillStyle = '#2a2018'; g.textAlign = 'center';
+  let y = 34; for (const [txt, size] of lines) { g.font = `italic 600 ${size}px Corm, Georgia, serif`;
+    const words = txt.split(' '); let cur = '';
+    for (const wd of words) { const tt = cur ? cur + ' ' + wd : wd; if (g.measureText(tt).width > w - 24) { g.fillText(cur, w / 2, y); y += size * 1.15; cur = wd; } else cur = tt; }
+    g.fillText(cur, w / 2, y); y += size * 1.6; }
+  return canvasTex(c);
+}
+
+// ---------- Wald + Parkplatz ----------
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), M(T.grass)); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const road = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 160), M(T.dirt)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -50); scene.add(road);
+const lot = new THREE.Mesh(new THREE.PlaneGeometry(26, 22), M(T.gravel)); lot.rotation.x = -Math.PI / 2; lot.position.set(0, 0.012, 41); scene.add(lot);
+const street = new THREE.Mesh(new THREE.PlaneGeometry(6, 200), M(T.asphalt)); street.rotation.x = -Math.PI / 2; street.position.set(0, 0.011, 150); scene.add(street);
+const trunkG = new THREE.CylinderGeometry(0.12, 0.22, 1, 6), coneG = new THREE.ConeGeometry(1, 1, 7);
+const leafM = M(null, 0x1c3324), barkM = M(T.bark);
+function tree(x, z, h) {
+  const g = new THREE.Group();
+  const tr = new THREE.Mesh(trunkG, barkM); tr.scale.set(1, h * 0.45, 1); tr.position.y = h * 0.22; g.add(tr);
+  for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(coneG, leafM); const s = (1.7 - i * 0.35) * h / 9; c.scale.set(s * 1.6, h * 0.32, s * 1.6); c.position.y = h * (0.32 + i * 0.17); g.add(c); }
+  g.position.set(x, 0, z); g.rotation.y = rnd() * 6; scene.add(g);
+}
+for (let i = 0; i < 520; i++) {
+  const side = rnd() < 0.5 ? -1 : 1; const x = side * (5.2 + Math.pow(rnd(), 0.7) * 45); const z = 30 - rnd() * 150;
+  if (z < -70 && z > -88 && Math.abs(x) < 12) continue;     // Platz um die Hütte
+  tree(x, z, 7 + rnd() * 7);
+}
+for (let i = 0; i < 80; i++) { const side = rnd() < 0.5 ? -1 : 1; const x = side * (16 + rnd() * 40); const z = 30 + rnd() * 40; tree(x, z, 8 + rnd() * 6); }
+// lockere Bäume links nah am Weg (zwischen denen das Wesen geht)
+for (let i = 0; i < 40; i++) tree(-3.6 - rnd() * 1.2, 20 - i * 2.6 - rnd() * 1.5, 8 + rnd() * 5);
+
+// Hütte außen
+const hut = new THREE.Group();
+box(6, 3.2, 5, M(T.wood), 0, 1.6, 0, hut);
+const roofM = new THREE.Mesh(new THREE.ConeGeometry(4.8, 2.4, 4), M(T.wood, 0x6a5040)); roofM.position.y = 4.4; roofM.rotation.y = Math.PI / 4; hut.add(roofM);
+const hutWin = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.8), new THREE.MeshBasicMaterial({ color: 0xffc25a, fog: false })); hutWin.position.set(-1.6, 1.8, 2.51); hut.add(hutWin);
+box(1.0, 2.1, 0.08, M(T.wood, 0x5a4030), 1.2, 1.05, 2.53, hut);
+hut.position.set(1.0, 0, -80); scene.add(hut);
+
+// Auto
+function car() {
+  const g = new THREE.Group(), body = M(null, 0x4a2a2a), glass = M(null, 0x20262e), blk = M(null, 0x111111);
+  box(1.8, 0.7, 4.2, body, 0, 0.6, 0, g); box(1.6, 0.6, 2.2, glass, 0, 1.2, -0.2, g);
+  for (const [x, z] of [[-0.85, 1.3], [0.85, 1.3], [-0.85, -1.3], [0.85, -1.3]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.25, 8), blk); w.rotation.z = Math.PI / 2; w.position.set(x, 0.34, z); g.add(w); }
+  const hlM = new THREE.MeshBasicMaterial({ color: 0x555544 }); const hl = [];
+  for (const x of [-0.6, 0.6]) { const h = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 0.18), hlM); h.position.set(x, 0.7, 2.11); g.add(h); }
+  const tlM = new THREE.MeshBasicMaterial({ color: 0x330a0a });
+  for (const x of [-0.65, 0.65]) { const h = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.15), tlM); h.position.set(x, 0.75, -2.11); h.rotation.y = Math.PI; g.add(h); }
+  scene.add(g); return { g, hlM, tlM };
+}
+const auto = car();
+const headL = new THREE.SpotLight(0xfff0d0, 0, 40, 0.45, 0.5, 1.2); scene.add(headL); scene.add(headL.target);
+
+// ---------- Hütte innen (x=500) ----------
+const IX = 500;
+const room = new THREE.Mesh(new THREE.BoxGeometry(7, 3, 6), [M(T.wood), M(T.wood), M(T.wood, 0x6a5040), M(T.floor), M(T.wood), M(T.wood)].map(m => { m.side = THREE.BackSide; return m; }));
+room.position.set(IX, 1.5, 0); scene.add(room);
+const table = new THREE.Group(); box(1.6, 0.08, 0.9, M(T.wood, 0x8a6a50), 0, 0.78, 0, table);
+for (const [x, z] of [[-0.7, -0.35], [0.7, -0.35], [-0.7, 0.35], [0.7, 0.35]]) box(0.08, 0.78, 0.08, M(T.wood), x, 0.39, z, table);
+table.position.set(IX - 1.2, 0, -0.8); scene.add(table);
+box(0.08, 0.12, 0.08, M(null, 0xe8e0c8), IX - 1.0, 0.88, -0.7);                       // Kerze
+const flame = new THREE.Mesh(new THREE.SphereGeometry(0.025, 5, 4), new THREE.MeshBasicMaterial({ color: 0xffd070 })); flame.position.set(IX - 1.0, 0.97, -0.7); scene.add(flame);
+const candleL = new THREE.PointLight(0xffa850, 0, 9, 1.6); candleL.position.set(IX - 1.0, 1.05, -0.7); scene.add(candleL);
+for (const [x, z, s] of [[IX + 1.8, -2.2, 0.6], [IX + 2.4, -1.9, 0.5], [IX + 2.1, -2.3, 0.45]]) box(s, s * 0.8, s, M(null, 0x8a7458), x, s * 0.4 + (s === 0.45 ? 0.48 : 0), z);  // Umzugskisten
+const doorI = box(1.0, 2.1, 0.06, M(T.wood, 0x6a4a34), IX + 1.4, 1.05, 2.96); doorI.rotation.y = Math.PI;
+const note = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.375), new THREE.MeshLambertMaterial({ map: noteTex([['Wenn du nachts im Wald Schritte neben dir hörst – bleib nicht stehen.', 25], ['Er hält nur an, wenn du anhältst.', 17]]) }));
+note.position.set(IX + 1.4, 1.5, 2.92); note.rotation.y = Math.PI; scene.add(note);
+const winI = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.7), BASIC(0x0c1422)); winI.position.set(IX - 3.48, 1.6, -0.5); winI.rotation.y = Math.PI / 2; scene.add(winI);
+
+// ---------- Wohnung (x=1000) ----------
+const AX = 1000;
+const apt = new THREE.Mesh(new THREE.BoxGeometry(6, 2.8, 5), [M(T.plaster), M(T.plaster), M(T.plaster, 0x8a8478), M(T.floor, 0x9a8a7a), M(T.plaster), M(T.plaster)].map(m => { m.side = THREE.BackSide; return m; }));
+apt.position.set(AX, 1.4, 0); scene.add(apt);
+const desk = new THREE.Group(); box(1.4, 0.06, 0.7, M(null, 0x3a2e26), 0, 0.75, 0, desk); for (const x of [-0.65, 0.65]) box(0.06, 0.75, 0.65, M(null, 0x2a221c), x, 0.375, 0, desk);
+desk.position.set(AX, 0, -1.8); scene.add(desk);
+const book = new THREE.Group();
+box(0.52, 0.03, 0.36, M(null, 0x3a1e18), 0, 0.0, 0, book);
+const pageL = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.33), new THREE.MeshLambertMaterial({ map: noteTex([['…der Wald war wieder laut. Ich gehe nicht mehr hinaus.', 16], ['Die Schritte kommen jetzt bis an die Tür.', 16]], 160, 220, '#d6ccb0') }));
+pageL.rotation.x = -Math.PI / 2; pageL.rotation.y = 0.08; pageL.position.set(-0.125, 0.025, 0); book.add(pageL);
+const pageR = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.33), new THREE.MeshLambertMaterial({ map: noteTex([['14. Oktober', 18], ['Heute bin ich stehen geblieben.', 24]], 160, 220, '#d6ccb0') }));
+pageR.rotation.x = -Math.PI / 2; pageR.rotation.y = -0.08; pageR.position.set(0.125, 0.025, 0); book.add(pageR);
+book.position.set(AX, 0.8, -1.75); scene.add(book);
+const lampG = new THREE.Group(); box(0.12, 0.03, 0.12, M(null, 0x222222), 0, 0, 0, lampG); box(0.02, 0.4, 0.02, M(null, 0x222222), 0, 0.2, 0, lampG);
+const shade = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.14, 8, 1, true), M(null, 0x6a5a3a, { side: THREE.DoubleSide })); shade.position.y = 0.42; lampG.add(shade);
+lampG.position.set(AX + 0.5, 0.78, -2.0); scene.add(lampG);
+const lampL = new THREE.PointLight(0xffc07a, 0, 7, 1.5); lampL.position.set(AX + 0.45, 1.15, -1.9); scene.add(lampL);
+const winA = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.2), BASIC(0x101828)); winA.position.set(AX - 1.0, 1.6, -2.48); scene.add(winA);
+for (let i = 0; i < 14; i++) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.05), BASIC(rnd() < 0.5 ? 0xd8a050 : 0x8a7a50)); l.position.set(AX - 1.6 + rnd() * 1.2, 1.15 + rnd() * 0.8, -2.47); scene.add(l); }
+
+// ---------- Stadt (x=2000) ----------
+const CX = 2000;
+const cstreet = new THREE.Mesh(new THREE.PlaneGeometry(7, 140), M(T.asphalt)); cstreet.rotation.x = -Math.PI / 2; cstreet.position.set(CX, 0.01, -40); scene.add(cstreet);
+const walk = new THREE.Mesh(new THREE.PlaneGeometry(20, 140), M(T.gravel, 0x9a9a9a)); walk.rotation.x = -Math.PI / 2; walk.position.set(CX, 0.005, -40); scene.add(walk);
+const winLit = BASIC(0xd8a050), winDark = BASIC(0x0c1018);
+for (const side of [-1, 1]) {
+  let z = 20;
+  while (z > -110) {
+    const w = 7 + rnd() * 5, h = 8 + rnd() * 10, gap = side === -1 && z < -14 && z > -24 ? 2.6 : 0;   // Gasse links
+    if (gap) { z -= gap; continue; }
+    const hm = M(T.wall, [0x8a7a6a, 0x6a6a72, 0x7a6a5a][Math.floor(rnd() * 3)]);
+    box(8, h, w, hm, CX + side * 9, h / 2, z - w / 2);
+    for (let fy = 2; fy < h - 1; fy += 2.6) for (let fz = 1.2; fz < w - 0.8; fz += 1.8) {
+      const wm = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.2), rnd() < 0.18 ? winLit : winDark);
+      wm.position.set(CX + side * 4.98, fy, z - fz); wm.rotation.y = -side * Math.PI / 2; scene.add(wm);
+    }
+    z -= w + 0.2;
+  }
+}
+const streetLights = [];
+for (const [x, z] of [[CX + 3.6, -4], [CX - 3.6, -20], [CX + 3.6, -36]]) {
+  box(0.12, 4.5, 0.12, M(null, 0x2a2a2a), x, 2.25, z);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.15, 0.3), BASIC(0xffd8a0)); head.position.set(x - Math.sign(x - CX) * 0.3, 4.45, z); scene.add(head);
+  const l = new THREE.PointLight(0xffc888, 0, 14, 1.4); l.position.set(x - Math.sign(x - CX) * 0.3, 4.2, z); scene.add(l); streetLights.push(l);
+}
+
+// ---------- Figuren ----------
+function limb(len, r0, r1, mat) { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, len, 6), mat); m.position.y = -len / 2; g.add(m); return g; }
+function human() {
+  const root = new THREE.Group(), J = M(T.jacket), P = M(T.jeans), S = M(T.skin), D = M(null, 0x2a2622), B = M(null, 0x3a3a46);
+  const hips = new THREE.Group(); hips.position.y = 0.95; root.add(hips);
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.17, 0.62, 7), J); torso.position.y = 0.33; torso.scale.z = 0.62; hips.add(torso);
+  const pack = box(0.32, 0.42, 0.16, B, 0, 0.38, -0.17, hips);
+  const chest = new THREE.Group(); chest.position.y = 0.6; hips.add(chest);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.1, 6), S); neck.position.y = 0.07; chest.add(neck);
+  const head = new THREE.Group(); head.position.y = 0.22; chest.add(head);
+  const skull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.115, 1), S); skull.scale.set(0.9, 1.1, 1); head.add(skull);
+  const hair = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12, 1), D); hair.scale.set(0.95, 0.75, 1.02); hair.position.set(0, 0.04, -0.015); head.add(hair);
+  for (const x of [-0.04, 0.04]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.012, 0.01), BASIC(0x1a1410)); e.position.set(x, 0.01, 0.108); head.add(e); }
+  const mk = (x) => { const sh = limb(0.3, 0.055, 0.05, J); sh.position.set(x, 0, 0); sh.rotation.z = Math.sign(x) * 0.07; chest.add(sh);
+    const el = limb(0.28, 0.045, 0.04, J); el.position.y = -0.3; sh.add(el);
+    const hand = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.035), S); hand.position.y = -0.32; el.add(hand); return { sh, el, hand }; };
+  const L = mk(-0.23), R = mk(0.23);
+  const leg = (x) => { const th = limb(0.45, 0.08, 0.065, P); th.position.set(x, 0, 0); hips.add(th); const sh = limb(0.45, 0.06, 0.05, P); sh.position.y = -0.45; th.add(sh);
+    const ft = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, 0.25), D); ft.position.set(0, -0.48, 0.06); sh.add(ft); return { th, sh }; };
+  const LL = leg(-0.1), RL = leg(0.1);
+  const torch = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.2, 6), M(null, 0x303030)); torch.rotation.x = Math.PI / 2; torch.position.set(0, -0.05, 0.08); R.hand.add(torch);
+  scene.add(root); return { root, hips, chest, head, L, R, LL, RL, torch, pack };
+}
+function monster() {
+  const root = new THREE.Group(), S = M(T.pale, 0xb8bcb4);
+  const hips = new THREE.Group(); hips.position.y = 1.55; root.add(hips);
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.11, 0.95, 6), S); torso.position.y = 0.47; torso.scale.z = 0.55; hips.add(torso);
+  const ribs = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.35, 6), S); ribs.position.y = 0.75; ribs.scale.z = 0.6; hips.add(ribs);
+  const chest = new THREE.Group(); chest.position.y = 0.95; chest.rotation.x = 0.28; hips.add(chest);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.36, 5), S); neck.position.y = 0.18; chest.add(neck);
+  const head = new THREE.Group(); head.position.y = 0.46; chest.add(head);
+  const skull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.13, 0), S); skull.scale.set(0.8, 1.6, 0.9); head.add(skull);
+  const eyeM = BASIC(0x050505);
+  for (const x of [-0.045, 0.045]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 4), eyeM); e.position.set(x, 0.05, 0.105); head.add(e); }
+  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.09, 0.02), eyeM); mouth.position.set(0, -0.11, 0.1); head.add(mouth);
+  const arm = (x, s) => { const sh = limb(0.75, 0.035, 0.03, S); sh.position.set(x, 0, 0); sh.rotation.z = s * 0.08; chest.add(sh);
+    const el = limb(0.75, 0.03, 0.025, S); el.position.y = -0.75; el.rotation.x = -0.15; sh.add(el);
+    for (let f = 0; f < 4; f++) { const fi = limb(0.22, 0.01, 0.005, S); fi.position.set((f - 1.5) * 0.02, -0.76, 0); fi.rotation.x = 0.1 * f; el.add(fi); } return sh; };
+  const LA = arm(-0.2, -1), RA = arm(0.2, 1);
+  const legs = [];
+  for (const x of [-0.09, 0.09]) { const th = limb(0.8, 0.05, 0.035, S); th.position.set(x, 0, 0); hips.add(th); const sh = limb(0.78, 0.035, 0.025, S); sh.position.y = -0.8; sh.rotation.x = 0.06; th.add(sh); legs.push({ th, sh }); }
+  scene.add(root); return { root, hips, head, chest, LA, RA, legs };
+}
+const man = human(), mon = monster();
+
+// Taschenlampe
+const spot = new THREE.SpotLight(0xfff1d0, 0, 26, 0.34, 0.5, 1.6); scene.add(spot); scene.add(spot.target);
+const beamM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  uniforms: { op: { value: 0 } },
+  vertexShader: `varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = uv.y; vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `uniform float op; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float a = pow(vY,1.6)*pow(abs(dot(vN,vV)),1.5); gl_FragColor = vec4(vec3(1.0,0.94,0.8)*op*a, 1.0); }` });
+const beam = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 32, 1, true), beamM); scene.add(beam);
+
+const hemi = new THREE.HemisphereLight(0x7a8cb0, 0x201a12, 1.6); scene.add(hemi);
+const moon = new THREE.DirectionalLight(0x9fb6e8, 1.3); moon.position.set(-20, 30, 10); scene.add(moon);
+
+// ---------- Posen ----------
+function walkPose(h, ph, amp) {
+  const s = Math.sin(ph) * amp;
+  h.LL.th.rotation.x = s; h.RL.th.rotation.x = -s;
+  h.LL.sh.rotation.x = Math.max(0, -Math.cos(ph)) * amp * 1.2; h.RL.sh.rotation.x = Math.max(0, Math.cos(ph)) * amp * 1.2;
+  h.L.sh.rotation.x = -s * 0.8; h.L.el.rotation.x = -0.2;
+  h.hips.position.y = 0.95 + Math.abs(Math.cos(ph)) * 0.03 * (amp / 0.45);
+}
+function torchArm(h, up = 1) { h.R.sh.rotation.x = -1.15 * up; h.R.el.rotation.x = -0.15; h.R.sh.rotation.y = 0; }
+function monWalk(ph, amp) { mon.legs[0].th.rotation.x = Math.sin(ph) * amp; mon.legs[1].th.rotation.x = -Math.sin(ph) * amp;
+  mon.legs[0].sh.rotation.x = 0.06 + Math.max(0, -Math.cos(ph)) * amp; mon.legs[1].sh.rotation.x = 0.06 + Math.max(0, Math.cos(ph)) * amp;
+  mon.LA.rotation.x = -Math.sin(ph) * amp * 0.4; mon.RA.rotation.x = Math.sin(ph) * amp * 0.4; mon.hips.position.y = 1.55 + Math.abs(Math.cos(ph)) * 0.04 * amp; }
+function resetMon() { mon.root.visible = true; mon.chest.rotation.set(0.28, 0, 0); mon.head.rotation.set(0, 0, 0); monWalk(0, 0); mon.LA.rotation.set(0, 0, -0.08); mon.RA.rotation.set(0, 0, 0.08); }
+function resetMan() { man.root.visible = true; man.root.rotation.set(0, 0, 0); man.head.rotation.set(0, 0, 0); man.chest.rotation.set(0, 0, 0); walkPose(man, 0, 0); man.R.sh.rotation.set(0, 0, 0.07); man.R.el.rotation.set(0, 0, 0); man.L.sh.rotation.set(0, 0, -0.07); man.L.el.rotation.set(0, 0, 0); man.torch.visible = true; man.pack.visible = true; man.hips.rotation.set(0, 0, 0); }
+
+// Umgebungslicht-Presets
+function env(name, k = 0) {
+  const E = {
+    night: { fog: 0x1b2433, d: 0.042, hemi: 1.6, moon: 1.3 },
+    dusk: { fog: 0x4a3c4e, d: 0.03, hemi: 2.4, moon: 1.6 },
+    inside: { fog: 0x0a0806, d: 0.02, hemi: 0.35, moon: 0 },
+    apt: { fog: 0x0a0a0c, d: 0.02, hemi: 0.45, moon: 0 },
+    city: { fog: 0x161a24, d: 0.035, hemi: 1.0, moon: 0.6 },
+  };
+  let e = E[name]; if (typeof k === 'object') { const b = E[k.to]; e = { fog: new THREE.Color(e.fog).lerp(new THREE.Color(b.fog), k.t).getHex(), d: lerp(e.d, b.d, k.t), hemi: lerp(e.hemi, b.hemi, k.t), moon: lerp(e.moon, b.moon, k.t) }; }
+  scene.fog.color.setHex(e.fog); scene.fog.density = e.d; scene.background.setHex(e.fog); hemi.intensity = e.hemi; moon.intensity = e.moon;
+}
+function flashlight(on, target, len = 9) {
+  const hand = new THREE.Vector3(); man.R.hand.getWorldPosition(hand);
+  spot.intensity = on ? 40 : 0; beamM.uniforms.op.value = on ? 0.09 : 0;
+  spot.position.copy(hand); spot.target.position.copy(target);
+  const dir = target.clone().sub(hand).normalize(); const bl = Math.min(len, target.distanceTo(hand));
+  beam.scale.set(bl * 0.3, bl, bl * 0.3); beam.position.copy(hand).add(dir.clone().multiplyScalar(bl / 2));
+  beam.quaternion.setFromUnitVectors(V(0, -1, 0), dir);
+}
+function look(p, t, fov = 50) { cam.position.copy(p); cam.lookAt(t); if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); } }
+
+// ---------- Shots ----------
+// jede Funktion bekommt u (Sekunden im Shot) und D (Dauer); überschreibt alle relevanten Zustände
+const SHOT = {
+  hook(u, D) {             // Waldweg, POV, links zwischen den Bäumen steht etwas
+    env('night'); man.root.visible = false; resetMon();
+    const z = 4 - u * 0.9; look(V(0.2, 1.65, z), V(-0.6, 1.5, z - 10), 52);
+    mon.root.position.set(-6.2, 0, -10); mon.root.rotation.y = Math.PI * 0.5;
+    mon.head.rotation.y = ease((u - 5) / 3) * 0.5;
+    // Taschenlampen-Licht ohne sichtbare Hand
+    spot.intensity = 40; beamM.uniforms.op.value = 0; spot.position.set(0.3, 1.3, z - 0.2); spot.target.position.set(lerp(0, -2.2, ease((u - 3) / 4)), 0.4, z - 8);
+  },
+  parkplatz(u, D) {        // Dämmerung, Auto, er geht mit Rucksack in den Wald
+    env('dusk'); resetMan(); resetMon(); mon.root.visible = false; man.torch.visible = false;
+    auto.g.position.set(3.2, 0, 40); auto.g.rotation.y = Math.PI;
+    const z = 38 - u * 1.25; man.root.position.set(0.6 + Math.max(0, 1.2 - u * 0.4), 0, z); man.root.rotation.y = Math.PI + (u < 3 ? 0.3 * (1 - u / 3) : 0);
+    walkPose(man, u * 5.8, 0.45); man.R.sh.rotation.x = Math.sin(u * 5.8) * 0.35;
+    look(V(-4.5, 2.4, 47 - u * 0.25), V(0.5, 1.2, 30 - u * 0.6), 48);
+    flashlight(false, V(0, 0, 0));
+  },
+  zettel(u, D) {           // Hütte innen, Kerzenlicht, Fahrt auf den Zettel
+    env('inside'); man.root.visible = false; mon.root.visible = false; flashlight(false, V(0, 0, 0));
+    const k = ease(u / D);
+    look(lv([IX + 0.2, 1.6, 0.6], [IX + 1.35, 1.52, 2.35], k), V(IX + 1.4, 1.5, 2.92), lerp(55, 40, k));
+  },
+  scherz(u, D) {           // er sitzt am Tisch, räumt Kisten
+    env('inside'); resetMan(); mon.root.visible = false; flashlight(false, V(0, 0, 0)); man.torch.visible = false; man.pack.visible = false;
+    man.root.position.set(IX - 1.2, -0.42, -0.05); man.root.rotation.y = Math.PI;
+    man.LL.th.rotation.x = -1.5; man.RL.th.rotation.x = -1.5; man.LL.sh.rotation.x = 1.5; man.RL.sh.rotation.x = 1.5;
+    man.R.sh.rotation.x = -0.9; man.L.sh.rotation.x = -0.8; man.R.el.rotation.x = -0.6; man.L.el.rotation.x = -0.5;
+    man.head.rotation.x = 0.25 + Math.sin(u * 0.8) * 0.05; man.head.rotation.y = -0.2 + ease((u - 2) / 1.5) * 0.4;
+    look(V(IX + 0.6, 1.45, 0.9 - u * 0.05), V(IX - 1.15, 1.0, -0.4), 50);
+  },
+  aufbruch(u, D) {         // Dämmerung wird Nacht, er verlässt die Hütte
+    env('dusk', { to: 'night', t: ease(u / D) }); resetMan(); mon.root.visible = false;
+    const z = -77.3 + u * 1.1; man.root.position.set(2.2 - Math.min(1.4, u * 0.5), 0, z); man.root.rotation.y = -0.3 * Math.max(0, 1 - u / 2);
+    walkPose(man, u * 5.6, 0.45); torchArm(man);
+    flashlight(true, V(man.root.position.x, 0, z + 6));
+    look(V(-0.4, 1.7, -67 + u * 0.6), V(1.2, 1.4, -76.5 + u * 0.8), 50);
+  },
+  schritte(u, D) {         // seitliche Fahrt: er geht, links zwischen den Bäumen geht etwas mit
+    env('night'); resetMan(); resetMon();
+    const z = -20 - u * 1.2; man.root.position.set(0.3, 0, z); man.root.rotation.y = Math.PI; walkPose(man, u * 5.6, 0.45); torchArm(man);
+    flashlight(true, V(0.3, 0, z - 6));
+    mon.root.position.set(-5.4, 0, z - 0.8); mon.root.rotation.y = Math.PI; monWalk(u * 2.8, 0.35);
+    const k = ease(u / D);
+    look(V(2.6, 1.6, z + 0.5), V(-2.0, lerp(1.4, 2.0, k), z - 0.6), 54);
+  },
+  takt(u, D) {             // schneller, langsamer – von vorn, das Wesen im Hintergrund links
+    env('night'); resetMan(); resetMon();
+    const v = u < D * 0.5 ? 1.9 : lerp(1.9, 0.7, ease((u - D * 0.5) / 1.5));
+    const zf = u < D * 0.5 ? u * 1.9 : D * 0.5 * 1.9 + (u - D * 0.5) * 1.0;
+    const z = -32 - zf; man.root.position.set(0.3, 0, z); man.root.rotation.y = Math.PI; walkPose(man, zf * 4.6, u < D * 0.5 ? 0.6 : 0.4); torchArm(man);
+    flashlight(true, V(0.3, 0, z - 6));
+    mon.root.position.set(-5.4, 0, z + 0.6); mon.root.rotation.y = Math.PI; monWalk(zf * 2.4, 0.4);
+    look(V(1.2, 1.55, z - 4.2), V(-1.4, 1.6, z + 1), 56);
+  },
+  spiegel(u, D) {          // hoch von oben: zwei Gänger, parallel
+    env('night'); resetMan(); resetMon();
+    const zf = u * 0.8; const z = -52 - zf; man.root.position.set(0.3, 0, z); man.root.rotation.y = Math.PI; walkPose(man, zf * 4.6, 0.4); torchArm(man);
+    flashlight(true, V(0.3, 0, z - 6));
+    mon.root.position.set(-2.3, 0, z); mon.root.rotation.y = Math.PI; monWalk(zf * 2.4, 0.4);
+    look(V(-0.6, 2.3 + u * 0.04, z - 7 + u * 0.2), V(-0.9, 1.9, z + 1), 50);
+  },
+  auto(u, D) {             // das Auto in der Ferne, er bleibt stehen, Hand in der Tasche
+    env('night'); resetMan(); resetMon(); mon.root.visible = false;
+    auto.g.position.set(3.2, 0, 40); auto.g.rotation.y = Math.PI;
+    const stopAt = 3.2, zf = u < stopAt ? u * 1.0 : stopAt + 0.25 * (1 - Math.exp(-(u - stopAt) * 3));
+    const z = 20 + zf; man.root.position.set(0.3, 0, z); man.root.rotation.y = 0; walkPose(man, zf * 5.6, u < stopAt ? 0.42 : 0.42 * Math.max(0, 1 - (u - stopAt) / 0.5)); torchArm(man, 0.85);
+    flashlight(true, V(0.6, 0, z + 7));
+    if (u > stopAt + 0.6) { const k = ease((u - stopAt - 0.6) / 0.8); man.L.sh.rotation.x = lerp(0, 0.35, k); man.L.el.rotation.x = lerp(-0.2, -1.1, k); man.L.sh.rotation.z = -0.07 - 0.25 * k; }
+    look(V(-0.6, 1.8, z - 3.6), V(1.2, 1.0, z + 14), 48);
+  },
+  atem(u, D) {             // Nahaufnahme von vorn – hinter ihm, hoch oben, beugt sich ein Kopf herunter
+    env('night'); resetMan(); resetMon();
+    const z = 23.45; man.root.position.set(0.3, 0, z); man.root.rotation.y = 0; torchArm(man, 0.85);
+    man.L.sh.rotation.x = 0.35; man.L.el.rotation.x = -1.1; man.L.sh.rotation.z = -0.32;
+    man.head.rotation.x = 0.1 - ease((u - 6) / 2) * 0.12;
+    flashlight(true, V(0.6, 0, z + 7));
+    mon.root.position.set(0.05, 0, z - 1.25); mon.root.rotation.y = 0;
+    const k = ease((u - 1.5) / 7.5);
+    mon.chest.rotation.x = lerp(0.2, 0.75, k); mon.head.rotation.x = lerp(0, -0.55, k); mon.head.rotation.z = Math.sin(u * 0.7) * 0.06;
+    mon.LA.rotation.x = -0.2 * k; mon.RA.rotation.x = -0.25 * k;
+    look(V(0.45, 1.75 + u * 0.02, z + 1.5 - u * 0.05), V(0.25, lerp(1.95, 2.25, k), z - 0.4), lerp(44, 38, ease(u / D)));
+  },
+  flucht(u, D) {           // er rennt zum Auto, Scheinwerfer, wegfahren
+    env('night'); resetMan(); mon.root.visible = false;
+    auto.g.rotation.y = Math.PI; const dz = u > 5.0 ? Math.pow(u - 5.0, 2) * 1.4 : 0; auto.g.position.set(3.2, 0, 40 + dz);
+    const z = Math.min(39, 24 + u * 4.2); const run = u < 3.6;
+    man.root.visible = u < 4.0; man.root.position.set(lerp(0.3, 2.2, ease((u - 2) / 1.6)), 0, z); man.root.rotation.y = 0.15; walkPose(man, u * 10, run ? 0.8 : 0.2); man.chest.rotation.x = 0.2; torchArm(man, 0.5);
+    flashlight(false, V(0, 0, 0));
+    const lights = u > 4.3; auto.hlM.color.setHex(lights ? 0xfff6d8 : 0x555544); auto.tlM.color.setHex(lights ? 0xff2a1a : 0x330a0a);
+    headL.intensity = lights ? 60 : 0; headL.position.set(3.2, 0.7, 40 + dz - 2.2); headL.target.position.set(3.2, 0, 40 + dz - 14);
+    look(V(-3.5, 1.7, 52), V(2.0, 1.0, 36 + dz * 0.4), 46);
+  },
+  tagebuch(u, D) {         // Wohnung, Tischlampe, das Tagebuch
+    env('apt'); man.root.visible = false; mon.root.visible = false; flashlight(false, V(0, 0, 0));
+    const k = ease(u / D);
+    look(lv([AX + 0.1, 1.7, -0.6], [AX + 0.06, 1.25, -1.45], k), lv([AX, 0.8, -1.8], [AX + 0.06, 0.8, -1.76], k), lerp(50, 36, k));
+  },
+  stadt(u, D) {            // Stadt bei Nacht, er geht – links in der Gasse steht es
+    env('city'); resetMan(); resetMon(); man.torch.visible = false; flashlight(false, V(0, 0, 0)); man.pack.visible = false;
+    const z = -30 + u * 1.0; man.root.position.set(CX + 1.6, 0, z); man.root.rotation.y = 0; walkPose(man, u * 5.4, 0.42);
+    man.head.rotation.y = u > 4.5 ? -ease((u - 4.5) / 1.2) * 0.5 : 0;
+    mon.root.position.set(CX - 5.6, 0, -19); mon.root.rotation.y = Math.PI / 2 - 0.2; mon.head.rotation.z = 0.3;
+    look(V(CX + 0.9, 1.6, z + 4.2 + u * 0.1), V(CX - 0.2, 1.7, z - 6), 52);
+  },
+};
+const LIGHTS_BY_SET = { inside: [candleL], apt: [lampL], city: streetLights };
+function setLights(shot) {
+  candleL.intensity = ['zettel', 'scherz'].includes(shot) ? 3.2 : 0;
+  lampL.intensity = shot === 'tagebuch' ? 2.6 : 0;
+  for (const l of streetLights) l.intensity = shot === 'stadt' ? 9 : 0;
+  hutWin.material.color.setHex(0xffc25a);
+  if (shot !== 'flucht') { headL.intensity = 0; auto.hlM.color.setHex(0x555544); auto.tlM.color.setHex(0x330a0a); auto.g.position.set(3.2, 0, 40); auto.g.rotation.y = Math.PI; }
+}
+
+// ---------- Overlay ----------
+const vig = (() => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const r = g.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.72); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,0.75)');
+  g.fillStyle = r; g.fillRect(0, 0, W, H);
+  const id = g.getImageData(0, 0, W, H); let s2 = 99;
+  for (let i = 0; i < id.data.length; i += 4) { s2 = (s2 * 16807) % 2147483647; const v = s2 / 2147483647; if (v < 0.5) { const k = (0.5 - v) * 0.12; const a0 = id.data[i + 3] / 255; id.data[i + 3] = (a0 + k * (1 - a0)) * 255; } }
+  g.putImageData(id, 0, 0); return c; })();
+function wrap(text, maxW) { const words = text.split(' '), lines = []; let cur = ''; for (const w of words) { const tt = cur ? cur + ' ' + w : w; if (ctx.measureText(tt).width > maxW) { lines.push(cur); cur = w; } else cur = tt; } lines.push(cur); return lines; }
+function drawText(text, y, font, color = '#e9e4d2', lh = 72) {
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = font;
+  const lines = wrap(text, W * 0.8); const y0 = y - (lines.length - 1) * lh / 2;
+  lines.forEach((l, i) => { ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(l, W / 2, y0 + i * lh); ctx.fillStyle = color; ctx.fillText(l, W / 2, y0 + i * lh); });
+  ctx.restore();
+}
+
+window.renderFrame = (f) => {
+  const t = f / FPS;
+  const s = TL.shots.find(x => t >= x.t0 && t < x.t1) || TL.shots[TL.shots.length - 1];
+  setLights(s.name);
+  SHOT[s.name](t - s.t0, s.t1 - s.t0);
+  renderer.render(scene, cam);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(renderer.domElement, 0, 0, W, H);
+  ctx.drawImage(vig, 0, 0);
+  // Übergänge: kurze Abblende an Ortswechseln
+  let fade = t < 0.5 ? 1 - t / 0.5 : 0;
+  for (const c of TL.fades || []) { const d = Math.abs(t - c); if (d < 0.35) fade = Math.max(fade, 1 - d / 0.35); }
+  if (t > TL.endT) fade = 1; else if (t > TL.endT - 0.8) fade = Math.max(fade, (t - (TL.endT - 0.8)) / 0.8);
+  if (fade > 0) { ctx.fillStyle = `rgba(0,0,0,${Math.min(1, fade)})`; ctx.fillRect(0, 0, W, H); }
+  if (TL.title && t > TL.title[0] && t < TL.title[1]) { const a = Math.min(1, (t - TL.title[0]) / 0.5, (TL.title[1] - t) / 0.5); ctx.globalAlpha = a; drawText(TL.title[2], H * 0.4, '600 96px Corm, Georgia, serif', '#e9e4d2'); ctx.globalAlpha = 1; }
+  const sub = TL.subs.find(x => t >= x[0] && t < x[1]);
+  if (sub && t < TL.endT) drawText(sub[2], H * 0.73, '700 54px "Courier New", monospace');
+  if (t >= TL.endT) { const a = Math.min(1, (t - TL.endT) / 0.6);
+    ctx.globalAlpha = a; drawText(TL.endText, H * 0.45, '600 84px Corm, Georgia, serif', '#e9e4d2', 96); drawText('Schreib es in die Kommentare 👇', H * 0.56, '400 44px Corm, Georgia, serif', '#b8b2a2');
+    drawText('MYSTERY LOST', H * 0.9, '600 40px Corm, Georgia, serif', '#8a8478'); ctx.globalAlpha = 1; }
+  return out.toDataURL('image/jpeg', 0.92).split(',')[1];
+};
+window.ready = true;
+</script></body></html>
