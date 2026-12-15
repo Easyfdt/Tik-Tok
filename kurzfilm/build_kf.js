@@ -61,22 +61,62 @@ function audio() {
   steps(S('auto').t0, S('auto').t0 + 3.3, 0.45);
   steps(S('stadt').t0, S('stadt').t1 > total ? total - 1 : S('stadt').t1, 0.4);
   // die ANDEREN Schritte: links, dumpfer, leicht versetzt
-  steps(S('schritte').t0 + 2.2, S('spiegel').t1, 0.55, ',lowpass=f=900,pan=stereo|c0=c0|c1=0.25*c1,adelay=180|180');
-  steps(S('auto').t0 + 0.1, S('auto').t0 + 3.5, 0.5, ',lowpass=f=900,pan=stereo|c0=c0|c1=0.25*c1,adelay=180|180');
-  steps(S('stadt').t0 + 3.2, total - 1, 0.5, ',lowpass=f=900,pan=stereo|c0=c0|c1=0.25*c1,adelay=200|200');
+  steps(S('schritte').t0 + 2.2, S('spiegel').t1, 0.55, ',lowpass=f=700,aecho=0.8:0.5:120:0.35,pan=stereo|c0=c0|c1=0.25*c1,volume=1.4,adelay=180|180');
+  steps(S('auto').t0 + 0.1, S('auto').t0 + 3.5, 0.5, ',lowpass=f=700,aecho=0.8:0.5:120:0.35,pan=stereo|c0=c0|c1=0.25*c1,volume=1.4,adelay=180|180');
+  steps(S('stadt').t0 + 3.2, total - 1, 0.5, ',lowpass=f=700,aecho=0.8:0.5:120:0.35,pan=stereo|c0=c0|c1=0.25*c1,volume=1.5,adelay=200|200');
   // Atmen über ihm, Herzschlag, Auto
   fx.push(add(LSFX('monster_nah'), `aformat=sample_rates=44100:channel_layouts=stereo,volume=0.9,adelay=${ms(S('atem').t0 + 4.2)}|${ms(S('atem').t0 + 4.2)}`));
   fx.push(add(SFX('heartbeat'), `aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:7,afade=in:d=1,afade=out:st=6:d=1,volume=0.6,adelay=${ms(S('atem').t0 + 3)}|${ms(S('atem').t0 + 3)}`, true));
   fx.push(add(SFX('car'), `aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:${S('flucht').t1 - S('flucht').t0 - 3.8},afade=out:st=${S('flucht').t1 - S('flucht').t0 - 4.8}:d=1,volume=0.7,adelay=${ms(S('flucht').t0 + 3.8)}|${ms(S('flucht').t0 + 3.8)}`));
   fx.push(add(SFX('hit'), `aformat=sample_rates=44100:channel_layouts=stereo,volume=0.55,adelay=${ms(endT)}|${ms(endT)}`));
+  // ---------- Horror-Ebene (wird nur leicht unter die Stimme geduckt) ----------
+  const hz = [];
+  const Wt = (i, w) => { const x = words[i].find(q => q[0].replace(/[„“"]/g, '').startsWith(w)); return lines[i].t0 + (x ? x[1] : 0); };
+  const WtE = (i, w) => { const x = words[i].find(q => q[0].replace(/[„“"]/g, '').startsWith(w)); return lines[i].t0 + (x ? x[2] : 0); };
+  const AF = 'aformat=sample_rates=44100:channel_layouts=stereo';
+  const at = (t) => `adelay=${ms(t)}|${ms(t)}`;
+  const pitch = r => `asetrate=${Math.round(44100 * r)},aresample=44100`;
+  // tiefes Grollen unter allen Nachtszenen
+  for (const [a, b, v] of [[S('aufbruch').t0 + 3, S('flucht').t0 + 4, 0.55], [S('stadt').t0, total - 0.5, 0.45]]) {
+    hz.push(add(SFX('hum'), `${AF},${pitch(0.55)},lowpass=f=220,atrim=0:${b - a},afade=in:d=3,afade=out:st=${b - a - 2}:d=2,volume=${v},${at(a)}`, true));
+  }
+  // Krähen am Parkplatz, Dielenknarzen in der Hütte, Tropfen
+  hz.push(add(SFX('crows'), `${AF},volume=0.35,aecho=0.8:0.6:400:0.3,${at(S('parkplatz').t0 + 1)}`));
+  hz.push(add(LSFX('diele'), `${AF},volume=0.7,${at(S('scherz').t0 + 0.6)}`));
+  hz.push(add(SFX('drip'), `${AF},volume=0.35,aecho=0.8:0.7:300:0.4,${at(S('zettel').t0 + 2)}`));
+  // „Und dann hörte ich es.“ – Schlag + Ästeknacken links
+  hz.push(add(LSFX('hit'), `${AF},${pitch(0.8)},atrim=0:2,afade=out:st=0.8:d=1.2,volume=0.9,${at(WtE(5, 'es') - 0.05)}`));
+  hz.push(add(LSFX('knacken'), `${AF},pan=stereo|c0=c0+c1|c1=0.15*c1,volume=0.4,atrim=0:${S('spiegel').t1 - S('schritte').t0 - 4},${at(S('schritte').t0 + 4)}`, true));
+  // fremdes Grollen/Atmen links während des Mitgehens
+  hz.push(add(LSFX('monster_nah'), `${AF},${pitch(0.6)},lowpass=f=600,pan=stereo|c0=c0+c1|c1=0.2*c1,atrim=0:${S('spiegel').t1 - S('takt').t0},afade=in:d=2,afade=out:st=${S('spiegel').t1 - S('takt').t0 - 1}:d=1,volume=0.45,${at(S('takt').t0)}`, true));
+  // Stille-Moment am Auto: Riser bis „Atmen.“, dann Schlag + tiefes Atmen über ihm
+  const tAt = Wt(8, 'Atmen');
+  hz.push(add(SFX('riser'), `${AF},atrim=0:5,afade=out:st=4.4:d=0.6,volume=0.45,${at(tAt - 5.2)}`));
+  hz.push(add(SFX('whoosh'), `${AF},volume=0.35,${at(tAt - 0.6)}`));
+  hz.push(add(LSFX('hit'), `${AF},volume=1.0,${at(WtE(8, 'Atmen') + 0.05)}`));
+  hz.push(add(LSFX('monster_nah'), `${AF},${pitch(0.72)},volume=0.8,atrim=0:${S('flucht').t0 + 3 - tAt},afade=out:st=${S('flucht').t0 + 2 - tAt}:d=1,${at(tAt + 0.1)}`));
+  hz.push(add(SFX('hit'), `${AF},${pitch(0.7)},volume=0.9,${at(Wt(8, 'Menschen'))}`));
+  // Tagebuch: „Heute bin ich stehen geblieben.“
+  hz.push(add(SFX('riser'), `${AF},atrim=0:4,volume=0.55,${at(Wt(10, 'Heute') - 4)}`));
+  hz.push(add(LSFX('hit'), `${AF},${pitch(0.85)},volume=1.0,${at(WtE(10, 'geblieben') + 0.05)}`));
+  // Stadt: die Schritte kommen näher – „Hier.“ … „In der Stadt.“ – Atmen direkt am Ohr
+  hz.push(add(SFX('whoosh'), `${AF},volume=0.5,${at(Wt(11, 'Hier') - 0.5)}`));
+  hz.push(add(SFX('riser'), `${AF},atrim=0:4,volume=0.6,${at(WtE(11, 'Stadt') - 3.6)}`));
+  hz.push(add(LSFX('monster_nah'), `${AF},${pitch(0.72)},pan=stereo|c0=0.3*c0|c1=c0+c1,volume=1.4,atrim=0:3,afade=out:st=2.2:d=0.8,${at(WtE(11, 'Stadt') + 0.1)}`));
+  hz.push(add(LSFX('hit'), `${AF},${pitch(0.75)},volume=1.0,${at(endT)}`));
+  // Musik fällt weg, wenn er stehen bleibt (Stille vor dem Atmen)
+  const quiet = [WtE(7, 'blieb') + 0.2, tAt + 0.3];
   execFileSync('python3', [path.join(__dirname, 'grusel_musik.py'), String(total), '21', path.join(WORK, 'musik.wav')]);
-  const mus = add(path.join(WORK, 'musik.wav'), 'aformat=sample_rates=44100:channel_layouts=stereo,volume=0.85');
-  chains.push(`${vo.join('')}amix=inputs=${vo.length}:normalize=0,asplit=3[v1][v2][v3]`);
+  const mus = add(path.join(WORK, 'musik.wav'), `aformat=sample_rates=44100:channel_layouts=stereo,volume=0.85,volume='if(between(t,${quiet[0].toFixed(2)},${quiet[1].toFixed(2)}),0.2,1)':eval=frame`);
+  chains.push(`${vo.join('')}amix=inputs=${vo.length}:normalize=0,apad=whole_dur=${total},asplit=4[v1][v2][v3][v4]`);
   chains.push(`${fx.join('')}amix=inputs=${fx.length}:normalize=0[fxr]`);
   chains.push(`[fxr][v2]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[fxd]`);
+  chains.push(`${hz.join('')}amix=inputs=${hz.length}:normalize=0[hzr]`);
+  chains.push(`[hzr][v4]sidechaincompress=threshold=0.04:ratio=4:attack=10:release=350[hzd]`);
   chains.push(`${mus}[v3]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[md]`);
-  chains.push(`[v1][fxd][md]amix=inputs=3:normalize=0,apad=whole_dur=${total},atrim=0:${total},afade=out:st=${total - 1.2}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11[a]`);
+  chains.push(`[v1][fxd][hzd][md]amix=inputs=4:normalize=0,apad=whole_dur=${total},atrim=0:${total},afade=out:st=${total - 1.2}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11[a]`);
   const script = path.join(WORK, 'mix.txt'); fs.writeFileSync(script, chains.join(';\n'));
+  fs.writeFileSync(path.join(WORK, 'mix_args.json'), JSON.stringify(inputs));
   execFileSync('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex_script', script, '-map', '[a]', '-t', String(total), '-ar', '44100', path.join(WORK, 'audio.wav')], { stdio: 'inherit' });
 }
 
