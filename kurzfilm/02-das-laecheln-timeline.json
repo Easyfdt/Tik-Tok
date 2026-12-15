@@ -1,0 +1,312 @@
+{
+ "duration": 120,
+ "shots": [
+  {
+   "name": "kasse",
+   "t0": 0,
+   "t1": 15.631746812500001
+  },
+  {
+   "name": "rueckwaerts",
+   "t0": 15.631746812500001,
+   "t1": 24.8826396875
+  },
+  {
+   "name": "passant",
+   "t0": 24.8826396875,
+   "t1": 33.3042214375
+  },
+  {
+   "name": "auto",
+   "t0": 33.3042214375,
+   "t1": 44.6016453125
+  },
+  {
+   "name": "rueckspiegel",
+   "t0": 44.6016453125,
+   "t1": 50.1125381875
+  },
+  {
+   "name": "jugendliche",
+   "t0": 50.1125381875,
+   "t1": 58.80363506249999
+  },
+  {
+   "name": "haustuer",
+   "t0": 58.80363506249999,
+   "t1": 71.10636493749999
+  },
+  {
+   "name": "handy",
+   "t0": 71.10636493749999,
+   "t1": 80.352882625
+  },
+  {
+   "name": "flur",
+   "t0": 80.352882625,
+   "t1": 91.2476914375
+  },
+  {
+   "name": "bad",
+   "t0": 91.2476914375,
+   "t1": 96.982362375
+  },
+  {
+   "name": "gesicht",
+   "t0": 96.982362375,
+   "t1": 99.5753193125
+  },
+  {
+   "name": "spiegel",
+   "t0": 99.5753193125,
+   "t1": 105.8378451875
+  },
+  {
+   "name": "gesicht",
+   "t0": 105.8378451875,
+   "t1": 108.5522070625
+  },
+  {
+   "name": "spiegel2",
+   "t0": 108.5522070625,
+   "t1": 121
+  }
+ ],
+ "subs": [
+  [
+   0.852,
+   2.74,
+   "Noah wollte sich an diesem Nachmittag",
+   false
+  ],
+  [
+   2.74,
+   4.58,
+   "nur kurz was zu essen holen.",
+   false
+  ],
+  [
+   4.58,
+   7.82,
+   "Ein Kiosk, ein paar Süßigkeiten.",
+   false
+  ],
+  [
+   7.82,
+   9.836122,
+   "Nichts Besonderes.",
+   false
+  ],
+  [
+   10.063463875000002,
+   13.309463875000002,
+   "Doch die Kassiererin lächelte ihn an.",
+   false
+  ],
+  [
+   13.309463875000002,
+   15.450075875000001,
+   "Und hörte nicht mehr damit auf.",
+   false
+  ],
+  [
+   16.423417750000002,
+   18.403417750000003,
+   "Sie blinzelte nicht.",
+   false
+  ],
+  [
+   18.403417750000003,
+   21.45941775,
+   "Kein einziges Mal.",
+   false
+  ],
+  [
+   21.45941775,
+   24.95096875,
+   "Noah ging langsam rückwärts zur Tür.",
+   false
+  ],
+  [
+   25.374310625,
+   28.817310624999998,
+   "Draußen stand ein Mann mit einer Tüte Süßigkeiten.",
+   false
+  ],
+  [
+   28.817310624999998,
+   30.843290625,
+   "Er lächelte genauso.",
+   false
+  ],
+  [
+   31.0766325,
+   33.3225505,
+   "Warum guckt der so …?",
+   true
+  ],
+  [
+   33.955892375,
+   36.728892375,
+   "Noah stieg ins Auto und verriegelte die Türen.",
+   false
+  ],
+  [
+   36.728892375,
+   39.835892375,
+   "Er dachte, es wäre ein schlechter Scherz.",
+   false
+  ],
+  [
+   39.835892375,
+   44.669974375,
+   "Bis ihm auffiel, dass hier niemand mehr blinzelte.",
+   false
+  ],
+  [
+   45.23531625,
+   49.830867250000004,
+   "Auch nicht der auf seiner Rückbank.",
+   false
+  ],
+  [
+   50.811209125,
+   53.464209125,
+   "An der Ecke standen drei Jugendliche im Nebel.",
+   false
+  ],
+  [
+   53.464209125,
+   55.720209125,
+   "Sie drehten die Köpfe.",
+   false
+  ],
+  [
+   55.720209125,
+   57.251209124999995,
+   "Alle gleichzeitig.",
+   false
+  ],
+  [
+   57.251209124999995,
+   58.721964125,
+   "Zu ihm.",
+   false
+  ],
+  [
+   59.307306,
+   62.235305999999994,
+   "Zuhause sollte niemand sein.",
+   false
+  ],
+  [
+   62.235305999999994,
+   65.135306,
+   "Vor der Tür lag eine Spur",
+   false
+  ],
+  [
+   65.135306,
+   67.507306,
+   "aus bunten Süßigkeiten.",
+   false
+  ],
+  [
+   67.507306,
+   70.97469399999999,
+   "Und hinter dem Glas lächelte jemand.",
+   false
+  ],
+  [
+   71.844035875,
+   73.428035875,
+   "Dann klingelte sein Handy.",
+   false
+  ],
+  [
+   73.428035875,
+   75.25558687499999,
+   "Seine Schwester.",
+   false
+  ],
+  [
+   75.70292875,
+   77.57292875,
+   "Lena?",
+   true
+  ],
+  [
+   77.57292875,
+   79.58954075,
+   "Lena, wo bist du?",
+   true
+  ],
+  [
+   83.65283649999999,
+   86.39683649999999,
+   "Das Kichern kam nicht aus dem Handy.",
+   false
+  ],
+  [
+   86.39683649999999,
+   88.7168365,
+   "Es kam aus dem Flur.",
+   false
+  ],
+  [
+   88.7168365,
+   90.86602049999999,
+   "Hinter jeder Tür.",
+   false
+  ],
+  [
+   92.48436237499999,
+   94.13936237499999,
+   "Noah schloss sich im Bad ein.",
+   false
+  ],
+  [
+   94.13936237499999,
+   97.232362375,
+   "Er wollte nur sein Gesicht sehen.",
+   false
+  ],
+  [
+   97.232362375,
+   99.64364837499998,
+   "Sein normales Gesicht.",
+   false
+  ],
+  [
+   100.07599024999999,
+   105.07599024999999,
+   "Aber sein Spiegelbild hatte schon angefangen zu lächeln.",
+   false
+  ],
+  [
+   106.126516125,
+   108.720536125,
+   "Nein nein, nein, nein",
+   true
+  ]
+ ],
+ "marks": {
+  "can": 12.239463875000002,
+  "turn": 56.150209124999996,
+  "face": 69.52830599999999,
+  "answer": 75.36892875,
+  "whip": 79.602882625,
+  "smile": 100.44399025,
+  "hand": 110.73387799999999
+ },
+ "title": [
+  0.3,
+  3.6,
+  "DAS LÄCHELN"
+ ],
+ "cta": [
+  108.83387799999998,
+  "Spiegel zerschlagen oder weglaufen?",
+  "Schreib’s in die Kommentare · Folge MYSTERY LOST"
+ ]
+}
