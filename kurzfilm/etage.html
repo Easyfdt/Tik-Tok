@@ -565,7 +565,7 @@ window.renderFrame = (f) => {
     drawText(TL.title[2], H * 0.33, '600 124px Corm, Georgia, serif', '#f2ede0'); drawText('TEIL 1', H * 0.395, '700 38px "DejaVu Sans", sans-serif', '#ffd84a'); ctx.globalAlpha = 1; }
   drawCaps(t);
   if (TL.cta && t >= TL.cta[0]) { const a = Math.min(1, (t - TL.cta[0]) / 0.4); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(0, H * 0.12, W, H * 0.2);
-    drawText(TL.cta[1], H * 0.19, '600 78px Corm, Georgia, serif', '#f2ede0', 86); drawText(TL.cta[2], H * 0.285, '700 34px "DejaVu Sans", sans-serif', '#ffd84a'); ctx.globalAlpha = 1; }
+    drawText(TL.cta[1], H * 0.19, '600 78px Corm, Georgia, serif', '#f2ede0', 86); drawText(TL.cta[2], H * 0.285, '700 34px "DejaVu Sans", sans-serif', '#ffd84a', 44); ctx.globalAlpha = 1; }
   return out.toDataURL('image/jpeg', 0.92).split(',')[1];
 };
 window.__dbg = { scene, cam, THREE, mia, dop, bedMia }; window.ready = true;

@@ -620,8 +620,9 @@ window.renderFrame = (f) => {
   if (TL.title && t > TL.title[0] && t < TL.title[1]) { const a = Math.min(1, (t - TL.title[0]) / 0.4, (TL.title[1] - t) / 0.4); ctx.globalAlpha = a; drawText(TL.title[2], H * 0.36, '600 104px Corm, Georgia, serif', '#f2ede0'); ctx.globalAlpha = 1; }
   const sub = TL.subs.find(x => t >= x[0] && t < x[1]);
   if (sub) drawText(sub[2], H * 0.74, sub[3] ? 'italic 700 54px "Courier New", monospace' : '700 54px "Courier New", monospace', sub[3] ? '#f4e2a0' : '#efeadc');
-  if (TL.cta && t >= TL.cta[0]) { const a = Math.min(1, (t - TL.cta[0]) / 0.4); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, H * 0.12, W, H * 0.2);
-    drawText(TL.cta[1], H * 0.19, '600 78px Corm, Georgia, serif', '#f2ede0', 86); drawText(TL.cta[2] || 'Folge MYSTERY LOST', H * 0.285, '600 36px Corm, Georgia, serif', '#d8cfb4'); ctx.globalAlpha = 1; }
+  if (TL.cta && t >= TL.cta[0]) { const a = Math.min(1, (t - TL.cta[0]) / 0.4); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(0, H * 0.11, W, H * 0.23);
+    const parts = TL.cta[1].split(' · '); parts.forEach((p, i) => drawText(p, H * (0.155 + i * 0.055), '600 82px Corm, Georgia, serif', '#f2ede0', 86));
+    drawText(TL.cta[2] || 'Folge MYSTERY LOST', H * (0.18 + parts.length * 0.055), '700 34px "DejaVu Sans", sans-serif', '#f4d890', 44); ctx.globalAlpha = 1; }
   return out.toDataURL('image/jpeg', 0.92).split(',')[1];
 };
 window.__dbg = { scene, cam, THREE, noah, smilers, CAR }; window.ready = true;

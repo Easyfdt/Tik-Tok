@@ -64,7 +64,7 @@ lines.forEach(l => {
 });
 subs.forEach((s, k) => { s[1] = k + 1 < subs.length ? Math.min(subs[k + 1][0], s[0] + 4) : TOTAL; });
 lines.forEach(l => { const last = subs.filter(s => s[0] >= l.t0 - 0.01 && s[0] < l.t0 + l.d).pop(); if (last) last[1] = Math.min(last[1], l.t0 + l.d + 0.3); });
-const tl = { duration: TOTAL, shots, subs, marks, title: [FLASH + 0.1, L('n00').t0 + L('n00').d + 0.1, 'ETAGE −13'], cta: [L('n15').t0 + 0.05, 'Würdest du dich umdrehen?', 'KOMMENTIEREN · FOLGEN FÜR TEIL 2'] };
+const tl = { duration: TOTAL, shots, subs, marks, title: [FLASH + 0.1, L('n00').t0 + L('n00').d + 0.1, 'ETAGE −13'], cta: [L('n15').t0 + 0.05, 'Was wartet im Aufzug?', 'FOLG MYSTERY LOST – SONST SIEHST DU NICHT, OB DU RECHT HATTEST'] };
 fs.writeFileSync(path.join(WORK, 'timeline.json'), JSON.stringify(tl, null, 1));
 console.log(`Länge ${TOTAL} s, Pause ${GAP.toFixed(2)} s, ${shots.length} Shots, ${subs.length} Untertitel`);
 shots.forEach(s => console.log(`  ${s.name.padEnd(13)} ${s.t0.toFixed(2)}–${Math.min(s.t1, TOTAL).toFixed(2)}  (${(Math.min(s.t1, TOTAL) - s.t0).toFixed(1)} s)`));

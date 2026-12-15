@@ -55,7 +55,7 @@ lines.forEach(l => {
 });
 subs.forEach((s, k) => { s[1] = k + 1 < subs.length ? Math.min(subs[k + 1][0], s[0] + 5) : TOTAL; });
 lines.forEach(l => { const last = subs.filter(s => s[0] >= l.t0 - 0.01 && s[0] < l.t0 + l.d).pop(); if (last) last[1] = Math.min(last[1], l.t0 + l.d + 0.35); });
-const tl = { duration: TOTAL, shots, subs, marks, title: [0.3, 3.6, 'DAS LÄCHELN'], cta: [L('n12').t0 + 0.1, 'Spiegel zerschlagen oder weglaufen?', 'Schreib’s in die Kommentare · Folge MYSTERY LOST'] };
+const tl = { duration: TOTAL, shots, subs, marks, title: [0.3, 3.6, 'DAS LÄCHELN'], cta: [L('n12').t0 + 0.1, 'A: Zerschlagen · B: Weglaufen', 'FOLG MYSTERY LOST – SONST VERPASST DU, WAS EURE WAHL MIT IHM MACHT'] };
 fs.writeFileSync(path.join(WORK, 'timeline.json'), JSON.stringify(tl, null, 1));
 console.log(`Länge ${TOTAL} s, Pause ${GAP.toFixed(2)} s, ${shots.length} Shots, ${subs.length} Untertitel`);
 shots.forEach(s => console.log(`  ${s.name.padEnd(12)} ${s.t0.toFixed(2)}–${Math.min(s.t1, TOTAL).toFixed(2)}  (${(Math.min(s.t1, TOTAL) - s.t0).toFixed(1)} s)`));
