@@ -6,6 +6,8 @@ Die automatische Produktion **startet täglich um 10 Uhr (Europe/Berlin)**. Bis 
 ## Story-Quelle ab Film 13
 Grundlage sind die 50 Drehbücher in `DREHBUECHER.md`. Sie werden der Reihe nach umgesetzt (Nr. 1, 2, 3 …), der Fortschritt steht in der Filmliste.
 
+**Stand:** Drehbuch 1–3 erledigt (Filme 13–15). Nächster Lauf: **Drehbuch 4, 5, 6** (Filme 16–18).
+
 - Sie sind reine Story-Vorlagen. Umgesetzt wird im eigenen Format: Erzähler in der 3. Person plus Figurenstimmen, wechselnde Hauptfigur, 2:00 lang.
 - **Offenes Ende:** Nie auflösen. Der Film endet mitten im Konflikt mit einem starken Open Loop.
 - **Eskalation alle 10–12 s:** Die Spannung steigt spürbar, neue Open Loops öffnen sich, bevor alte geschlossen werden.
@@ -25,7 +27,7 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - Musik: Horror-Musik, laut genug, aber die Stimme muss immer darüber liegen (Sidechain, loudnorm −14 LUFS).
 - **Hauptfigur wechselt jedes Mal** (Mann, Frau, Kind, alter Mensch, Paar …), Namen nicht wiederholen.
 - Settings rotieren: Ruinen → Stadt → Höhle → Unterwasser → Backrooms → …
-- Bisher: 1 Die Regel, 2 Das Lächeln, 3 Etage 13, 4 Das Echo, 5 Das Wrack (Unterwasser), 6 Die letzte Bahn (Stadt), 7 Die Glocke (Ruine), 8 Der Stollen (Höhle, Mia/Jonas), 9 Verstecken (Backrooms, Kind Lina), 10 Der Stausee (Unterwasser, Taucherin Sara), 11 Das Schaufenster (Stadt, Walter 74), 12 Das letzte Foto (Burgruine, Paar Emma/David).
+- Bisher: 1 Die Regel, 2 Das Lächeln, 3 Etage 13, 4 Das Echo, 5 Das Wrack (Unterwasser), 6 Die letzte Bahn (Stadt), 7 Die Glocke (Ruine), 8 Der Stollen (Höhle, Mia/Jonas), 9 Verstecken (Backrooms, Kind Lina), 10 Der Stausee (Unterwasser, Taucherin Sara), 11 Das Schaufenster (Stadt, Walter 74), 12 Das letzte Foto (Burgruine, Paar Emma/David), 13 Die dritte Stimme (Drehbuch 1, Kinderzimmer, Lea), 14 Das falsche Stockwerk (Drehbuch 2, Altbau-Aufzug, Nora), 15 Der Nachbar (Drehbuch 3, 20 Uhr, Ben).
 - **Umgebung detailreich** (Requisiten, Texturen, Licht, Nebel), aber immer **PS1-Auflösung** (niedrige Auflösung, Pixel-Look, Low-Poly).
 
 ## Folgen-Aufruf mitten in der Geschichte (Pflicht)
@@ -42,7 +44,7 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - **B:** „X oder Y? Die Mehrheit entscheidet“, Overlay „A: X · B: Y“.
 - **C:** „Würdest du …?“, Overlay „TEIL 2: … – FOLG, AUF DER FYP FINDEST DU IHN NICHT WIEDER“.
 
-Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C. Weiter mit A.
+Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C. Weiter mit A (Film 16).
 
 ## Bericht an den Nutzer pro Film
 Film (`SendUserFile`) + Cover (nur der Titel, ohne Uhrzeit), dazu:
@@ -53,7 +55,7 @@ Film (`SendUserFile`) + Cover (nur der Titel, ohne Uhrzeit), dazu:
 ## Pipeline (siehe `werkzeug/`)
 1. Stimmen und SFX mit ElevenLabs generieren (Flow `Q1G9EDMFupvDAju5u1eq`). Erzähler `DoHz70qrC3ss60PDk9cg`, junger Mann `5rcNUqWNX3O3CWtoa74o`, junge Frau/Kind `yWJ7hVkexxVG70fCINyw`, Frau `19XBIXVDTRBpMrO8uObd`, alter Mann `4Xg9AicinH9mkjyX3jai`. Statt „whisper“ immer „quietly“ verwenden.
 2. `python3 werkzeug/prep_voice.py <status.json> --out kfN --sfxdir kurzfilm/assets/<name> --map sess=id,... --sfx sess=name,...`
-3. Szene aus `werkzeug/teile` (Kopf + Körper + `echo_ovl.js` + Ende) zu `kurzfilm/<name>.html` zusammensetzen. Dann `build_<name>.js` nach dem Vorbild `build_stausee.js` schreiben.
+3. **Neues Baukasten-System (ab Film 13):** `build_X.js` = `cat X_top.js gen_mid.js X_audio.js gen_render.js` (alles in `werkzeug/teile`). `X_top.js` enthält TEMPO, CLIPS, CTA_ID, EARLY (zieht den Folgen-Aufruf nach vorn), Marken, Shots, TITLE, CTA. Seite = `X_head.html` + `X_body.js` + `echo_ovl.js` + `X_tail.js`. Shot-Namen müssen eindeutig sein (sonst Alias-Shot). Ältere Variante: Szene aus `werkzeug/teile` (Kopf + Körper + `echo_ovl.js` + Ende) zu `kurzfilm/<name>.html` zusammensetzen. Dann `build_<name>.js` nach dem Vorbild `build_stausee.js` schreiben.
 4. `node kurzfilm/build_<name>.js kfN --audio`, danach `--preview --at …` und die Kontaktbögen prüfen: Licht, Kamera nicht in Figuren oder Wänden.
 5. `--workers 4` rendern, `chk3.py`, mit ffmpeg auf crf 23 komprimieren.
 6. Cover: `clean.js` + `compose.py`.
