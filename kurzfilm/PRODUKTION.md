@@ -1,5 +1,18 @@
 # Mystery Lost – Kurzfilm-Produktion (Standard ab Film 10)
 
+## Zeitplan
+Die automatische Produktion **startet täglich um 10 Uhr (Europe/Berlin)**. Bis **12 Uhr** sind 3 Filme fertig, gepusht und mit Caption geschickt.
+
+## Story-Quelle ab Film 13
+Grundlage sind die 50 Drehbücher in `DREHBUECHER.md`. Sie werden der Reihe nach umgesetzt (Nr. 1, 2, 3 …), der Fortschritt steht in der Filmliste.
+
+- Sie sind reine Story-Vorlagen. Umgesetzt wird im eigenen Format: Erzähler in der 3. Person plus Figurenstimmen, wechselnde Hauptfigur, 2:00 lang.
+- **Offenes Ende:** Nie auflösen. Der Film endet mitten im Konflikt mit einem starken Open Loop.
+- **Eskalation alle 10–12 s:** Die Spannung steigt spürbar, neue Open Loops öffnen sich, bevor alte geschlossen werden.
+- **Folgen-Aufruf ab etwa 0:30** (zwischen 0:30 und 0:45), fließend im Erzählfluss, dazu `tl.follow`. Am Ende ein starker Kommentar-Impuls (End-CTA).
+- **Ton nach Sendeplatz:** Pro Tag sind Film 1 und 2 für den Nachmittag gedacht (skurril-unheimlich), Film 3 für 20:00 Uhr (maximal düster, psychologisch intensiv).
+- Am Ende jedes Films kommt direkt die fertige **TikTok-Serial-Caption** zum Kopieren.
+
 Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, Teil 1 einer möglichen Reihe.
 
 ## Feste Regeln
@@ -12,7 +25,8 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - Musik: Horror-Musik, laut genug, aber die Stimme muss immer darüber liegen (Sidechain, loudnorm −14 LUFS).
 - **Hauptfigur wechselt jedes Mal** (Mann, Frau, Kind, alter Mensch, Paar …), Namen nicht wiederholen.
 - Settings rotieren: Ruinen → Stadt → Höhle → Unterwasser → Backrooms → …
-- Bisher: 1 Die Regel, 2 Das Lächeln, 3 Etage 13, 4 Das Echo, 5 Das Wrack (Unterwasser), 6 Die letzte Bahn (Stadt), 7 Die Glocke (Ruine), 8 Der Stollen (Höhle, Mia/Jonas), 9 Verstecken (Backrooms, Kind Lina), 10 Der Stausee (Unterwasser, Taucherin Sara).
+- Bisher: 1 Die Regel, 2 Das Lächeln, 3 Etage 13, 4 Das Echo, 5 Das Wrack (Unterwasser), 6 Die letzte Bahn (Stadt), 7 Die Glocke (Ruine), 8 Der Stollen (Höhle, Mia/Jonas), 9 Verstecken (Backrooms, Kind Lina), 10 Der Stausee (Unterwasser, Taucherin Sara), 11 Das Schaufenster (Stadt, Walter 74), 12 Das letzte Foto (Burgruine, Paar Emma/David).
+- **Umgebung detailreich** (Requisiten, Texturen, Licht, Nebel), aber immer **PS1-Auflösung** (niedrige Auflösung, Pixel-Look, Low-Poly).
 
 ## Folgen-Aufruf mitten in der Geschichte (Pflicht)
 - An einem echten Cliffhanger zwischen etwa 0:25 und 0:45, nicht nach Stoppuhr, sondern dort, wo die Spannung am größten ist.
@@ -28,7 +42,7 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - **B:** „X oder Y? Die Mehrheit entscheidet“, Overlay „A: X · B: Y“.
 - **C:** „Würdest du …?“, Overlay „TEIL 2: … – FOLG, AUF DER FYP FINDEST DU IHN NICHT WIEDER“.
 
-Film 8 nutzte C, Film 9 B, Film 10 A.
+Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C. Weiter mit A.
 
 ## Bericht an den Nutzer pro Film
 Film (`SendUserFile`) + Cover (nur der Titel, ohne Uhrzeit), dazu:
