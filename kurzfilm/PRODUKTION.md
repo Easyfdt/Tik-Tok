@@ -49,7 +49,7 @@ Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B
 ## NEU ab Film 16: „Deutschlands dunkelste Orte“ (echte Orte, echte Legenden)
 **Ab sofort sind alle 3 Filme pro Tag echte Horror-Kurzfilme über reale Orte in Deutschland mit einer dort wirklich erzählten Sage, Legende oder Spukgeschichte.** Die 50 Drehbücher in `DREHBUECHER.md` sind pausiert (nächstes wäre Nr. 4) und nur noch Reserve.
 
-- **Look:** PS1 oder PS2. PS2 heißt etwas mehr Polygone (rundere Köpfe, mehr Segmente), schärfere Texturen, mehr Nebel und Licht, aber weiterhin niedrige Render-Auflösung und Pixel-Look. Keine realistischen Figuren.
+- **Look: nur PS1** (kein PS2). Zylinder-Glieder, Ikosaeder-Köpfe, niedrige Auflösung, Pixel-Texturen, Nebel, detailreiche Umgebung. Keine realistischen Figuren.
 - **Echter Ort, wiedererkennbar:** Name im Titel oder Hook (z. B. „BURG FRANKENSTEIN“), typische Merkmale nachgebaut (Silhouette, Landschaft, Gebäude). Ortsname plus Region in Caption und Hashtags (#harz #odenwald …).
 - **Echte Legende:** Kern der Geschichte ist das, was dort wirklich erzählt wird. Die Hauptfigur ist ein heutiger Besucher oder eine Figur aus der Sage. Dazu kommen Erzähler in der 3. Person, Figurenstimmen und offenes Ende. Formulierung: „Man erzählt sich …“, „Die Leute im Ort sagen …“, nie „Das ist wirklich passiert“.
 - **Grenzen:**
