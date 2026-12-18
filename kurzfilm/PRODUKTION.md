@@ -46,11 +46,24 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 
 Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C. Weiter mit A (Film 16).
 
+## Weiterschicken (Pflicht ab Film 16, „Kaffeeküchen-Effekt“)
+Jeder Film soll nicht nur gelikt, sondern **per „Senden an“ weitergeschickt** werden. Dafür hat jeder Film diese drei Bausteine:
+
+1. **Empfänger:** Das Setting greift eine Alltagssituation auf, die viele kennen (allein wohnen, Nachtschicht, Aufzug, Sprachnachricht …). Caption und angepinnter Kommentar enthalten je einen Satz „Schick das der Person, die …“ mit einer klaren, wiedererkennbaren Person, z. B. „… die nachts nie die Vorhänge zumacht“. Kein generisches „Schick das deinen Freunden“.
+2. **Status (versteckter Hinweis):** Jeder Film hat **ein verstecktes Detail**, das man beim ersten Ansehen leicht übersieht (Zahl, Name, Gegenstand im Hintergrund, Spiegelung, Text auf einem Display). Es ist mindestens 1,5 s klar sichtbar, wird aber nicht erklärt. Im angepinnten Kommentar steht ein Hinweis darauf, z. B. „Wer hat das Detail bei 1:12 gesehen? 👀“. Der Hinweis passt zum offenen Ende, die Geschichte wird damit nicht aufgelöst.
+3. **Gefühl:** Den stärksten Schock- oder Staun-Moment (Hook und letzter Schock) so bauen, dass man sofort jemandem zeigen will: „Schau dir das an“.
+
+- Im **Film selbst** kommt kein zusätzlicher Sprech-Aufruf dazu, denn Folgen-Aufruf und End-CTA reichen. Der Weiterschicken-Satz steht nur in Caption und Kommentar.
+- **Neues Caption-Muster:** Hook-Satz / TITEL · Teil 1 / Frage 👇 / „📩 Schick das der Person, die …“ / `❤️ Liken · 💬 Kommentieren · ➕ Folgen` / Hashtags
+- **Angepinnter Kommentar:** CTA-Frage (A/B/C) + Hinweis auf das versteckte Detail.
+- Im Bericht an den Nutzer zu jedem Film nennen, **wo das versteckte Detail ist** (Zeit und was es ist).
+
 ## Bericht an den Nutzer pro Film
 Film (`SendUserFile`) + Cover (nur der Titel, ohne Uhrzeit), dazu:
 
-- **Caption:** Hook-Satz / TITEL · Teil 1 / Frage 👇 / `❤️ Liken · 💬 Kommentieren · ➕ Folgen` / Hashtags
-- **Angepinnter Kommentar**
+- **Caption:** Hook-Satz / TITEL · Teil 1 / Frage 👇 / 📩 Schick das der Person, die … / `❤️ Liken · 💬 Kommentieren · ➕ Folgen` / Hashtags
+- **Angepinnter Kommentar** (CTA-Frage + Hinweis auf das versteckte Detail)
+- Wo das versteckte Detail im Film ist
 
 ## Pipeline (siehe `werkzeug/`)
 1. Stimmen und SFX mit ElevenLabs generieren (Flow `Q1G9EDMFupvDAju5u1eq`). Erzähler `DoHz70qrC3ss60PDk9cg`, junger Mann `5rcNUqWNX3O3CWtoa74o`, junge Frau/Kind `yWJ7hVkexxVG70fCINyw`, Frau `19XBIXVDTRBpMrO8uObd`, alter Mann `4Xg9AicinH9mkjyX3jai`. Statt „whisper“ immer „quietly“ verwenden.
