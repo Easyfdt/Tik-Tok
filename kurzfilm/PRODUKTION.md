@@ -6,7 +6,7 @@ Die automatische Produktion **startet täglich um 10 Uhr (Europe/Berlin)**. Bis 
 ## Story-Quelle ab Film 13
 Grundlage sind die 50 Drehbücher in `DREHBUECHER.md`. Sie werden der Reihe nach umgesetzt (Nr. 1, 2, 3 …), der Fortschritt steht in der Filmliste.
 
-**Stand:** Drehbuch 1–3 erledigt (Filme 13–15). Nächster Lauf: **Drehbuch 4, 5, 6** (Filme 16–18).
+**Stand:** Drehbuch 1–3 erledigt (Filme 13–15). **Drehbücher pausiert:** Ab Film 16 kommen echte deutsche Orte mit Legenden (siehe Abschnitt „Deutschlands dunkelste Orte“).
 
 - Sie sind reine Story-Vorlagen. Umgesetzt wird im eigenen Format: Erzähler in der 3. Person plus Figurenstimmen, wechselnde Hauptfigur, 2:00 lang.
 - **Offenes Ende:** Nie auflösen. Der Film endet mitten im Konflikt mit einem starken Open Loop.
@@ -45,6 +45,43 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - **C:** „Würdest du …?“, Overlay „TEIL 2: … – FOLG, AUF DER FYP FINDEST DU IHN NICHT WIEDER“.
 
 Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C. Weiter mit A (Film 16).
+
+## NEU ab Film 16: „Deutschlands dunkelste Orte“ (echte Orte, echte Legenden)
+**Ab sofort sind alle 3 Filme pro Tag echte Horror-Kurzfilme über reale Orte in Deutschland mit einer dort wirklich erzählten Sage, Legende oder Spukgeschichte.** Die 50 Drehbücher in `DREHBUECHER.md` sind pausiert (nächstes wäre Nr. 4) und nur noch Reserve.
+
+- **Look:** PS1 oder PS2. PS2 heißt etwas mehr Polygone (rundere Köpfe, mehr Segmente), schärfere Texturen, mehr Nebel und Licht, aber weiterhin niedrige Render-Auflösung und Pixel-Look. Keine realistischen Figuren.
+- **Echter Ort, wiedererkennbar:** Name im Titel oder Hook (z. B. „BURG FRANKENSTEIN“), typische Merkmale nachgebaut (Silhouette, Landschaft, Gebäude). Ortsname plus Region in Caption und Hashtags (#harz #odenwald …).
+- **Echte Legende:** Kern der Geschichte ist das, was dort wirklich erzählt wird. Die Hauptfigur ist ein heutiger Besucher oder eine Figur aus der Sage. Dazu kommen Erzähler in der 3. Person, Figurenstimmen und offenes Ende. Formulierung: „Man erzählt sich …“, „Die Leute im Ort sagen …“, nie „Das ist wirklich passiert“.
+- **Grenzen:**
+  - Keine echten Verbrechen mit identifizierbaren Opfern oder lebenden Angehörigen.
+  - Keine Firmen, Hotels oder Privatpersonen als „verflucht“.
+  - Niemanden zum Betreten verbotener oder einsturzgefährdeter Lost Places animieren.
+  - Weiterhin kein Blut, kein Flackern, kein Glitch, kein Wackeln.
+- **Ton:** Alle 3 Filme sind echter Horror. Film 1 und 2 sind gruselig und atmosphärisch, Film 3 um 20 Uhr ist maximal düster und psychologisch.
+- **Weiterschicken:** „📩 Schick das jemandem aus [Region]“ oder „… der schon mal auf/in [Ort] war“. Das versteckte Detail ist ein echtes Element der Sage.
+- **Serie:** Titelzeile „DEUTSCHLANDS DUNKELSTE ORTE · Nr. X“ im angepinnten Kommentar. Dort steht auch: „Welcher Ort aus deiner Gegend soll als Nächstes kommen?“
+
+### Orte (der Reihe nach, erledigte abhaken)
+Heute (Filme 16–18):
+
+1. **Burg Frankenstein (Odenwald):** Alchemist Johann Konrad Dippel, der in der Burg Leichen zum Leben erwecken wollte. Ruine, Nebel, Gewitter. (Nachmittag)
+2. **Brocken (Harz):** Walpurgisnacht, Hexentanzplatz, Brockengespenst. Eine Wanderin wird oben vom Nebel eingeschlossen, und ihr eigener riesiger Schatten bewegt sich anders als sie. (Nachmittag)
+3. **Plassenburg (Kulmbach): Die Weiße Frau.** Gräfin Kunigunde von Orlamünde soll ihre Kinder getötet haben, um heiraten zu können. Seitdem erscheint sie als Weiße Frau, und wer sie sieht, dem stirbt angeblich jemand. Ein Nachtwächter sieht sie. Ohne Gewalt im Bild, alles nur angedeutet. (20 Uhr)
+
+Danach:
+
+4. Teufelsmauer (Harz)
+5. Externsteine (Teutoburger Wald)
+6. Rattenfänger von Hameln
+7. Loreley (Rhein)
+8. Das Wilde Heer / Wilde Jagd (Odenwald, Rodensteiner)
+9. Die Teufelsküche / Teufelsbrücke
+10. Mummelsee (Schwarzwald, Seegeister)
+11. Kyffhäuser (schlafender Kaiser im Berg)
+12. Die Moorleichen-Sagen im Teufelsmoor (Bremen)
+13. Hexenturm Gelnhausen
+14. Burg Eltz (Ritter-Geister)
+15. Der Blocksberg-Sagen-Kreis (Thale, Rosstrappe: Prinzessin Brunhilde)
 
 ## Weiterschicken (Pflicht ab Film 16, „Kaffeeküchen-Effekt“)
 Jeder Film soll nicht nur gelikt, sondern **per „Senden an“ weitergeschickt** werden. Dafür hat jeder Film diese drei Bausteine:
