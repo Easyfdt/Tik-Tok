@@ -57,6 +57,7 @@ Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B
   - Keine Firmen, Hotels oder Privatpersonen als „verflucht“.
   - Niemanden zum Betreten verbotener oder einsturzgefährdeter Lost Places animieren.
   - Weiterhin kein Blut, kein Flackern, kein Glitch, kein Wackeln.
+  - **Keine Hexen, keine Teufel, keine Dämonen** (Wunsch seit 19.12., ab Film 22). Geister, Spuk, Nixen, Wiedergänger, Fluch-Sagen usw. sind okay.
 - **Ton:** Alle 3 Filme sind echter Horror. Film 1 und 2 sind gruselig und atmosphärisch, Film 3 um 20 Uhr ist maximal düster und psychologisch.
 - **Weiterschicken:** „📩 Schick das jemandem aus [Region]“ oder „… der schon mal auf/in [Ort] war“. Das versteckte Detail ist ein echtes Element der Sage.
 - **Serie:** Titelzeile „DEUTSCHLANDS DUNKELSTE ORTE · Nr. X“ im angepinnten Kommentar. Dort steht auch: „Welcher Ort aus deiner Gegend soll als Nächstes kommen?“
@@ -76,13 +77,13 @@ Danach:
 
 7. Loreley (Rhein)
 8. Das Wilde Heer / Wilde Jagd (Odenwald, Rodensteiner)
-9. Die Teufelsküche / Teufelsbrücke
+9. Der Mäuseturm (Bingen am Rhein): Bischof Hatto und die Mäuse
 10. Mummelsee (Schwarzwald, Seegeister)
 11. Kyffhäuser (schlafender Kaiser im Berg)
-12. Die Moorleichen-Sagen im Teufelsmoor (Bremen)
-13. Hexenturm Gelnhausen
+12. Der Schimmelreiter (Nordfriesland, Deich-Sage)
+13. Vineta (Usedom, versunkene Stadt, Glocken unter dem Meer)
 14. Burg Eltz (Ritter-Geister)
-15. Der Blocksberg-Sagen-Kreis (Thale, Rosstrappe: Prinzessin Brunhilde)
+15. Rosstrappe (Thale): Prinzessin Brunhilde und der Riese Bodo (ohne Hexentanzplatz)
 
 ## Weiterschicken (Pflicht ab Film 16, „Kaffeeküchen-Effekt“)
 Jeder Film soll nicht nur gelikt, sondern **per „Senden an“ weitergeschickt** werden. Dafür hat jeder Film diese drei Bausteine:
