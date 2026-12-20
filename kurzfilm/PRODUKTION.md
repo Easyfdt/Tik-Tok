@@ -27,7 +27,7 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - Musik: Horror-Musik, laut genug, aber die Stimme muss immer darüber liegen (Sidechain, loudnorm −14 LUFS).
 - **Hauptfigur wechselt jedes Mal** (Mann, Frau, Kind, alter Mensch, Paar …), Namen nicht wiederholen.
 - Settings rotieren: Ruinen → Stadt → Höhle → Unterwasser → Backrooms → …
-- Bisher: 1 Die Regel, 2 Das Lächeln, 3 Etage 13, 4 Das Echo, 5 Das Wrack (Unterwasser), 6 Die letzte Bahn (Stadt), 7 Die Glocke (Ruine), 8 Der Stollen (Höhle, Mia/Jonas), 9 Verstecken (Backrooms, Kind Lina), 10 Der Stausee (Unterwasser, Taucherin Sara), 11 Das Schaufenster (Stadt, Walter 74), 12 Das letzte Foto (Burgruine, Paar Emma/David), 13 Die dritte Stimme (Drehbuch 1, Kinderzimmer, Lea), 14 Das falsche Stockwerk (Drehbuch 2, Altbau-Aufzug, Nora), 15 Der Nachbar (Drehbuch 3, 20 Uhr, Ben), 16 Burg Frankenstein (Dunkelste Orte Nr. 1, Odenwald, Streamer Tarek), 17 Das Brockengespenst (Nr. 2, Harz, Wanderin Hanna), 18 Die Weiße Frau (Nr. 3, Plassenburg Kulmbach, 20 Uhr, Nachtwächter Gerd), 19 Die Teufelsmauer (Nr. 4, Harz, Mila 16), 20 Die Externsteine (Nr. 5, Teutoburger Wald, Paul), 21 Der Rattenfänger (Nr. 6, Hameln, 20 Uhr, Mutter Sabine).
+- Bisher: 1 Die Regel, 2 Das Lächeln, 3 Etage 13, 4 Das Echo, 5 Das Wrack (Unterwasser), 6 Die letzte Bahn (Stadt), 7 Die Glocke (Ruine), 8 Der Stollen (Höhle, Mia/Jonas), 9 Verstecken (Backrooms, Kind Lina), 10 Der Stausee (Unterwasser, Taucherin Sara), 11 Das Schaufenster (Stadt, Walter 74), 12 Das letzte Foto (Burgruine, Paar Emma/David), 13 Die dritte Stimme (Drehbuch 1, Kinderzimmer, Lea), 14 Das falsche Stockwerk (Drehbuch 2, Altbau-Aufzug, Nora), 15 Der Nachbar (Drehbuch 3, 20 Uhr, Ben), 16 Burg Frankenstein (Dunkelste Orte Nr. 1, Odenwald, Streamer Tarek), 17 Das Brockengespenst (Nr. 2, Harz, Wanderin Hanna), 18 Die Weiße Frau (Nr. 3, Plassenburg Kulmbach, 20 Uhr, Nachtwächter Gerd), 19 Die Teufelsmauer (Nr. 4, Harz, Mila 16), 20 Die Externsteine (Nr. 5, Teutoburger Wald, Paul), 21 Der Rattenfänger (Nr. 6, Hameln, 20 Uhr, Mutter Sabine), 22 Die Loreley (Nr. 7, Rhein, Matrose Lukas 19), 23 Die Wilde Jagd (Nr. 8, Odenwald, Krankenpflegerin Elif), 24 Der Mäuseturm (Nr. 9, Bingen, 20 Uhr, Jana).
 - **Umgebung detailreich** (Requisiten, Texturen, Licht, Nebel), aber immer **PS1-Auflösung** (niedrige Auflösung, Pixel-Look, Low-Poly).
 
 ## Folgen-Aufruf mitten in der Geschichte (Pflicht)
@@ -44,7 +44,7 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - **B:** „X oder Y? Die Mehrheit entscheidet“, Overlay „A: X · B: Y“.
 - **C:** „Würdest du …?“, Overlay „TEIL 2: … – FOLG, AUF DER FYP FINDEST DU IHN NICHT WIEDER“.
 
-Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C, Film 16 A, Film 17 B, Film 18 C, Film 19 A, Film 20 B, Film 21 C. Weiter mit A (Film 22).
+Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C, Film 16 A, Film 17 B, Film 18 C, Film 19 A, Film 20 B, Film 21 C, Film 22 A, Film 23 B, Film 24 C. Weiter mit A (Film 25).
 
 ## NEU ab Film 16: „Deutschlands dunkelste Orte“ (echte Orte, echte Legenden)
 **Ab sofort sind alle 3 Filme pro Tag echte Horror-Kurzfilme über reale Orte in Deutschland mit einer dort wirklich erzählten Sage, Legende oder Spukgeschichte.** Die 50 Drehbücher in `DREHBUECHER.md` sind pausiert (nächstes wäre Nr. 4) und nur noch Reserve.
@@ -63,7 +63,7 @@ Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B
 - **Serie:** Titelzeile „DEUTSCHLANDS DUNKELSTE ORTE · Nr. X“ im angepinnten Kommentar. Dort steht auch: „Welcher Ort aus deiner Gegend soll als Nächstes kommen?“
 
 ### Orte (der Reihe nach, erledigte abhaken)
-Erledigt: Nr. 1–6 (Filme 16–21). Als Nächstes: Nr. 7–9.
+Erledigt: Nr. 1–9 (Filme 16–24). Als Nächstes: Nr. 10–12.
 
 1. ✅ (Film 16) **Burg Frankenstein (Odenwald):** Alchemist Johann Konrad Dippel, der in der Burg Leichen zum Leben erwecken wollte. Ruine, Nebel, Gewitter. (Nachmittag)
 2. ✅ (Film 17) **Brocken (Harz):** Walpurgisnacht, Hexentanzplatz, Brockengespenst. Eine Wanderin wird oben vom Nebel eingeschlossen, und ihr eigener riesiger Schatten bewegt sich anders als sie. (Nachmittag)
@@ -75,9 +75,9 @@ Erledigt: Nr. 1–6 (Filme 16–21). Als Nächstes: Nr. 7–9.
 
 Danach:
 
-7. Loreley (Rhein)
-8. Das Wilde Heer / Wilde Jagd (Odenwald, Rodensteiner)
-9. Der Mäuseturm (Bingen am Rhein): Bischof Hatto und die Mäuse
+7. ✅ (Film 22) **Loreley (Rhein):** Die Frau auf dem Felsen kämmt ihr goldenes Haar und singt, die Schiffer fahren auf das Riff. Matrose Lukas (19) steht nachts allein am Steuer eines Frachtschiffs. Detail: ein goldener Kamm auf der Konsole. (Nachmittag)
+8. ✅ (Film 23) **Die Wilde Jagd (Odenwald, Rodensteiner):** Das Geisterheer zieht vor einem Krieg von Burg Schnellerts zur Burg Rodenstein. Elif bleibt nach der Nachtschicht auf der Waldstraße stehen, ein gesatteltes Pferd ohne Reiter wartet. Detail: eine Scheune an der Straße mit weit offenen Toren. (Nachmittag)
+9. ✅ (Film 24) **Der Mäuseturm (Bingen):** Bischof Hatto ließ die Armen in der Scheune verbrennen und floh vor den Mäusen in den Turm. Jana hat der alten Frau nicht aufgemacht, nachts sitzen Mäuse in Reihen am Ufer. Detail: eine glimmende Scheune am anderen Ufer. (20 Uhr)
 10. Mummelsee (Schwarzwald, Seegeister)
 11. Kyffhäuser (schlafender Kaiser im Berg)
 12. Der Schimmelreiter (Nordfriesland, Deich-Sage)
