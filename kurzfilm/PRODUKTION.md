@@ -87,7 +87,7 @@ Danach:
 **Block ab Film 31 (Wunsch 22.12.): 20 Filme, alle RICHTIG GRUSELIG** – kein Nachmittags-Wohlfühlton mehr; jeder Film baut Grauen auf (Stille, etwas steht zu nah, etwas ist falsch), letzter Schock wie bei Film 3 (20 Uhr). Weiter: kein Blut, kein Flackern, keine Hexen/Teufel/Dämonen.
 16. ✅ (Film 31) Der Untersberg (Berchtesgaden): Kaiser Karl schläft im Berg, die Zeit läuft dort anders. Lena folgt dem Untersberger Mandl in die Halle und kommt im Winter wieder heraus. Detail: unter den gerüsteten Schläfern sitzt einer in roter Wanderjacke.
 17. ✅ (Film 32) König Goldemar (Burg Hardenstein, Witten/Ruhrgebiet): Unsichtbarer Zwergenkönig, der auf der Burg wohnte, mitaß und Harfe spielte. Ein Küchenjunge streute Mehl, um seine Fußspuren zu sehen – danach war der Junge verschwunden (nur angedeutet).
-18. Der Bergmönch (Harz/Clausthal): Der Geist im Bergwerk mit dem Grubenlicht; wer flucht oder ihn verspottet, den holt der Berg.
+18. ✅ (Film 33) Der Bergmönch (Harz/Clausthal): Der Geist im Bergwerk mit dem Grubenlicht; wer flucht oder ihn verspottet, den holt der Berg.
 19. Frau Holle (Hoher Meißner, Nordhessen): Im Frau-Holle-Teich sollen die Seelen wohnen; wer in der Nacht am Teich ruft, dem antwortet etwas von unten. Sie belohnt die Fleißigen und straft die Faulen.
 20. Die Mittagsfrau (Spreewald/Lausitz): Um Punkt Mittag erscheint die weiße Frau auf dem Feld und stellt Fragen; wer nicht bis zum Glockenschlag redet, kommt nicht heim.
 21. Der Wassermann der Saale (Halle): „Die Saale will jedes Jahr ihr Opfer.“ Ein Mann mit nassem Rocksaum steht am Ufer.
