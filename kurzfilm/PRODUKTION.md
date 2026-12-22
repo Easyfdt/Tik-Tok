@@ -27,7 +27,7 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - Musik: Horror-Musik, laut genug, aber die Stimme muss immer darüber liegen (Sidechain, loudnorm −14 LUFS).
 - **Hauptfigur wechselt jedes Mal** (Mann, Frau, Kind, alter Mensch, Paar …), Namen nicht wiederholen.
 - Settings rotieren: Ruinen → Stadt → Höhle → Unterwasser → Backrooms → …
-- Bisher: 1 Die Regel, 2 Das Lächeln, 3 Etage 13, 4 Das Echo, 5 Das Wrack (Unterwasser), 6 Die letzte Bahn (Stadt), 7 Die Glocke (Ruine), 8 Der Stollen (Höhle, Mia/Jonas), 9 Verstecken (Backrooms, Kind Lina), 10 Der Stausee (Unterwasser, Taucherin Sara), 11 Das Schaufenster (Stadt, Walter 74), 12 Das letzte Foto (Burgruine, Paar Emma/David), 13 Die dritte Stimme (Drehbuch 1, Kinderzimmer, Lea), 14 Das falsche Stockwerk (Drehbuch 2, Altbau-Aufzug, Nora), 15 Der Nachbar (Drehbuch 3, 20 Uhr, Ben), 16 Burg Frankenstein (Dunkelste Orte Nr. 1, Odenwald, Streamer Tarek), 17 Das Brockengespenst (Nr. 2, Harz, Wanderin Hanna), 18 Die Weiße Frau (Nr. 3, Plassenburg Kulmbach, 20 Uhr, Nachtwächter Gerd), 19 Die Teufelsmauer (Nr. 4, Harz, Mila 16), 20 Die Externsteine (Nr. 5, Teutoburger Wald, Paul), 21 Der Rattenfänger (Nr. 6, Hameln, 20 Uhr, Mutter Sabine), 22 Die Loreley (Nr. 7, Rhein, Matrose Lukas 19), 23 Die Wilde Jagd (Nr. 8, Odenwald, Krankenpflegerin Elif), 24 Der Mäuseturm (Nr. 9, Bingen, 20 Uhr, Jana), 25 Der Mummelsee (Nr. 10, Schwarzwald, Student Felix 22), 26 Der Kyffhäuser (Nr. 11, Thüringen, Wanderer Tobias), 27 Der Schimmelreiter (Nr. 12, Nordfriesland, 20 Uhr, Merle 26), 28 Vineta (Nr. 13, Usedom/Koserow, Nils), 29 Burg Eltz (Nr. 14, Mosel/Elzbachtal, Wanderin Sophie), 30 Die Rosstrappe (Nr. 15, Harz/Thale, 20 Uhr, Fotograf Daniel).
+- Bisher: 1 Die Regel, 2 Das Lächeln, 3 Etage 13, 4 Das Echo, 5 Das Wrack (Unterwasser), 6 Die letzte Bahn (Stadt), 7 Die Glocke (Ruine), 8 Der Stollen (Höhle, Mia/Jonas), 9 Verstecken (Backrooms, Kind Lina), 10 Der Stausee (Unterwasser, Taucherin Sara), 11 Das Schaufenster (Stadt, Walter 74), 12 Das letzte Foto (Burgruine, Paar Emma/David), 13 Die dritte Stimme (Drehbuch 1, Kinderzimmer, Lea), 14 Das falsche Stockwerk (Drehbuch 2, Altbau-Aufzug, Nora), 15 Der Nachbar (Drehbuch 3, 20 Uhr, Ben), 16 Burg Frankenstein (Dunkelste Orte Nr. 1, Odenwald, Streamer Tarek), 17 Das Brockengespenst (Nr. 2, Harz, Wanderin Hanna), 18 Die Weiße Frau (Nr. 3, Plassenburg Kulmbach, 20 Uhr, Nachtwächter Gerd), 19 Die Teufelsmauer (Nr. 4, Harz, Mila 16), 20 Die Externsteine (Nr. 5, Teutoburger Wald, Paul), 21 Der Rattenfänger (Nr. 6, Hameln, 20 Uhr, Mutter Sabine), 22 Die Loreley (Nr. 7, Rhein, Matrose Lukas 19), 23 Die Wilde Jagd (Nr. 8, Odenwald, Krankenpflegerin Elif), 24 Der Mäuseturm (Nr. 9, Bingen, 20 Uhr, Jana), 25 Der Mummelsee (Nr. 10, Schwarzwald, Student Felix 22), 26 Der Kyffhäuser (Nr. 11, Thüringen, Wanderer Tobias), 27 Der Schimmelreiter (Nr. 12, Nordfriesland, 20 Uhr, Merle 26), 28 Vineta (Nr. 13, Usedom/Koserow, Nils), 29 Burg Eltz (Nr. 14, Mosel/Elzbachtal, Wanderin Sophie), 30 Die Rosstrappe (Nr. 15, Harz/Thale, 20 Uhr, Fotograf Daniel), 31 Der Untersberg (Nr. 16, Berchtesgaden, Wanderin Lena).
 - **Umgebung detailreich** (Requisiten, Texturen, Licht, Nebel), aber immer **PS1-Auflösung** (niedrige Auflösung, Pixel-Look, Low-Poly).
 
 ## Folgen-Aufruf mitten in der Geschichte (Pflicht)
@@ -44,7 +44,7 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - **B:** „X oder Y? Die Mehrheit entscheidet“, Overlay „A: X · B: Y“.
 - **C:** „Würdest du …?“, Overlay „TEIL 2: … – FOLG, AUF DER FYP FINDEST DU IHN NICHT WIEDER“.
 
-Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C, Film 16 A, Film 17 B, Film 18 C, Film 19 A, Film 20 B, Film 21 C, Film 22 A, Film 23 B, Film 24 C, Film 25 A, Film 26 B, Film 27 C, Film 28 A, Film 29 B, Film 30 C. Weiter mit A (Film 31).
+Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C, Film 16 A, Film 17 B, Film 18 C, Film 19 A, Film 20 B, Film 21 C, Film 22 A, Film 23 B, Film 24 C, Film 25 A, Film 26 B, Film 27 C, Film 28 A, Film 29 B, Film 30 C. Film 31 A. Weiter mit B (Film 32).
 
 ## NEU ab Film 16: „Deutschlands dunkelste Orte“ (echte Orte, echte Legenden)
 **Ab sofort sind alle 3 Filme pro Tag echte Horror-Kurzfilme über reale Orte in Deutschland mit einer dort wirklich erzählten Sage, Legende oder Spukgeschichte.** Die 50 Drehbücher in `DREHBUECHER.md` sind pausiert (nächstes wäre Nr. 4) und nur noch Reserve.
@@ -63,7 +63,7 @@ Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B
 - **Serie:** Titelzeile „DEUTSCHLANDS DUNKELSTE ORTE · Nr. X“ im angepinnten Kommentar. Dort steht auch: „Welcher Ort aus deiner Gegend soll als Nächstes kommen?“
 
 ### Orte (der Reihe nach, erledigte abhaken)
-Erledigt: Nr. 1–15 (Filme 16–30). Als Nächstes: Nr. 16 ff. (Nr. 16–22 eingetragen, für 10 Filme weitere ergänzen).
+Erledigt: Nr. 1–16 (Filme 16–31). Als Nächstes: Nr. 17–35 (Filme 32–50).
 
 1. ✅ (Film 16) **Burg Frankenstein (Odenwald):** Alchemist Johann Konrad Dippel, der in der Burg Leichen zum Leben erwecken wollte. Ruine, Nebel, Gewitter. (Nachmittag)
 2. ✅ (Film 17) **Brocken (Harz):** Walpurgisnacht, Hexentanzplatz, Brockengespenst. Eine Wanderin wird oben vom Nebel eingeschlossen, und ihr eigener riesiger Schatten bewegt sich anders als sie. (Nachmittag)
@@ -84,13 +84,27 @@ Danach:
 13. ✅ (Film 28) **Vineta (Usedom/Koserow):** Die reiche, hochmütige Stadt versank im Meer; alle hundert Jahre steigt sie für eine Stunde auf, wer ihr mit einer Münze etwas abkauft, erlöst sie. Nils hört nachts Glocken, die Stadt steigt auf, der tropfende Händler will einen Pfennig – Nils hat keine Münze. Detail: eine alte Münze glänzt im Sand direkt neben Nils’ Schuh.
 14. ✅ (Film 29) **Burg Eltz (Mosel/Elzbachtal):** Agnes zog gegen einen abgewiesenen Ritter selbst die Rüstung an und kehrte nicht zurück; nachts bewacht sie die Burg. Sophie verläuft sich im Nebel, auf der Brücke steht die kleine Gestalt mit geschlossenem Visier, hinter ihr klirrt es auch. Detail: im einzigen erleuchteten Fenster ein leerer Rüstungsständer neben einer vollen Rüstung.
 15. ✅ (Film 30) **Die Rosstrappe (Harz/Thale):** Brunhildes Pferd sprang über das Bodetal und drückte den Huf in den Fels, Bodo stürzte und bewacht als schwarzer Hund die Krone im Fluss. Daniel fotografiert nachts, sieht Krone und Hund – dann sitzt der Hund auf dem einzigen Weg zurück, und die Krone liegt neben seinen Füßen. Detail: eine reglose Reiterin auf dem Felsen gegenüber. (20 Uhr)
-16. Der Untersberg (Berchtesgaden): Kaiser Karl schläft im Berg, die Zeit läuft dort anders – wer hineingerät, kommt erst Jahre später wieder heraus. Untersberger Mandl mit Laterne.
-17. Der Blautopf (Blaubeuren): Die Schöne Lau, eine traurige Wasserfrau im blauen Quelltopf; der Topf soll bodenlos sein.
-18. Der Drachenfels (Siebengebirge): Der Drache in der Höhle, dem eine Jungfrau geopfert werden sollte.
-19. Der Watzmann (Berchtesgaden): Der grausame König Watzmann und seine Familie wurden zu Stein.
-20. Der Nibelungenschatz (Worms): Hagen versenkte das Gold im Rhein, niemand hat es je gefunden.
-21. Der Kobold Hinzelmann (Burg Hudemühlen, Lüneburger Heide): Ein unsichtbarer Hausgeist, der mit den Bewohnern sprach.
-22. Störtebeker (Hamburg/Grasbrook): Der kopflose Gang des Piraten an seinen Männern vorbei (nur angedeutet, kein Blut).
+**Block ab Film 31 (Wunsch 22.12.): 20 Filme, alle RICHTIG GRUSELIG** – kein Nachmittags-Wohlfühlton mehr; jeder Film baut Grauen auf (Stille, etwas steht zu nah, etwas ist falsch), letzter Schock wie bei Film 3 (20 Uhr). Weiter: kein Blut, kein Flackern, keine Hexen/Teufel/Dämonen.
+16. ✅ (Film 31) Der Untersberg (Berchtesgaden): Kaiser Karl schläft im Berg, die Zeit läuft dort anders. Lena folgt dem Untersberger Mandl in die Halle und kommt im Winter wieder heraus. Detail: unter den gerüsteten Schläfern sitzt einer in roter Wanderjacke.
+17. König Goldemar (Burg Hardenstein, Witten/Ruhrgebiet): Unsichtbarer Zwergenkönig, der auf der Burg wohnte, mitaß und Harfe spielte. Ein Küchenjunge streute Mehl, um seine Fußspuren zu sehen – danach war der Junge verschwunden (nur angedeutet).
+18. Der Bergmönch (Harz/Clausthal): Der Geist im Bergwerk mit dem Grubenlicht; wer flucht oder ihn verspottet, den holt der Berg.
+19. Frau Holle (Hoher Meißner, Nordhessen): Im Frau-Holle-Teich sollen die Seelen wohnen; wer in der Nacht am Teich ruft, dem antwortet etwas von unten. Sie belohnt die Fleißigen und straft die Faulen.
+20. Die Mittagsfrau (Spreewald/Lausitz): Um Punkt Mittag erscheint die weiße Frau auf dem Feld und stellt Fragen; wer nicht bis zum Glockenschlag redet, kommt nicht heim.
+21. Der Wassermann der Saale (Halle): „Die Saale will jedes Jahr ihr Opfer.“ Ein Mann mit nassem Rocksaum steht am Ufer.
+22. Der Kobold Hinzelmann (Burg Hudemühlen, Lüneburger Heide): Unsichtbarer Hausgeist, der mitredete, am Tisch einen eigenen Teller hatte – und nur einmal eine Kinderhand zeigte.
+23. Der Blautopf (Blaubeuren): Der bodenlose blaue Quelltopf; wer zu tief hinabsieht, den zieht es hinab (Schöne Lau, nur angedeutet).
+24. Die weiße Lilie von Kloster Lehnin (Brandenburg): Vor dem Tod eines Mönchs lag eine weiße Lilie auf seinem Platz im Chorgestühl.
+25. Der Klabautermann (Hamburg/Elbe): Der Schiffsgeist klopft im Rumpf; wenn man ihn sieht, ist das Schiff verloren.
+26. Der Nachtkrapp (Franken): Riesiger schwarzer Rabe, der nachts Kinder holt, die nicht schlafen.
+27. Der Tatzelwurm (Oberbayerische Alpen): Echsenwesen mit Katzenkopf in Felsspalten, Almbauern sahen es zischen.
+28. Die Irrlichter im Moor (Großes Moor bei Gifhorn): Lichter, die Wanderer vom Weg locken; es heißt, es sind die Seelen der Ertrunkenen.
+29. Die Weiße Frau (Berliner Schloss): Erscheint vor dem Tod eines Hohenzollern, in den langen Gängen.
+30. Der Watzmann (Berchtesgaden): König Watzmann und seine Familie zu Stein verflucht, die Kinder stehen als Gipfel neben ihm.
+31. Störtebeker (Hamburg/Grasbrook): Der kopflose Gang an seinen Männern vorbei (nur angedeutet, kein Blut).
+32. Der Arendsee (Altmark): Unter dem See liegt ein versunkenes Dorf, in stillen Nächten läuten die Glocken.
+33. Burg Stolpen (Sachsen): Gräfin Cosel, 49 Jahre gefangen im Turm, geht noch nachts auf der Burg um.
+34. Burg Wolfsegg (Oberpfalz): Die Weiße Frau von Wolfsegg, die als „spukreichste Burg Bayerns“ gilt.
+35. Rungholt (Nordfriesland): Die hochmütige Stadt ging in der Sturmflut unter; bei Ebbe hört man im Watt die Glocken.
 
 ## Weiterschicken (Pflicht ab Film 16, „Kaffeeküchen-Effekt“)
 Jeder Film soll nicht nur gelikt, sondern **per „Senden an“ weitergeschickt** werden. Dafür hat jeder Film diese drei Bausteine:
