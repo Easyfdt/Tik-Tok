@@ -105,7 +105,7 @@ Film (`SendUserFile`) + Cover (nur der Titel, ohne Uhrzeit), dazu:
 - Wo das versteckte Detail im Film ist
 
 ## Pipeline (siehe `werkzeug/`)
-1. Stimmen und SFX mit ElevenLabs generieren (Flow `Q1G9EDMFupvDAju5u1eq`). Erzähler `DoHz70qrC3ss60PDk9cg`, junger Mann `5rcNUqWNX3O3CWtoa74o`, junge Frau/Kind `yWJ7hVkexxVG70fCINyw`, Frau `19XBIXVDTRBpMrO8uObd`, alter Mann `4Xg9AicinH9mkjyX3jai`. Statt „whisper“ immer „quietly“ verwenden.
+1. Stimmen und SFX mit ElevenLabs generieren (Flow `Q1G9EDMFupvDAju5u1eq`). Erzähler ab Film 31: `18X2yBovneA0q06wd8E9` (Vincent Crowe, dunkel/ruhig). **`DoHz70qrC3ss60PDk9cg` nie mehr für Mystery Lost verwenden** – die Stimme gehört zu Mystery Minutes. Junger Mann `5rcNUqWNX3O3CWtoa74o`, junge Frau/Kind `yWJ7hVkexxVG70fCINyw`, Frau `19XBIXVDTRBpMrO8uObd`, alter Mann `4Xg9AicinH9mkjyX3jai`. Statt „whisper“ immer „quietly“ verwenden.
 2. `python3 werkzeug/prep_voice.py <status.json> --out kfN --sfxdir kurzfilm/assets/<name> --map sess=id,... --sfx sess=name,...`
 3. **Neues Baukasten-System (ab Film 13):** `build_X.js` = `cat X_top.js gen_mid.js X_audio.js gen_render.js` (alles in `werkzeug/teile`). `X_top.js` enthält TEMPO, CLIPS, CTA_ID, EARLY (zieht den Folgen-Aufruf nach vorn), Marken, Shots, TITLE, CTA. Seite = `X_head.html` + `X_body.js` + `echo_ovl.js` + `X_tail.js`. Shot-Namen müssen eindeutig sein (sonst Alias-Shot). Ältere Variante: Szene aus `werkzeug/teile` (Kopf + Körper + `echo_ovl.js` + Ende) zu `kurzfilm/<name>.html` zusammensetzen. Dann `build_<name>.js` nach dem Vorbild `build_stausee.js` schreiben.
 4. `node kurzfilm/build_<name>.js kfN --audio`, danach `--preview --at …` und die Kontaktbögen prüfen: Licht, Kamera nicht in Figuren oder Wänden.
