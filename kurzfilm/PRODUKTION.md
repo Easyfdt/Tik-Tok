@@ -63,7 +63,7 @@ Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B
 - **Serie:** Titelzeile „DEUTSCHLANDS DUNKELSTE ORTE · Nr. X“ im angepinnten Kommentar. Dort steht auch: „Welcher Ort aus deiner Gegend soll als Nächstes kommen?“
 
 ### Orte (der Reihe nach, erledigte abhaken)
-Erledigt: Nr. 1–15 (Filme 16–30). Als Nächstes: Nr. 16–18.
+Erledigt: Nr. 1–15 (Filme 16–30). Als Nächstes: Nr. 16 ff. (Nr. 16–22 eingetragen, für 10 Filme weitere ergänzen).
 
 1. ✅ (Film 16) **Burg Frankenstein (Odenwald):** Alchemist Johann Konrad Dippel, der in der Burg Leichen zum Leben erwecken wollte. Ruine, Nebel, Gewitter. (Nachmittag)
 2. ✅ (Film 17) **Brocken (Harz):** Walpurgisnacht, Hexentanzplatz, Brockengespenst. Eine Wanderin wird oben vom Nebel eingeschlossen, und ihr eigener riesiger Schatten bewegt sich anders als sie. (Nachmittag)
@@ -84,6 +84,13 @@ Danach:
 13. ✅ (Film 28) **Vineta (Usedom/Koserow):** Die reiche, hochmütige Stadt versank im Meer; alle hundert Jahre steigt sie für eine Stunde auf, wer ihr mit einer Münze etwas abkauft, erlöst sie. Nils hört nachts Glocken, die Stadt steigt auf, der tropfende Händler will einen Pfennig – Nils hat keine Münze. Detail: eine alte Münze glänzt im Sand direkt neben Nils’ Schuh.
 14. ✅ (Film 29) **Burg Eltz (Mosel/Elzbachtal):** Agnes zog gegen einen abgewiesenen Ritter selbst die Rüstung an und kehrte nicht zurück; nachts bewacht sie die Burg. Sophie verläuft sich im Nebel, auf der Brücke steht die kleine Gestalt mit geschlossenem Visier, hinter ihr klirrt es auch. Detail: im einzigen erleuchteten Fenster ein leerer Rüstungsständer neben einer vollen Rüstung.
 15. ✅ (Film 30) **Die Rosstrappe (Harz/Thale):** Brunhildes Pferd sprang über das Bodetal und drückte den Huf in den Fels, Bodo stürzte und bewacht als schwarzer Hund die Krone im Fluss. Daniel fotografiert nachts, sieht Krone und Hund – dann sitzt der Hund auf dem einzigen Weg zurück, und die Krone liegt neben seinen Füßen. Detail: eine reglose Reiterin auf dem Felsen gegenüber. (20 Uhr)
+16. Der Untersberg (Berchtesgaden): Kaiser Karl schläft im Berg, die Zeit läuft dort anders – wer hineingerät, kommt erst Jahre später wieder heraus. Untersberger Mandl mit Laterne.
+17. Der Blautopf (Blaubeuren): Die Schöne Lau, eine traurige Wasserfrau im blauen Quelltopf; der Topf soll bodenlos sein.
+18. Der Drachenfels (Siebengebirge): Der Drache in der Höhle, dem eine Jungfrau geopfert werden sollte.
+19. Der Watzmann (Berchtesgaden): Der grausame König Watzmann und seine Familie wurden zu Stein.
+20. Der Nibelungenschatz (Worms): Hagen versenkte das Gold im Rhein, niemand hat es je gefunden.
+21. Der Kobold Hinzelmann (Burg Hudemühlen, Lüneburger Heide): Ein unsichtbarer Hausgeist, der mit den Bewohnern sprach.
+22. Störtebeker (Hamburg/Grasbrook): Der kopflose Gang des Piraten an seinen Männern vorbei (nur angedeutet, kein Blut).
 
 ## Weiterschicken (Pflicht ab Film 16, „Kaffeeküchen-Effekt“)
 Jeder Film soll nicht nur gelikt, sondern **per „Senden an“ weitergeschickt** werden. Dafür hat jeder Film diese drei Bausteine:
@@ -100,7 +107,7 @@ Jeder Film soll nicht nur gelikt, sondern **per „Senden an“ weitergeschickt*
 ## Bericht an den Nutzer pro Film
 Film (`SendUserFile`) + Cover (nur der Titel, ohne Uhrzeit), dazu:
 
-- **Caption:** Hook-Satz / TITEL · Teil 1 / Frage 👇 / 📩 Schick das der Person, die … / `❤️ Liken · 💬 Kommentieren · ➕ Folgen` / Hashtags
+- **Caption (ab Film 31, ausführlicher):** Hook-Satz / TITEL · Teil 1 / 📜 *Die Sage:* 2–3 kurze Sätze, was man sich dort erzählt / 🎬 *Im Film:* 1–2 Sätze über die Hauptfigur, endet offen (nichts verraten) / Frage 👇 / 📩 Schick das … / `❤️ Liken · 💬 Kommentieren · ➕ Folgen` / Hashtags. Insgesamt kompakt, etwa 600–900 Zeichen.
 - **Angepinnter Kommentar** (CTA-Frage + Hinweis auf das versteckte Detail)
 - Wo das versteckte Detail im Film ist
 
