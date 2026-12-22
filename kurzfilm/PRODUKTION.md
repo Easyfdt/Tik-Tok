@@ -27,7 +27,7 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - Musik: Horror-Musik, laut genug, aber die Stimme muss immer darüber liegen (Sidechain, loudnorm −14 LUFS).
 - **Hauptfigur wechselt jedes Mal** (Mann, Frau, Kind, alter Mensch, Paar …), Namen nicht wiederholen.
 - Settings rotieren: Ruinen → Stadt → Höhle → Unterwasser → Backrooms → …
-- Bisher: 1 Die Regel, 2 Das Lächeln, 3 Etage 13, 4 Das Echo, 5 Das Wrack (Unterwasser), 6 Die letzte Bahn (Stadt), 7 Die Glocke (Ruine), 8 Der Stollen (Höhle, Mia/Jonas), 9 Verstecken (Backrooms, Kind Lina), 10 Der Stausee (Unterwasser, Taucherin Sara), 11 Das Schaufenster (Stadt, Walter 74), 12 Das letzte Foto (Burgruine, Paar Emma/David), 13 Die dritte Stimme (Drehbuch 1, Kinderzimmer, Lea), 14 Das falsche Stockwerk (Drehbuch 2, Altbau-Aufzug, Nora), 15 Der Nachbar (Drehbuch 3, 20 Uhr, Ben), 16 Burg Frankenstein (Dunkelste Orte Nr. 1, Odenwald, Streamer Tarek), 17 Das Brockengespenst (Nr. 2, Harz, Wanderin Hanna), 18 Die Weiße Frau (Nr. 3, Plassenburg Kulmbach, 20 Uhr, Nachtwächter Gerd), 19 Die Teufelsmauer (Nr. 4, Harz, Mila 16), 20 Die Externsteine (Nr. 5, Teutoburger Wald, Paul), 21 Der Rattenfänger (Nr. 6, Hameln, 20 Uhr, Mutter Sabine), 22 Die Loreley (Nr. 7, Rhein, Matrose Lukas 19), 23 Die Wilde Jagd (Nr. 8, Odenwald, Krankenpflegerin Elif), 24 Der Mäuseturm (Nr. 9, Bingen, 20 Uhr, Jana), 25 Der Mummelsee (Nr. 10, Schwarzwald, Student Felix 22), 26 Der Kyffhäuser (Nr. 11, Thüringen, Wanderer Tobias), 27 Der Schimmelreiter (Nr. 12, Nordfriesland, 20 Uhr, Merle 26).
+- Bisher: 1 Die Regel, 2 Das Lächeln, 3 Etage 13, 4 Das Echo, 5 Das Wrack (Unterwasser), 6 Die letzte Bahn (Stadt), 7 Die Glocke (Ruine), 8 Der Stollen (Höhle, Mia/Jonas), 9 Verstecken (Backrooms, Kind Lina), 10 Der Stausee (Unterwasser, Taucherin Sara), 11 Das Schaufenster (Stadt, Walter 74), 12 Das letzte Foto (Burgruine, Paar Emma/David), 13 Die dritte Stimme (Drehbuch 1, Kinderzimmer, Lea), 14 Das falsche Stockwerk (Drehbuch 2, Altbau-Aufzug, Nora), 15 Der Nachbar (Drehbuch 3, 20 Uhr, Ben), 16 Burg Frankenstein (Dunkelste Orte Nr. 1, Odenwald, Streamer Tarek), 17 Das Brockengespenst (Nr. 2, Harz, Wanderin Hanna), 18 Die Weiße Frau (Nr. 3, Plassenburg Kulmbach, 20 Uhr, Nachtwächter Gerd), 19 Die Teufelsmauer (Nr. 4, Harz, Mila 16), 20 Die Externsteine (Nr. 5, Teutoburger Wald, Paul), 21 Der Rattenfänger (Nr. 6, Hameln, 20 Uhr, Mutter Sabine), 22 Die Loreley (Nr. 7, Rhein, Matrose Lukas 19), 23 Die Wilde Jagd (Nr. 8, Odenwald, Krankenpflegerin Elif), 24 Der Mäuseturm (Nr. 9, Bingen, 20 Uhr, Jana), 25 Der Mummelsee (Nr. 10, Schwarzwald, Student Felix 22), 26 Der Kyffhäuser (Nr. 11, Thüringen, Wanderer Tobias), 27 Der Schimmelreiter (Nr. 12, Nordfriesland, 20 Uhr, Merle 26), 28 Vineta (Nr. 13, Usedom/Koserow, Nils), 29 Burg Eltz (Nr. 14, Mosel/Elzbachtal, Wanderin Sophie), 30 Die Rosstrappe (Nr. 15, Harz/Thale, 20 Uhr, Fotograf Daniel).
 - **Umgebung detailreich** (Requisiten, Texturen, Licht, Nebel), aber immer **PS1-Auflösung** (niedrige Auflösung, Pixel-Look, Low-Poly).
 
 ## Folgen-Aufruf mitten in der Geschichte (Pflicht)
@@ -44,7 +44,7 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - **B:** „X oder Y? Die Mehrheit entscheidet“, Overlay „A: X · B: Y“.
 - **C:** „Würdest du …?“, Overlay „TEIL 2: … – FOLG, AUF DER FYP FINDEST DU IHN NICHT WIEDER“.
 
-Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C, Film 16 A, Film 17 B, Film 18 C, Film 19 A, Film 20 B, Film 21 C, Film 22 A, Film 23 B, Film 24 C, Film 25 A, Film 26 B, Film 27 C. Weiter mit A (Film 28).
+Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C, Film 16 A, Film 17 B, Film 18 C, Film 19 A, Film 20 B, Film 21 C, Film 22 A, Film 23 B, Film 24 C, Film 25 A, Film 26 B, Film 27 C, Film 28 A, Film 29 B, Film 30 C. Weiter mit A (Film 31).
 
 ## NEU ab Film 16: „Deutschlands dunkelste Orte“ (echte Orte, echte Legenden)
 **Ab sofort sind alle 3 Filme pro Tag echte Horror-Kurzfilme über reale Orte in Deutschland mit einer dort wirklich erzählten Sage, Legende oder Spukgeschichte.** Die 50 Drehbücher in `DREHBUECHER.md` sind pausiert (nächstes wäre Nr. 4) und nur noch Reserve.
@@ -63,7 +63,7 @@ Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B
 - **Serie:** Titelzeile „DEUTSCHLANDS DUNKELSTE ORTE · Nr. X“ im angepinnten Kommentar. Dort steht auch: „Welcher Ort aus deiner Gegend soll als Nächstes kommen?“
 
 ### Orte (der Reihe nach, erledigte abhaken)
-Erledigt: Nr. 1–12 (Filme 16–27). Als Nächstes: Nr. 13–15.
+Erledigt: Nr. 1–15 (Filme 16–30). Als Nächstes: Nr. 16–18.
 
 1. ✅ (Film 16) **Burg Frankenstein (Odenwald):** Alchemist Johann Konrad Dippel, der in der Burg Leichen zum Leben erwecken wollte. Ruine, Nebel, Gewitter. (Nachmittag)
 2. ✅ (Film 17) **Brocken (Harz):** Walpurgisnacht, Hexentanzplatz, Brockengespenst. Eine Wanderin wird oben vom Nebel eingeschlossen, und ihr eigener riesiger Schatten bewegt sich anders als sie. (Nachmittag)
@@ -81,9 +81,9 @@ Danach:
 10. ✅ (Film 25) **Der Mummelsee (Schwarzwald):** Wer den See vermessen will, den holt der Seekönig – die Stimme vom Grund: „Wollt ihr mich messen, so will ich euch fressen.“ Felix lässt nachts ein Seil hinab, ein Mädchen aus dem See kommt über den Steg. Detail: ein altes, abgerissenes Knotenseil am Endpfosten des Stegs.
 11. ✅ (Film 26) **Der Kyffhäuser (Thüringen):** Barbarossa schläft im Berg, sein roter Bart wächst um den steinernen Tisch; der Zwerg prüft, ob die Raben noch fliegen. Tobias folgt dem Zwerg in die Halle, der Kaiser fragt ihn nach den Raben – der Bart fehlt nur noch ein Stück. Detail: ein einzelner Rabe sitzt reglos auf der Brüstung des Denkmals, während es heißt „kein einziger Rabe“.
 12. ✅ (Film 27) **Der Schimmelreiter (Nordfriesland):** Hauke Haien stürzte sich mit dem Schimmel in den Deichbruch; wer ihn reiten sieht, weiß, dass etwas bricht. Merle sieht ihn über dem Haus halten und auf die undichte Stelle zeigen – Opas Stiefel sind weg. Detail: ein bleiches Pferdeskelett auf der Hallig im Watt. (20 Uhr)
-13. Vineta (Usedom, versunkene Stadt, Glocken unter dem Meer)
-14. Burg Eltz (Ritter-Geister)
-15. Rosstrappe (Thale): Prinzessin Brunhilde und der Riese Bodo (ohne Hexentanzplatz)
+13. ✅ (Film 28) **Vineta (Usedom/Koserow):** Die reiche, hochmütige Stadt versank im Meer; alle hundert Jahre steigt sie für eine Stunde auf, wer ihr mit einer Münze etwas abkauft, erlöst sie. Nils hört nachts Glocken, die Stadt steigt auf, der tropfende Händler will einen Pfennig – Nils hat keine Münze. Detail: eine alte Münze glänzt im Sand direkt neben Nils’ Schuh.
+14. ✅ (Film 29) **Burg Eltz (Mosel/Elzbachtal):** Agnes zog gegen einen abgewiesenen Ritter selbst die Rüstung an und kehrte nicht zurück; nachts bewacht sie die Burg. Sophie verläuft sich im Nebel, auf der Brücke steht die kleine Gestalt mit geschlossenem Visier, hinter ihr klirrt es auch. Detail: im einzigen erleuchteten Fenster ein leerer Rüstungsständer neben einer vollen Rüstung.
+15. ✅ (Film 30) **Die Rosstrappe (Harz/Thale):** Brunhildes Pferd sprang über das Bodetal und drückte den Huf in den Fels, Bodo stürzte und bewacht als schwarzer Hund die Krone im Fluss. Daniel fotografiert nachts, sieht Krone und Hund – dann sitzt der Hund auf dem einzigen Weg zurück, und die Krone liegt neben seinen Füßen. Detail: eine reglose Reiterin auf dem Felsen gegenüber. (20 Uhr)
 
 ## Weiterschicken (Pflicht ab Film 16, „Kaffeeküchen-Effekt“)
 Jeder Film soll nicht nur gelikt, sondern **per „Senden an“ weitergeschickt** werden. Dafür hat jeder Film diese drei Bausteine:
