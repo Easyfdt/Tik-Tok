@@ -44,7 +44,7 @@ Täglich 3 neue Kurzfilme. Jeder Film ist ein eigenständiger Horror-Kurzfilm, T
 - **B:** „X oder Y? Die Mehrheit entscheidet“, Overlay „A: X · B: Y“.
 - **C:** „Würdest du …?“, Overlay „TEIL 2: … – FOLG, AUF DER FYP FINDEST DU IHN NICHT WIEDER“.
 
-Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C, Film 16 A, Film 17 B, Film 18 C, Film 19 A, Film 20 B, Film 21 C, Film 22 A, Film 23 B, Film 24 C, Film 25 A, Film 26 B, Film 27 C, Film 28 A, Film 29 B, Film 30 C. Film 31 A, Film 32 B, Film 33 C, Film 34 A, Film 35 B. Weiter mit C (Film 36).
+Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B, Film 15 C, Film 16 A, Film 17 B, Film 18 C, Film 19 A, Film 20 B, Film 21 C, Film 22 A, Film 23 B, Film 24 C, Film 25 A, Film 26 B, Film 27 C, Film 28 A, Film 29 B, Film 30 C. Film 31 A, Film 32 B, Film 33 C, Film 34 A, Film 35 B. Film 36 C. Weiter mit A (Film 37).
 
 ## NEU ab Film 16: „Deutschlands dunkelste Orte“ (echte Orte, echte Legenden)
 **Ab sofort sind alle 3 Filme pro Tag echte Horror-Kurzfilme über reale Orte in Deutschland mit einer dort wirklich erzählten Sage, Legende oder Spukgeschichte.** Die 50 Drehbücher in `DREHBUECHER.md` sind pausiert (nächstes wäre Nr. 4) und nur noch Reserve.
@@ -63,7 +63,7 @@ Film 8 nutzte C, Film 9 B, Film 10 A, Film 11 B, Film 12 C, Film 13 A, Film 14 B
 - **Serie:** Titelzeile „DEUTSCHLANDS DUNKELSTE ORTE · Nr. X“ im angepinnten Kommentar. Dort steht auch: „Welcher Ort aus deiner Gegend soll als Nächstes kommen?“
 
 ### Orte (der Reihe nach, erledigte abhaken)
-Erledigt: Nr. 1–20 (Filme 16–35). Als Nächstes: Nr. 21–35 (Filme 36–50).
+Erledigt: Nr. 1–21 (Filme 16–36). Als Nächstes: Nr. 22–35 (Filme 37–50).
 
 1. ✅ (Film 16) **Burg Frankenstein (Odenwald):** Alchemist Johann Konrad Dippel, der in der Burg Leichen zum Leben erwecken wollte. Ruine, Nebel, Gewitter. (Nachmittag)
 2. ✅ (Film 17) **Brocken (Harz):** Walpurgisnacht, Hexentanzplatz, Brockengespenst. Eine Wanderin wird oben vom Nebel eingeschlossen, und ihr eigener riesiger Schatten bewegt sich anders als sie. (Nachmittag)
@@ -90,7 +90,7 @@ Danach:
 18. ✅ (Film 33) Der Bergmönch (Harz/Clausthal): Der Geist im Bergwerk mit dem Grubenlicht; wer flucht oder ihn verspottet, den holt der Berg.
 19. ✅ (Film 34) Frau Holle (Hoher Meißner, Nordhessen): Im Frau-Holle-Teich sollen die Seelen wohnen; wer in der Nacht am Teich ruft, dem antwortet etwas von unten. Sie belohnt die Fleißigen und straft die Faulen.
 20. ✅ (Film 35) Die Mittagsfrau (Spreewald/Lausitz): Um Punkt Mittag erscheint die weiße Frau auf dem Feld und stellt Fragen; wer nicht bis zum Glockenschlag redet, kommt nicht heim.
-21. Der Wassermann der Saale (Halle): „Die Saale will jedes Jahr ihr Opfer.“ Ein Mann mit nassem Rocksaum steht am Ufer.
+21. ✅ (Film 36) Der Wassermann der Saale (Halle): „Die Saale will jedes Jahr ihr Opfer.“ Ein Mann mit nassem Rocksaum steht am Ufer.
 22. Der Kobold Hinzelmann (Burg Hudemühlen, Lüneburger Heide): Unsichtbarer Hausgeist, der mitredete, am Tisch einen eigenen Teller hatte – und nur einmal eine Kinderhand zeigte.
 23. Der Blautopf (Blaubeuren): Der bodenlose blaue Quelltopf; wer zu tief hinabsieht, den zieht es hinab (Schöne Lau, nur angedeutet).
 24. Die weiße Lilie von Kloster Lehnin (Brandenburg): Vor dem Tod eines Mönchs lag eine weiße Lilie auf seinem Platz im Chorgestühl.
