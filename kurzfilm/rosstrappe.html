@@ -25,7 +25,7 @@ const out = document.createElement('canvas'); out.width = W; out.height = H; doc
 const ctx = out.getContext('2d');
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x8d939a, 0.04); scene.background = new THREE.Color(0x8d939a);
-const cam = new THREE.PerspectiveCamera(50, LW / LH, 0.03, 300);
+const cam = new THREE.PerspectiveCamera(50, LW / LH, 0.12, 300);
 
 // ---------- Texturen ----------
 function canvasTex(c, rep) {
@@ -175,12 +175,12 @@ const RIV = -60, EDGE = -4, FAR = -44;
 { const RM = M(RW(TX.rock, 12, 6), 0x9a948a), GM = M(RW(TX.ground, 30, 12), 0x8a8a78);
   box(240, 60, 70, RM, 0, -30, EDGE + 35); const top = new THREE.Mesh(new THREE.PlaneGeometry(240, 70), GM); top.rotation.x = -Math.PI / 2; top.position.set(0, 0.005, EDGE + 35); scene.add(top);
   box(240, 64, 160, RM, 0, -32 + 4, FAR - 80); const t2 = new THREE.Mesh(new THREE.PlaneGeometry(240, 160), GM); t2.rotation.x = -Math.PI / 2; t2.position.set(0, 4.005, FAR - 80); scene.add(t2);
-  box(240, 2, 60, M(RW(TX.rock, 20, 6), 0x6a645a), 0, RIV - 1, (EDGE + FAR) / 2);
+  box(240, 2, 60, M(RW(TX.rock, 20, 6), 0x6a645a), 0, RIV - 1.7, (EDGE + FAR) / 2);
   for (let i = 0; i < 70; i++) { const s = 1.5 + rnd() * 4; const r = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), RM); const side = i % 2; r.position.set(-60 + rnd() * 120, RIV + rnd() * 50, side ? EDGE - s * 0.5 : FAR + s * 0.5); scene.add(r); }
   for (let i = 0; i < 24; i++) { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6 + rnd() * 1.2, 0), RM); r.position.set(-30 + rnd() * 60, RIV + 0.2, -16 - rnd() * 4 + (i % 2 ? -10 : 0)); scene.add(r); }
   // Felsnase der Rosstrappe mit Geländer
   for (let x = -6; x <= 6; x += 1.5) box(0.08, 1.0, 0.08, M(null, 0x4a4038), x, 0.5, EDGE + 0.4); box(12.2, 0.06, 0.06, M(null, 0x4a4038), 0, 0.95, EDGE + 0.4); box(12.2, 0.05, 0.05, M(null, 0x4a4038), 0, 0.5, EDGE + 0.4);
-  const tr = []; for (let i = 0; i < 700; i++) { const x = (rnd() - 0.5) * 200, z = EDGE + 8 + rnd() * 60; if (Math.abs(x) < 2.5) continue; tr.push([x, 0, z, 0.8 + rnd() * 0.6]); }
+  const tr = []; for (let i = 0; i < 700; i++) { const x = (rnd() - 0.5) * 200, z = EDGE + 8 + rnd() * 60; const sz = 0.8 + rnd() * 0.6; if (Math.abs(x) < 2.5 || Math.hypot(x - 6, z - EDGE - 12) < 6 || Math.hypot(x - 26, z - EDGE - 6) < 8 || (Math.abs(x - 3) < 4 && z < EDGE + 24)) continue; tr.push([x, 0, z, sz]); }
   for (let i = 0; i < 500; i++) { const x = (rnd() - 0.5) * 200, z = FAR - 4 - rnd() * 120; if (Math.abs(x + 6) < 6 && z > FAR - 10) continue; tr.push([x, 4, z, 0.8 + rnd() * 0.7]); }
   const CI = new THREE.InstancedMesh(new THREE.ConeGeometry(2, 6, 6), M(RW(TX.leaf, 2, 2), 0x3a4a38), tr.length); const m = new THREE.Matrix4(), q = new THREE.Quaternion();
   tr.forEach(([x, y, z, s], i) => { m.compose(V(x, y + 3.5 * s, z), q, V(s, s, s)); CI.setMatrixAt(i, m); }); scene.add(CI);
@@ -201,7 +201,7 @@ function crown(s) { const g = new THREE.Group(); scene.add(g); const GM = new TH
   return g; }
 const CROWN = crown(2.2), CRL = new THREE.PointLight(0xffc040, 1.4, 10, 1.2); scene.add(CRL);
 const GLOW = new THREE.Mesh(new THREE.CircleGeometry(1.6, 12), new THREE.MeshBasicMaterial({ color: 0xffb030, transparent: true, opacity: 0.45, depthWrite: false })); GLOW.rotation.x = -Math.PI / 2; scene.add(GLOW);
-const SKYG = new THREE.Mesh(new THREE.PlaneGeometry(70, 26), new THREE.MeshBasicMaterial({ color: 0x5a6a8a, transparent: true, opacity: 0.55, depthWrite: false })); SKYG.position.set(-6, 12, FAR - 30); scene.add(SKYG);
+const SKYG = new THREE.Mesh(new THREE.PlaneGeometry(120, 60), (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 128; const x = c.getContext('2d'), d = x.createRadialGradient(64, 64, 8, 64, 64, 64); d.addColorStop(0, 'rgba(255,255,255,1)'); d.addColorStop(0.5, 'rgba(255,255,255,.75)'); d.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = d; x.fillRect(0, 0, 128, 128); return new THREE.MeshBasicMaterial({ color: 0x5a6a8a, map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }); })()); SKYG.position.set(-6, 12, FAR - 30); scene.add(SKYG);
 const CROWN2 = crown(1); // auf dem Felsen neben Daniel
 // Hund
 function dog() { const g = new THREE.Group(); scene.add(g); g.rotation.order = 'YXZ'; const DM = M(null, 0x24242a);
@@ -305,7 +305,7 @@ const SHOT = {
   },
   bodo_faellt(u, D) {         // Bodo stürzte in die Tiefe.
     reset(); legend(); resetP(BODO); const k = ease(clamp(u / D, 0, 1)); BODO.root.position.set(-2, -k * 40, EDGE - 4 - k * 6); BODO.root.rotation.set(1.2 * k, Math.PI, 0.3 * k); BODO.L.sh.rotation.x = BODO.R.sh.rotation.x = -2.6;
-    const bp = W2(BODO.chest, 0, 0, 0); look(V(12, bp.y + 8, EDGE + 8), bp, 54);
+    const bp = W2(BODO.chest, 0, 0, 0); look(V(9, bp.y + 7, EDGE - 19), bp, 54);
   },
   krone_faellt(u, D) {        // Und Brunhildes Krone fiel in den Fluss.
     reset(); legend(); CROWN.visible = true; const k = clamp(u / D, 0, 1); CROWN.position.set(2.2, lerp(RIV + 8, RIV + 0.2, k * k), -23.6); CROWN.rotation.set(TT * 3, TT * 2, 0); look(V(5, RIV + 3, -18), V(2.2, RIV + 2.5, -23.6), 46);
