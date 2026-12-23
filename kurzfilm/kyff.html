@@ -211,11 +211,11 @@ const HX = 400, HZ0 = -14;
   box(1.0, 0.5, 0.7, CM, HX, 0.25, HZ0 - 1.25); box(1.0, 1.4, 0.2, CM, HX, 0.7, HZ0 - 1.6); }
 const TOPY = 0.98;
 // Bart: Instanzen entlang einer Bahn
-const BN = 640; const BEARD = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.025, 0.06), M(null, 0xb04a20), BN); BEARD.frustumCulled = false; scene.add(BEARD);
+const BN = 640; const BEARD = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.025, 0.06), M(null, 0xb04a20), BN); BEARD.frustumCulled = false; BEARD.userData.lay = 'stroh'; scene.add(BEARD);
 const BPATH = []; { const pts = []; pts.push(V(HX, TOPY + 0.03, HZ0 - 0.55)); for (let k = 0; k < 3; k++) { const ins = 0.08 + k * 0.1, hx = 1.3 - ins, hz = 0.8 - ins; pts.push(V(HX - hx, TOPY + 0.03, HZ0 - hz), V(HX - hx, TOPY + 0.03, HZ0 + hz), V(HX + hx, TOPY + 0.03, HZ0 + hz), V(HX + hx, TOPY + 0.03, HZ0 - hz), V(HX - hx + 0.1, TOPY + 0.03, HZ0 - hz)); }
   for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], L2 = a.distanceTo(b); const nn = Math.ceil(L2 / 0.045); for (let j = 0; j < nn; j++) BPATH.push(a.clone().lerp(b, j / nn)); } }
 const _bm = new THREE.Matrix4();
-function beard(frac) { const nVis = Math.min(BN, Math.floor(BPATH.length * frac)); for (let i = 0; i < BN; i++) { if (i < nVis) _bm.makeTranslation(BPATH[i].x, BPATH[i].y + Math.sin(i * 1.7) * 0.006, BPATH[i].z); else _bm.makeScale(0, 0, 0); BEARD.setMatrixAt(i, _bm); } BEARD.instanceMatrix.needsUpdate = true; }
+function beard(frac) { const nVis = Math.min(BN, Math.floor(BPATH.length * frac)); for (let i = 0; i < BN; i++) { if (i < nVis) _bm.makeTranslation(BPATH[i].x, BPATH[i].y + Math.sin(i * 0.23) * 0.004, BPATH[i].z); else _bm.makeScale(0, 0, 0); BEARD.setMatrixAt(i, _bm); } BEARD.instanceMatrix.needsUpdate = true; }
 
 // ================= Figuren =================
 const TF = { calm: faceTex({ skin: '#dcb498', hair: '#5a4030', lid: 0.15 }), worry: faceTex({ skin: '#dcb498', hair: '#5a4030', fear: 0.45 }), fear: faceTex({ skin: '#dcb498', hair: '#5a4030', fear: 0.95 }), stare: faceTex({ skin: '#dcb498', hair: '#5a4030', lid: 0.0, fear: 0.25 }) };
