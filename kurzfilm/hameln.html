@@ -464,6 +464,7 @@ function drawCaps(t) {   // TikTok-Untertitel: max. 4 Wörter, aktuelles Wort fa
   const s = TL.subs.find(x => t >= x[0] && t < x[1]); if (!s) return;
   const [t0, , ws, isMia] = s;
   ctx.save(); ctx.font = '700 66px "DejaVu Sans", sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
+  const lang = Math.max(...ws.map(w => ctx.measureText(w[0].toUpperCase()).width)); if (lang > W * 0.86) ctx.font = `700 ${Math.floor(66 * W * 0.86 / lang)}px "DejaVu Sans", sans-serif`; // sehr lange Wörter passend machen
   const items = ws.map(w => { const tx = w[0].toUpperCase(); return { tx, ts: w[1], wd: ctx.measureText(tx).width }; });
   const sp = 20, maxW = W * 0.86, lines = [[]]; let lw = 0;
   for (const it of items) { const ln = lines[lines.length - 1]; if (ln.length && lw + sp + it.wd > maxW) { lines.push([it]); lw = it.wd; } else { lw += (ln.length ? sp : 0) + it.wd; ln.push(it); } }
