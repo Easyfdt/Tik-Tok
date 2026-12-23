@@ -133,3 +133,9 @@ Film (`SendUserFile`) + Cover (nur der Titel, ohne Uhrzeit), dazu:
 5. `--workers 4` rendern, `chk3.py`, mit ffmpeg auf crf 23 komprimieren.
 6. Cover: `clean.js` + `compose.py`.
 7. Commit auf `claude/tiktok-automation-yjt6i0`.
+
+## HD-Fassung der Kurzfilme (kurzfilm/hd)
+- `hd.js` legt sich zur Laufzeit über die Original-Szenen: Relief/Schmutz/Moos/Nässe auf allen Materialien, echte Schatten, Umgebungsverdeckung, Bodennebel, Lichtstrahlen, Farblook und automatische Umgebungsdetails (Gras, Farn, Laub, Steine, Efeu, Schutt, Spinnweben). Die Originalseiten bleiben unverändert, Figuren bleiben im PS1-Look.
+- `filme.js`: Zuordnung Film → Seite und Einstellungen je Film.
+- `render_hd.js NN --sheet 7` = Vorschau, `--workers 4` = ganzer Film. Ton wird unverändert aus dem Originalfilm kopiert.
+- Umgebungsvariablen: `HDWORK` (Arbeitsordner), `HDSRC` (Ordner mit Originalfilmen und Timelines).
