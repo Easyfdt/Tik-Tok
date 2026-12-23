@@ -139,3 +139,11 @@ Film (`SendUserFile`) + Cover (nur der Titel, ohne Uhrzeit), dazu:
 - `filme.js`: Zuordnung Film → Seite und Einstellungen je Film.
 - `render_hd.js NN --sheet 7` = Vorschau, `--workers 4` = ganzer Film. Ton wird unverändert aus dem Originalfilm kopiert.
 - Umgebungsvariablen: `HDWORK` (Arbeitsordner), `HDSRC` (Ordner mit Originalfilmen und Timelines).
+
+### HD-Look Stufe 2 und 3 (Requisiten, Fototexturen, Spiegelungen)
+
+- Requisiten je Film (Fässer, Kisten, Ketten, kahle Bäume …): Tabelle `SET` in `hd/filme.js`; `trees: 0` hält Bäume aus Szenen mit bewegten Figuren heraus.
+- Fototexturen: `hd/foto_c.jpg` (Farbe als Verhältnis) und `hd/foto_n.jpg` (Relief) enthalten 21 Materialebenen mit je 512 Pixeln, gebaut mit `hd/foto_backen.py`. Quelle: OpenGameArt, „50 free textures“ 3, 4 und 5, Lizenz CC0.
+- Zuordnung über die Texturnamen der Filmseiten (`NAME2` in `hd/hd.js`). Vergrößert wird ohne Weichzeichnen, damit der PS1-Look bleibt.
+- Feuchte Böden spiegeln im Bildraum (`ssr`, je Film einstellbar; 0 = aus).
+- Backstein ist bewusst entsättigt, damit er nicht an Blut erinnert.
