@@ -283,7 +283,7 @@ for (let r = 0; r < 4; r++) { box(0.86, 0.03, 0.3, M(null, 0x4a3a2e), AX + 2.4, 
 box(0.45, 0.05, 0.45, M(null, 0x2a221c), AX - 0.1, 0.48, -1.2); box(0.45, 0.6, 0.05, M(null, 0x2a221c), AX - 0.1, 0.8, -0.98);
 { const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.09, 8), M(null, 0xc8c0b0)); mug.position.set(AX - 0.45, 0.83, -1.7); scene.add(mug); }
 box(0.5, 0.02, 0.2, M(null, 0x8a8478), AX - 0.35, 0.79, -1.95); box(0.16, 0.01, 0.08, M(null, 0x101010), AX + 0.35, 0.79, -1.6);
-for (const x of [-1.85, -0.15]) box(0.35, 1.6, 0.04, M(null, 0x5a2222), AX + x, 1.6, -2.44);
+for (const x of [-1.85, -0.15]) box(0.35, 1.6, 0.04, M(null, 0x46484a), AX + x, 1.6, -2.44).userData.lay = 'stoff';
 box(1.2, 0.5, 0.1, M(null, 0xb8b4a8), AX - 1.0, 0.45, -2.42);
 { const ph = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), M(photoT)); ph.position.set(AX + 0.6, 1.8, -2.48); scene.add(ph); }
 { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.09, 0.22, 8), M(null, 0x8a4a30)); pot.position.set(AX - 2.5, 0.11, -2.1); scene.add(pot); for (let i = 0; i < 6; i++) { const l = new THREE.Mesh(new THREE.IcosahedronGeometry(0.14, 0), M(null, 0x2a4a2a)); l.position.set(AX - 2.5 + (rnd() - 0.5) * 0.25, 0.35 + rnd() * 0.4, -2.1 + (rnd() - 0.5) * 0.25); scene.add(l); } }

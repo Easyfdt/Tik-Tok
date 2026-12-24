@@ -317,6 +317,7 @@ bedG.add(bedMia.root); bedMia.root.position.set(0, 0.66, 0.9); bedMia.root.rotat
 const BLANKET = box(1.3, 0.14, 1.4, MAT.blanket, 0, 0.82, 0.22, bedG);
 const lampL = new THREE.PointLight(0xffc890, 1.6, 4, 1.4); lampL.position.set(1.72, 1.0, 4.1); BR.add(lampL);
 const moon = new THREE.PointLight(0x7a9ad8, 2.2, 6, 1.2); moon.position.set(1.6, 1.6, 2.6); BR.add(moon);
+BR.traverse(o => { if (o.material === MAT.bwall) o.userData.lay = 'putz'; else if (o.material === MAT.sheet) o.userData.lay = 'stoff'; });
 
 // ================= Licht =================
 const hemi = new THREE.HemisphereLight(0xfff0c0, 0x4a3a1a, 0.9); scene.add(hemi);
