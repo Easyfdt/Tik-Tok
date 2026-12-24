@@ -19,6 +19,7 @@ const PS2 = await ladePS2(THREE);`);
   for (const [a, b] of EIGEN[page] || []) must(a, b);
   return h; };
 const EIGEN = {
+  'teufelsmauer.html': [['0, 0, 0.55, CLAW); }', '0, 0, 0.55, CLAW); PS2.kralle(CLAW); }'], ['s * 0.05, -0.2, 0, HAHN); }', 's * 0.05, -0.2, 0, HAHN); PS2.hahn(HAHN, neck); }']],
   'glocke.html': [['GROUND.receiveShadow = true; scene.add(GROUND);', 'GROUND.position.y = -0.015; GROUND.receiveShadow = true; scene.add(GROUND);']],
   'bahn.html': [['hoodUp: i % 5 === 2 });', 'hoodUp: i % 5 === 2 && i % 3 !== 1 });']],
   'hameln.html': [['r.userData = { a: rnd() * 6, d: rnd() }; RATS.add(r); }', 'r.userData = { a: rnd() * 6, d: rnd() }; { const K = new THREE.Group(); PS2.nager(K, M(null, 0x3a302a)); K.rotation.y = Math.PI / 2; r.children.forEach(c => c.visible = false); r.add(K); } RATS.add(r); }']],
