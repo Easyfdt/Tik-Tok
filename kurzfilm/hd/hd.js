@@ -111,7 +111,7 @@ export function installHD({ THREE, renderer, scene, cam, SHOT, TL, W, H, cfg = {
   const glow = m => m.isMeshBasicMaterial || (m.emissive && m.emissive.r + m.emissive.g + m.emissive.b > 0.6);
   for (const o of meshes) { const e = (track.get(o).first || o.matrixWorld.elements); const w = e => ((e % 40) + 40) % 40; off(o.geometry, w(e[12]), w(e[13]), w(e[14]), strength(o) + 2 * woodAxis(o) + 8 * layerOf(o));
     for (const m of [].concat(o.material)) { if (m.isMeshLambertMaterial) patch(m); if (m.map) fixTex(m.map); if (m.isMeshLambertMaterial && !m.transparent) { o.castShadow = true; } if (m.isMeshLambertMaterial) o.receiveShadow = true; } }
-  if (C.foto !== 0) for (const o of personMesh) { if (!o.isMesh || Array.isArray(o.material) || !o.material.isMeshLambertMaterial || !o.material.map || o.material.transparent || isText(o.material) || /Sphere|Icosa|Plane|Circle/.test(o.geometry.type)) continue; const c = avgColor(o); if (c[0] > 0.6 && c[0] > c[1] * 1.12 && c[1] > c[2] * 1.05) continue; off(o.geometry, 0.3, 0.1, 0.2, 0.42 + 8 * LAY.stoff); patch(o.material); }
+  if (C.foto !== 0) for (const o of personMesh) { if (!o.isMesh || o.userData.ps2 || Array.isArray(o.material) || !o.material.isMeshLambertMaterial || !o.material.map || o.material.transparent || isText(o.material) || /Sphere|Icosa|Plane|Circle/.test(o.geometry.type)) continue; const c = avgColor(o); if (c[0] > 0.6 && c[0] > c[1] * 1.12 && c[1] > c[2] * 1.05) continue; off(o.geometry, 0.3, 0.1, 0.2, 0.42 + 8 * LAY.stoff); patch(o.material); }
   for (const o of personMesh) if (o.isMesh) { if (!C.keepShadow) o.castShadow = true; o.receiveShadow = true; }
   for (const g of C.noCast) g.traverse(o => { o.castShadow = false; });
   // ---------- Schatten ----------
