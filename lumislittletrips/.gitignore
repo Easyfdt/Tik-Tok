@@ -3,3 +3,6 @@ serien/
 *.mp4
 geo/out*/
 geo/*_f/
+geo/mf_*/
+geo/gf_*/
+geo/t_*/
