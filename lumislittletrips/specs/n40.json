@@ -1,0 +1,12 @@
+{"scenes":[[1,"alle"],[10,"bleib"],[2,"ich"],[3,"bunte"],[4,"eine"],[8,"türme"],[3,"so"],[1,"aber"],[5,"dabei"],[4,"nur"],[2,"stell"],[7,"jetzt"],[6,"eine"],[9,"und"],[10,"schick"]],
+ "cta_img":10,"end_title":false,"cta_sticker":false,"no_cta":true,"max_shot":3.2,
+ "clips":[{"file":"../geo/globe_gent.mp4","from":"so","dur":3.8,"src":4.0},{"file":"../geo/map_gent.mp4","from":"dort","dur":4.5,"src":6.0}],
+ "cards":[{"file":"cards/tip1.png","from":"patershol","to":"burg","pad":0.4,"y":560},{"file":"cards/tip2.png","from":"sankt-michaels-brücke","to":"foto","pad":0.3,"y":560},{"file":"cards/tip3.png","from":"graffiti-gasse","to":"kostenlos","pad":0.3,"y":560}],
+ "graphics":[
+  {"type":"hook","kicker":"LUMIS REISE-TIPP","text":"Alle fahren nach Brügge…\\Nund verpassen DAS!","from":"alle","to":"entfernt","pad":0.2},
+  {"type":"pill","text":"Geheimtipp 2 kommt am Ende","from":"bleib","to":"aus","pad":0.3},
+  {"type":"pill","text":"Gent · Belgien","from":"gent","to":"belgien","pad":0.4},
+  {"type":"pill","text":"Schick's deiner Reise-Person","from":"schick","to":"hinwillst","pad":0.2},
+  {"type":"title","kicker":"FOLG MIR FÜR","text":"Traumorte + Anreise","size":96,"from":"folg","to":"hinkommst","pad":0.8}],
+ "stickers":[{"file":"pin","side":"center","y":470,"w":150,"wiggle":0.0,"from":"alle","to":"entfernt"}],
+ "lumi_talk":[["ich","winken_karte"],["bunte","staunen"],["so",""],["aber","zeigen_oben"],["stell","zeigen_seite"],["jetzt","karte"],["schick","jubel"]]}
