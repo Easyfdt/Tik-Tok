@@ -61,8 +61,10 @@ const T = {
   rug: ptex(32, 32, (x, y) => { const b = x < 3 || x > 28; const d = (x + y) % 8 < 2; const v = 0.8 + n() * 0.2; return b ? [160 * v, 130 * v, 70 * v] : d ? [120 * v, 40 * v, 40 * v] : [80 * v, 30 * v, 34 * v]; }, [1, 6]),
 };
 // Fassaden mit gezeichneten Fenstern
-function facadeTex(base, seedc) { return ctex(128, 128, (g) => { g.fillStyle = base; g.fillRect(0, 0, 128, 128); for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(0,0,0,${n() * 0.06})`; g.fillRect(n() * 128, n() * 128, 3, 3); }
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const x = 12 + c * 40, y = 12 + r * 40; g.fillStyle = '#d8d4c8'; g.fillRect(x - 2, y - 2, 24, 30); g.fillStyle = n() < 0.15 ? '#b89a60' : '#39414a'; g.fillRect(x, y, 20, 26); g.fillStyle = '#d8d4c8'; g.fillRect(x + 9, y, 2, 26); g.fillRect(x, y + 12, 20, 2); g.fillStyle = 'rgba(255,255,255,0.15)'; g.fillRect(x + 1, y + 1, 7, 10); } }); }
+function facadeTex(base, seedc) { return ctex(384, 384, (g) => { g.scale(3, 3); g.fillStyle = base; g.fillRect(0, 0, 128, 128); for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(0,0,0,${n() * 0.06})`; g.fillRect(n() * 128, n() * 128, 3, 3); }
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const x = 12 + c * 40, y = 12 + r * 40; g.fillStyle = '#d8d4c8'; g.fillRect(x - 2, y - 2, 24, 30); g.fillStyle = n() < 0.15 ? '#b89a60' : '#39414a'; g.fillRect(x, y, 20, 26); g.fillStyle = '#d8d4c8'; g.fillRect(x + 9, y, 2, 26); g.fillRect(x, y + 12, 20, 2); g.fillStyle = 'rgba(255,255,255,0.15)'; g.fillRect(x + 1, y + 1, 7, 10);
+    if ((r * 3 + c) % 4 !== 2) { g.fillStyle = 'rgba(206,200,184,0.42)'; g.fillRect(x, y, 4, 26); g.fillRect(x + 16, y, 4, 26); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x + 1.5, y, 0.6, 26); g.fillRect(x + 18, y, 0.6, 26); }
+    g.fillStyle = '#a8a498'; g.fillRect(x - 3.5, y + 28, 27, 2.4); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(x - 3, y + 30.4, 26, 1.2); g.fillStyle = 'rgba(20,18,14,0.16)'; g.fillRect(x - 2, y + 31.6, 2, 6); g.fillRect(x + 20, y + 31.6, 1.4, 5); } }); }
 function labelTex(bg, fg, name, stripe) { return ctex(48, 64, (g) => { g.fillStyle = bg; g.fillRect(0, 0, 48, 64); g.fillStyle = stripe; g.fillRect(0, 44, 48, 8); g.beginPath(); g.arc(24, 26, 12, 0, 7); g.fillStyle = fg; g.fill();
   g.fillStyle = '#fff'; g.font = 'bold 9px sans-serif'; g.textAlign = 'center'; g.fillText(name, 24, 12); g.fillStyle = bg; g.font = 'bold 12px sans-serif'; g.fillText('☺', 24, 31); }); }
 
@@ -197,9 +199,12 @@ const LAMPS = []; for (const x of [-8, 6]) { box(0.14, 5, 0.14, M(null, 0x2a2a2a
 // ================= Bens Haus (Fensterwand bei z = 1.0) =================
 const WIN = { x0: -1.0, x1: 1.0, y0: 0.85, y1: 2.25 };
 function facadeWithHole(z, dz, mat, x0, x1, y0, y1, left = -12, right = 12, bot = GY, top = 14, parent = scene) {
-  box(x0 - left, top - bot, dz, mat, (left + x0) / 2, (top + bot) / 2, z, parent); box(right - x1, top - bot, dz, mat, (x1 + right) / 2, (top + bot) / 2, z, parent);
-  box(x1 - x0, y0 - bot, dz, mat, (x0 + x1) / 2, (y0 + bot) / 2, z, parent); box(x1 - x0, top - y1, dz, mat, (x0 + x1) / 2, (top + y1) / 2, z, parent); }
-facadeWithHole(1.12, 0.24, M(RW(FA, 6, 7), 0xb0a8a0), WIN.x0, WIN.x1, WIN.y0, WIN.y1);
+  const bs = [box(x0 - left, top - bot, dz, mat, (left + x0) / 2, (top + bot) / 2, z, parent), box(right - x1, top - bot, dz, mat, (x1 + right) / 2, (top + bot) / 2, z, parent),
+    box(x1 - x0, y0 - bot, dz, mat, (x0 + x1) / 2, (y0 + bot) / 2, z, parent), box(x1 - x0, top - y1, dz, mat, (x0 + x1) / 2, (top + y1) / 2, z, parent)];
+  // Fenster laufen in echter Größe über alle Wandteile durch, statt je Teil gestaucht zu werden
+  for (const b of bs) { b.userData.lay = 'putz'; b.updateMatrix(); b.geometry = b.geometry.clone(); const P = b.geometry.attributes.position, N = b.geometry.attributes.normal, U = b.geometry.attributes.uv, v = new THREE.Vector3();
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(b.matrix); if (Math.abs(N.getZ(i)) > 0.5) U.setXY(i, v.x / 6 + 0.484, (v.y - 1.55) / 9 + 0.492); else U.setXY(i, 0.01, 0.01); } U.needsUpdate = true; } }
+facadeWithHole(1.12, 0.24, M(RW(FA, 1, 1), 0xb0a8a0), WIN.x0, WIN.x1, WIN.y0, WIN.y1);
 box(24, 0.3, 0.5, M(null, 0x8a8478), 0, -0.1, 1.3); box(24, 0.3, 0.5, M(null, 0x8a8478), 0, 2.95, 1.3);
 { const fr = M(null, 0xd8d8d0); box(2.04, 0.05, 0.1, fr, 0, WIN.y0, 1.02); box(2.04, 0.05, 0.1, fr, 0, WIN.y1, 1.02); box(0.05, 1.4, 0.1, fr, WIN.x0, 1.55, 1.02); box(0.05, 1.4, 0.1, fr, WIN.x1, 1.55, 1.02); box(0.05, 1.4, 0.08, fr, 0, 1.55, 1.02); }
 // Zimmer
@@ -232,7 +237,7 @@ const roomL = new THREE.PointLight(0x9aa0c0, 0.35, 6, 1.4); roomL.position.set(0
 // ================= Haus gegenüber (Fassade bei z = 15.7) =================
 const OPP = new THREE.Group(); scene.add(OPP);
 const NW = { x0: -0.8, x1: 0.8, y0: 0.8, y1: 2.3 };
-facadeWithHole(15.7, 0.3, M(RW(FB, 6, 7), 0xa0a4ac), NW.x0, NW.x1, NW.y0, NW.y1, -12, 12, GY, 15, OPP);
+facadeWithHole(15.7, 0.3, M(RW(FB, 1, 1), 0xa0a4ac), NW.x0, NW.x1, NW.y0, NW.y1, -12, 12, GY, 15, OPP);
 for (const y of [GY + 3.5, -5.5, -2.5, 3.2, 6.0, 9.0]) box(24, 0.25, 0.5, M(null, 0x7a7c80), 0, y, 15.45, OPP);
 { const fr = M(null, 0xc8c4b8); box(1.64, 0.05, 0.08, fr, 0, NW.y0, 15.55); box(1.64, 0.05, 0.08, fr, 0, NW.y1, 15.55); box(0.05, 1.5, 0.08, fr, NW.x0, 1.55, 15.55); box(0.05, 1.5, 0.08, fr, NW.x1, 1.55, 15.55);
   // Zimmer dahinter
@@ -263,7 +268,7 @@ box(0.075, 0.15, 0.009, M(null, 0x111114), 0, 0, 0, PHN); const PSCR = new THREE
 const PHL = new THREE.PointLight(0xc8d8ff, 0, 1.2, 1.5); PHL.position.set(0.3, 0.95, 0.42); scene.add(PHL);
 // Regen (nur in der Rückblende)
 const RAIN = new THREE.Group(); scene.add(RAIN); const RD0 = [];
-{ const rm = new THREE.MeshBasicMaterial({ color: 0x8a9ab0, transparent: true, opacity: 0.45 }); for (let i = 0; i < 600; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.45, 0.01), rm); const p = [(rnd() - 0.5) * 16, rnd() * 26 + GY, 1.5 + rnd() * 14]; r.position.set(...p); RAIN.add(r); RD0.push(p); } }
+{ const rm = new THREE.MeshBasicMaterial({ color: 0x8a9ab0, transparent: true, opacity: 0.45 }); for (let i = 0; i < 600; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.45, 0.01), rm); const p = [(rnd() - 0.5) * 16, rnd() * 26 + GY, 6 + rnd() * 9.5]; r.position.set(...p); RAIN.add(r); RD0.push(p); } }
 function rain(on) { RAIN.visible = on; if (on) RAIN.children.forEach((r, i) => { const p = RD0[i]; r.position.y = GY + ((p[1] - GY - TT * 9) % 26 + 26) % 26; }); }
 
 // ================= Licht =================
