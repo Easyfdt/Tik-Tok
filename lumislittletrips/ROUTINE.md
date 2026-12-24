@@ -1,10 +1,10 @@
 # Tägliche Routine – 9:00 Uhr (Europe/Berlin)
 
 ChatGPT legt um 2, 4 und 6 Uhr je einen Ortsordner (Name = Ort) mit 10 Bildern im Drive-Hauptordner an.
-Drive-Hauptordner (öffentlich lesbar): `1LiyxnnJjVLiqB6RmUi6pkwMVLgJB63do`
+Drive-Hauptordner (öffentlich lesbar): `1LYsj5vDkygxTpiV8zV0rtaSv5T3OKZUG`
 
 ## Ablauf pro Lauf
-1. `python3 drive_fetch.py 1LiyxnnJjVLiqB6RmUi6pkwMVLgJB63do serien/ --min 10`
+1. `python3 drive_fetch.py 1LYsj5vDkygxTpiV8zV0rtaSv5T3OKZUG serien/ --min 10`
    - Bereits erledigte Ordner stehen in `state/erledigt.json` (im Repo, damit frische Sessions sie kennen).
    - Unvollständige Ordner (< 10 Bilder) überspringen und im Bericht nennen.
    - Bilder unter 1080 px Breite hochskalieren + nachschärfen, im Bericht erwähnen.
