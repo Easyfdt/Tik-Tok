@@ -14,11 +14,14 @@ const PS2 = await ladePS2(THREE);`);
   if (h.includes('function ptex(w, h, fn, rep) { return ctex(w, h, ')) { must('function ptex(w, h, fn, rep) { return ctex(w, h, ', 'function ptex(w, h, fn, rep) { return ptexG(w, h, '); must('function ptex(', "function ptexG(w, h, draw, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return canvasTex(PS2.gross(c), rep); }\nfunction ptex("); }
   h = h.split('g.putImageData(id, 0, 0); return canvasTex(c, rep);').join('g.putImageData(id, 0, 0); return canvasTex(PS2.gross(c), rep);');
   h = h.replace('function wrap(text, maxW) { ', "function wrap(text, maxW) { text = text || ''; ");
+  // zweizeilige Titel: Zeilen nicht überlappen lassen
+  h = h.replace("drawText(TL.title[2], H * 0.33, '600 124px Corm, Georgia, serif', '#f2ede0'); drawText('TEIL 1', H * 0.395,", "drawText(TL.title[2], H * 0.318, '600 124px Corm, Georgia, serif', '#f2ede0', 112); drawText('TEIL 1', H * 0.408,");
   // Lichtkegel von Lampen: weich, schmales Ende an der Lampe
   h = h.replace(/new THREE\.Mesh\(new THREE\.CylinderGeometry\((0\.0\d+), ([\d.]+), ([\d.]+), 10, 1, true\), new THREE\.MeshBasicMaterial\(\{ map: beamTex, transparent: true, opacity: ([\d.]+),[^}]*\}\)\);(\s*beam\.[^\n]*)/g, (_, a, b, l, op, rest) => `PS2.kegel(${a}, ${b}, ${l}, ${/rotation\.x = -Math/.test(rest) ? 0 : 1}, { opacity: ${op} });${rest}`);
   for (const [a, b] of EIGEN[page] || []) must(a, b);
   return h; };
 const EIGEN = {
+  'foto.html': [['box(0.055, 0.07, 0.025, GSKIN, 0, 0, 0, h);', 'PS2.mesh(new THREE.SphereGeometry(0.036, 14, 10), GSKIN, h, 0, -0.01, 0.002).scale.set(1, 1.35, 0.5); PS2.mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.2, 10), GSKIN, h, 0, 0.12, -0.004); PS2.langfinger(h, GSKIN);'], ['for (let i = 0; i < 4; i++) { const f = box(0.008, 0.16', 'for (let i = 0; i < 0; i++) { const f = box(0.008, 0.16'], ['const fingers = (hand, m) => { for (let i = 0; i < 4; i++)', 'const fingers = (hand, m) => { PS2.langfinger(hand, m); for (let i = 0; i < 0; i++)']],
   'teufelsmauer.html': [['0, 0, 0.55, CLAW); }', '0, 0, 0.55, CLAW); PS2.kralle(CLAW); }'], ['s * 0.05, -0.2, 0, HAHN); }', 's * 0.05, -0.2, 0, HAHN); PS2.hahn(HAHN, neck); }']],
   'glocke.html': [['GROUND.receiveShadow = true; scene.add(GROUND);', 'GROUND.position.y = -0.015; GROUND.receiveShadow = true; scene.add(GROUND);']],
   'bahn.html': [['hoodUp: i % 5 === 2 });', 'hoodUp: i % 5 === 2 && i % 3 !== 1 });']],
