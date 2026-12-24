@@ -4,7 +4,7 @@
 Aufruf: python3 drive_fetch.py <ORDNER-ID> <ZIELORDNER> [--min 10]
 - liest alle Unterordner des Hauptordners (öffentliche Ansicht, keine Anmeldung nötig)
 - lädt Bilder einer Serie nur, wenn mindestens --min Bilder darin liegen
-- bereits geladene Serien stehen in <ZIELORDNER>/_erledigt.json und werden übersprungen
+- bereits geladene Serien stehen in state/erledigt.json (im Repo) und werden übersprungen
 """
 import json, os, re, sys, urllib.request
 
@@ -25,7 +25,8 @@ def main():
     root, dest = sys.argv[1], sys.argv[2]
     need = int(sys.argv[sys.argv.index("--min") + 1]) if "--min" in sys.argv else 10
     os.makedirs(dest, exist_ok=True)
-    state_f = os.path.join(dest, "_erledigt.json")
+    state_f = os.environ.get("LUMI_STATE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "state", "erledigt.json"))
+    os.makedirs(os.path.dirname(state_f), exist_ok=True)
     done = json.load(open(state_f)) if os.path.exists(state_f) else []
     for f in sorted((i for i in listing(root) if i["kind"] == "folder"), key=lambda i: i["name"]):
         if f["id"] in done:
