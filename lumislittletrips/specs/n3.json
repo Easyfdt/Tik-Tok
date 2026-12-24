@@ -1,0 +1,8 @@
+{"scenes":[[1,"okay"],[2,"sonnenuntergang"],[4,"griechenland"],[3,"aber"],[5,"vor"],[9,"versunken"],[6,"asche"],[7,"wandbildern"],[8,"verrückte"],[1,"heute"],[10,"vulkan"],[11,"sunset"]],"cta_img":2,
+"graphics":[{"type":"title","kicker":"LET'S GO","text":"Santorini","size":140,"from":"santorini","to":"griechenland","pad":0.0},
+{"type":"pill","text":"Griechenland · Kykladen","from":"mitten","to":"ägäis"},
+{"type":"stat","label":"VOR","value":3600,"unit":"Jahren","from":"vor","to":"ausbruch"},
+{"type":"pill","text":"Akrotiri · Bronzezeit","from":"akrotiri","to":"häusern"},
+{"type":"pill","text":"Kaum Opfer gefunden","from":"man","to":"weg"},
+{"type":"pill","text":"Vulkan schläft nur","from":"vulkan","to":"nur"}],
+"stickers":[{"file":"winken_karte","from":"okay","to":"this"},{"file":"staunen","from":"aber","to":"vulkan"},{"file":"jubel","from":"smart","to":"heute"},{"file":"zeigen_seite","from":"honestly","to":"vibe"},{"file":"karte","from":"sunset","to":"mit"}]}

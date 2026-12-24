@@ -1,0 +1,46 @@
+Mystery Hour – Stimme (Stand 29.11.2026)
+Stimme: Ela - Urban and Playful v.2 (ElevenLabs Library)
+voice_id: NE7AIW5DoJ7lUosXV2KR
+Modell: eleven_v4, Tempo 1.0 (nicht beschleunigen)
+Stil: natürlich, Freundin-Erzählweise, wenige Regie-Tags
+CTA: "Wenn du mehr mysteriöse, wunderschöne Orte voller Geschichte sehen willst… folge Mystery Hour." + Kichern
+
+Ab Video 8 (Stand 30.11.2026):
+- Erzählstil: Denglish, girly Bestie-Vibe ("Okay Girl, real talk", "Bestie", "I can't", "lowkey", "that's the vibe"), Ende: "Du kannst da wirklich hin" + Frage
+- Untertitel: gesprochenes Wort PINK (#FF69B4) statt blau
+- Pro Ort nur 1 Video, Thema wähle ich selbst (bekannt, wunderschön, geheimnisvoll, besuchbar)
+
+Update 30.11.2026 – Ansprache für alle (nicht nur Mädels):
+- KEIN "Girl" / "Bestie" mehr. Stattdessen neutral: "Okay Leute", "Hey du", "Friends", "Leute, real talk", "ich sag's euch"
+- Bleibt süß, verspielt, Denglish ("I can't", "lowkey", "honestly, that's the vibe", "no way")
+- Bunny-Sticker, pinke Untertitel, süßer CTA mit Kichern bleiben
+
+Update 30.11.2026 (2):
+- CTA neu (Ela): "Folg mir für noch mehr süße Abenteuer und wunderschöne, geheimnisvolle Orte!" + Kichern — KEIN "Mystery Hour" mehr
+- Intro-Kicker "LET'S GO", Outro-Grafik "FOLG MIR FÜR / mehr Abenteuer"
+- Bunny-Sticker (stickers/) mit Wackel-Animation in jedem Video
+
+Regel für "nächster Ort" (30.11.2026):
+- Ich wähle selbst: bekannter, wunderschöner, echter Ort, den man besuchen kann
+- Jeder Ort braucht ein kleines Geheimnis / ungelöstes Rätsel / überraschende Story, die Ela erzählt
+- Vorher recherchieren (echte Fakten + wie der Ort wirklich aussieht), dann: Text + 12 realistische Prompts (9:16)
+
+NEUE REGELN ab Video 8 (30.11.2026) – Skript-Formel + Video-Analyse:
+1. Hook in 0–2 Sek.: überraschende Behauptung/Frage mit Kontrast oder Zahl, max. 10 Wörter. KEIN "Okay Leute" als Einstieg.
+2. Open Loop direkt danach (z. B. "…warum, sag ich dir gleich"), erst am Ende auflösen.
+3. Ein Bild pro Satz, Bildwechsel sobald ein neuer Fakt kommt.
+4. Tempo: kurze Sätze, keine Füllwörter, alle 5–7 Sek. ein Mini-Twist; Steigerung: Dimension -> unfassbares Detail -> Kuriosität/"du kannst hin".
+5. Ende: Loop auflösen + Kommentar-Frage, sauberer Abschluss, kurze Pause vor dem CTA.
+6. Länge ca. 65–75 Sek. (>1 Min. wegen Monetarisierung), aber straff.
+7. Weniger Overlays: max. 2–3 Grafiken pro Video, keine Grafik/kein Sticker über den stärksten Wow-Bildern. Bunny nur 2–3x (Start, ein Gag, CTA). Kein "LET'S GO".
+8. CTA mit klarem Format-Versprechen: "Folg mir für mehr geheime Orte und versteckte Wunder, die du kennen musst!" (neu aufnehmen, wenn Credits da sind)
+9. Skript als Tabelle Zeit | Sprechertext | Bild, Unsicheres mit [PRÜFEN].
+- Lumi-Intro (lumi/Lumi_Intro_9x16.mp4, KOMPLETT ca. 5 Sek.) kommt IMMER ganz am Anfang (0:00–0:05, Ela spricht den Hook darüber), Ortsname wird eingeblendet; keine Sticker während des Intros.
+
+Update nach Simulation (01.12.2026):
+- Keine Bunny-Sticker mehr im Hauptteil (Stilbruch) – Lumi nur im Intro am Anfang
+- Keine "FOLG MIR FÜR"-Grafik am Ende (überlappte mit Untertiteln)
+- Länge ca. 50–57 Sek., straff; stärkere Zoom-Bewegung
+- Ende mit Entscheidungsfrage ("Würdest du … oder …?") statt Standardfrage
+- Nur belegte Fakten (z. B. "galoppierendes Pferd" gestrichen)
+- Siehe MASTER_BRIEFING.md (hat Vorrang).

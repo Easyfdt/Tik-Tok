@@ -1,0 +1,8 @@
+{"scenes":[[1,"okay"],[2,"plötzlich"],[3,"petra"],[4,"wir"],[5,"vor"],[6,"rosaroten"],[7,"wüste"],[8,"schatzkammer"],[9,"forscher"],[10,"kleiner"],[11,"rest"],[12,"lowkey"],[3,"beste"]],"cta_img":8,
+"graphics":[{"type":"stat","label":"SCHLUCHT","value":1200,"unit":"m","from":"schmale","to":"lang"},
+{"type":"title","kicker":"LET'S GO","text":"Petra","from":"petra","to":"gänsehaut"},
+{"type":"pill","text":"Jordanien · Wadi Musa","from":"wir","to":"musa"},
+{"type":"stat","label":"ALTER","value":2000,"unit":"Jahre","from":"vor","to":"gemeißelt"},
+{"type":"pill","text":"UNESCO-Welterbe","from":"schatzkammer","to":"anfang"},
+{"type":"pill","text":"Erst ein Teil ausgegraben","from":"forscher","to":"verborgen"}],
+"stickers":[{"file":"winken_karte","from":"okay","to":"lang"},{"file":"staunen","from":"boom","to":"gänsehaut"},{"file":"zeigen_oben","from":"like","to":"sowas"},{"file":"jubel","from":"lowkey","to":"oder"},{"file":"karte","from":"du","to":"mit"}]}

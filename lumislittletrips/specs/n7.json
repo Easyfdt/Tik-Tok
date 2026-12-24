@@ -1,0 +1,8 @@
+{"scenes":[[6,"okay"],[1,"machu"],[7,"mitten"],[2,"und"],[4,"inka"],[3,"steine"],[10,"da"],[9,"ich"],[5,"und"],[12,"und"],[11,"sunrise"],[8,"lama"],[1,"honestly"]],"cta_img":6,
+"graphics":[{"type":"title","kicker":"LET'S GO","text":"Machu Picchu","size":120,"from":"machu","to":"peru"},
+{"type":"stat","label":"HÖHE","value":2430,"unit":"m","from":"mitten","to":"hoch"},
+{"type":"pill","text":"Inka · um 1450","from":"inka","to":"gebaut"},
+{"type":"pill","text":"No mortar, nothing","from":"no","to":"nothing"},
+{"type":"pill","text":"Ungelöstes Rätsel","from":"why","to":"oder"},
+{"type":"pill","text":"Peru · besuchbar","from":"du","to":"hin"}],
+"stickers":[{"file":"winken_karte","from":"okay","to":"one"},{"file":"staunen","from":"i","to":"rum"},{"file":"zeigen_oben","from":"sag's","to":"dazwischen"},{"file":"jubel","from":"ich","to":"hin"},{"file":"karte","from":"du","to":"vorbei"}]}

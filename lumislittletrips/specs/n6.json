@@ -1,0 +1,9 @@
+{"scenes":[[1,"okay"],[8,"das"],[5,"wir"],[4,"sechzehn"],[7,"und"],[2,"hat"],[11,"wie"],[10,"und"],[9,"fast"],[8,"aber"],[6,"und"],[12,"achtundsiebzig"],[3,"würdest"]],"cta_img":1,
+"graphics":[{"type":"title","kicker":"LET'S GO","text":"Plitvicer Seen","size":115,"from":"wir","to":"seen"},
+{"type":"stat","label":"SEEN","value":16,"unit":"","from":"sechzehn","to":"liegen"},
+{"type":"pill","text":"Kroatien · Nationalpark","from":"und","to":"nächsten"},
+{"type":"pill","text":"Natürliche Kalk-Dämme","from":"moos","to":"selbst"},
+{"type":"pill","text":"UNESCO-Welterbe","from":"wie","to":"bitte"},
+{"type":"pill","text":"Baden verboten","from":"baden","to":"schwer"},
+{"type":"stat","label":"VELIKI SLAP","value":78,"unit":"m","from":"achtundsiebzig","to":"wow"}],
+"stickers":[{"file":"winken_karte","from":"okay","to":"wir"},{"file":"staunen","from":"verrückte","to":"gebaut"},{"file":"zeigen_oben","from":"wie","to":"bitte"},{"file":"jubel","from":"ich","to":"schwer"},{"file":"zeigen_seite","from":"wow","to":"gehen"}]}

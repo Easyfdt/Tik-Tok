@@ -1,0 +1,9 @@
+{"scenes":[[1,"okay"],[2,"aber"],[3,"das"],[10,"siebenhundert"],[5,"dreihundert"],[8,"kapellen"],[7,"kronleuchtern"],[6,"größte"],[2,"gangsystem"],[9,"besucher"],[4,"fun"],[11,"beste"]],"cta_img":6,
+"graphics":[{"type":"title","kicker":"LET'S GO","text":"Wieliczka","size":140,"from":"das","to":"wieliczka","pad":0.1},
+{"type":"pill","text":"Polen · bei Krakau","from":"direkt","to":"krakau"},
+{"type":"stat","label":"TIEFE","value":327,"unit":"m","from":"dreihundert","to":"erde"},
+{"type":"pill","text":"Alles aus Salz","from":"alles","to":"salz"},
+{"type":"pill","text":"Kapelle der hl. Kinga","from":"kinga","to":"ballsaal"},
+{"type":"stat","label":"GÄNGE","value":245,"unit":"km","from":"gangsystem","to":"stück"},
+{"type":"pill","text":"UNESCO-Welterbe","from":"beste","to":"hin"}],
+"stickers":[{"file":"winken_karte","from":"okay","to":"oder"},{"file":"staunen","from":"aber","to":"welt"},{"file":"zeigen_oben","from":"alles","to":"salz"},{"file":"jubel","from":"i","to":"can't"},{"file":"zeigen_seite","from":"fun","to":"haben"},{"file":"karte","from":"du","to":"mit"}]}

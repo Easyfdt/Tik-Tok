@@ -1,0 +1,6 @@
+{"scenes":[[4,"zweimal"],[9,"von"],[3,"das"],[8,"ebbe"],[11,"flut"],[12,"bis"],[2,"abtei"],[7,"okay"],[6,"vor"],[9,"beim"],[10,"genau"],[5,"ganz"]],"cta_img":1,
+"intro":{"at_start":true,"dur":5.15,"src_start":0.0,"label":"Mont-Saint-Michel"},
+"end_title":false,"cta_sticker":false,
+"graphics":[{"type":"stat","label":"GEZEITEN BIS","value":14,"unit":"m","from":"bis","to":"europa"},
+{"type":"pill","text":"Legende um 708","from":"vor","to":"kirche"}],
+"stickers":[]}

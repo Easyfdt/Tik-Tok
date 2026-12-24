@@ -1,0 +1,9 @@
+{"scenes":[[1,"okay"],[3,"das"],[2,"hier"],[4,"heute"],[5,"aber"],[7,"hauptstadt"],[8,"plot"],[9,"bibel"],[10,"region"],[6,"sage"],[11,"weinstock"],[1,"honestly"],[2,"arche"],[12,"unterm"]],"cta_img":2,
+"graphics":[{"type":"title","kicker":"LET'S GO","text":"Ararat","from":"okay","to":"ararat","pad":0.3},
+{"type":"stat","label":"HÖHE","value":5137,"unit":"m","from":"fünftausend","to":"long"},
+{"type":"pill","text":"Legende: Arche Noah","from":"hier","to":"oder"},
+{"type":"pill","text":"Türkei · nahe Armenien","from":"heute","to":"armenien"},
+{"type":"pill","text":"Symbol Armeniens","from":"aber","to":"aus"},
+{"type":"quote","text":"„… auf den Bergen Ararat.“","source":"GENESIS 8,4","from":"bibel","to":"region"},
+{"type":"pill","text":"Armenische Sage","from":"sage","to":"welt"}],
+"stickers":[{"file":"winken_karte","from":"okay","to":"an"},{"file":"staunen","from":"no","to":"oder"},{"file":"zeigen_oben","from":"plot","to":"berg"},{"file":"jubel","from":"honestly","to":"cute"},{"file":"karte","from":"würdest","to":"gehen"}]}

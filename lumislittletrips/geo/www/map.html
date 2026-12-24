@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IDB;src:url(fonts/InterDisplay-Bold.otf)}
+@font-face{font-family:IDS;src:url(fonts/InterDisplay-SemiBold.otf)}
+@font-face{font-family:IDM;src:url(fonts/InterDisplay-Medium.otf)}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib/d3-array.min.js"></script><script src="lib/d3-geo.min.js"></script><script src="lib/topojson-client.min.js"></script>
+<script>
+(async()=>{
+const W=1080,H=1920,cv=document.getElementById('c'),g=cv.getContext('2d');
+await Promise.all(['700 40px IDB','600 40px IDS','500 40px IDM'].map(f=>document.fonts.load(f)));
+const topo=await (await fetch('countries-10m.json')).json();
+const all=topojson.feature(topo,topo.objects.countries).features;
+const keep=['Albania','Greece','Italy','North Macedonia','Montenegro','Macedonia'];
+const countries=all.filter(f=>keep.includes(f.properties.name));
+const ALB=countries.find(f=>f.properties.name==='Albania');
+const GRC=countries.find(f=>f.properties.name==='Greece');
+const borders={type:'LineString',coordinates:[[20.01,39.69],[20.05,39.67],[20.12,39.64],[20.2,39.65],[20.31,39.73]]};
+const P={korfu:[19.92,39.62],saranda:[20.005,39.875],ksamil:[20.003,39.768]};
+// stylised sea texture (static, seeded)
+const sea=document.createElement('canvas');sea.width=W;sea.height=H;{const s=sea.getContext('2d');
+ const gr=s.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#2fb7d6');gr.addColorStop(0.5,'#1593c4');gr.addColorStop(1,'#0c6fa8');s.fillStyle=gr;s.fillRect(0,0,W,H);
+ let r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ for(let i=0;i<1400;i++){s.strokeStyle=`rgba(255,255,255,${0.025+rnd()*0.04})`;s.lineWidth=1+rnd()*1.5;const x=rnd()*W,y=rnd()*H,l=20+rnd()*60;
+  s.beginPath();s.moveTo(x,y);s.quadraticCurveTo(x+l/2,y-4-rnd()*4,x+l,y);s.stroke();}}
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eo=x=>1-Math.pow(1-x,3);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function chip(x,y,icon,txt,a,sc){ if(a<=0)return; g.save();g.globalAlpha=a;g.translate(x,y);g.scale(sc,sc);
+ g.font='600 44px IDS';const tw=g.measureText(txt).width;const w=tw+130,h=88;
+ g.shadowColor='rgba(0,0,0,0.25)';g.shadowBlur=30;g.shadowOffsetY=10;g.fillStyle='rgba(255,255,255,0.97)';rr(-w/2,-h/2,w,h,44);g.fill();g.shadowColor='transparent';
+ g.fillStyle='#ff4fa3';g.beginPath();g.arc(-w/2+44,0,30,0,7);g.fill();drawIcon(icon,-w/2+44,0);
+ g.fillStyle='#1a2233';g.textBaseline='middle';g.fillText(txt,-w/2+88,2);g.restore();}
+function drawIcon(k,x,y){g.save();g.translate(x,y);g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=4;g.lineCap='round';g.lineJoin='round';
+ if(k==='ferry'){g.beginPath();g.moveTo(-17,2);g.lineTo(17,2);g.lineTo(11,12);g.lineTo(-11,12);g.closePath();g.fill();g.fillRect(-9,-9,16,9);g.fillRect(-2,-16,5,8);}
+ else if(k==='bus'){rr(-14,-14,28,24,5);g.fill();g.fillStyle='#ff4fa3';g.fillRect(-10,-10,20,9);g.fillStyle='#fff';g.beginPath();g.arc(-8,12,4,0,7);g.arc(8,12,4,0,7);g.fill();}
+ else if(k==='plane'){g.rotate(-0.6);g.beginPath();g.moveTo(0,-18);g.lineTo(3,-4);g.lineTo(16,4);g.lineTo(16,7);g.lineTo(3,3);g.lineTo(2,12);g.lineTo(7,16);g.lineTo(7,18);g.lineTo(0,15);g.lineTo(-7,18);g.lineTo(-7,16);g.lineTo(-2,12);g.lineTo(-3,3);g.lineTo(-16,7);g.lineTo(-16,4);g.lineTo(-3,-4);g.closePath();g.fill();}
+ g.restore();}
+function label(txt,x,y,size,col,font='700',sp=0){g.save();g.font=`${font} ${size}px IDB`;g.textAlign='center';g.textBaseline='middle';
+ if(sp)g.letterSpacing=sp+'px';g.lineWidth=size*0.18;g.strokeStyle='rgba(255,255,255,0.85)';g.lineJoin='round';g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y);g.restore();}
+function pin(x,y,t,a){if(a<=0)return;g.save();g.globalAlpha=a;const ph=(t%1.4)/1.4;
+ g.strokeStyle=`rgba(255,79,163,${(1-ph)*0.9})`;g.lineWidth=5;g.beginPath();g.arc(x,y,16+ph*60,0,7);g.stroke();
+ g.shadowColor='rgba(0,0,0,0.35)';g.shadowBlur=14;g.fillStyle='#fff';g.beginPath();g.arc(x,y,18,0,7);g.fill();g.shadowColor='transparent';
+ g.fillStyle='#ff4fa3';g.beginPath();g.arc(x,y,11,0,7);g.fill();g.restore();}
+function dashedProgress(pts,prog,col,w,dash){ // pts in screen coords, prog 0..1
+ let tot=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d;}
+ let rem=tot*prog;g.save();g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.setLineDash(dash);g.beginPath();g.moveTo(...pts[0]);
+ let head=pts[0],ang=0;for(let i=1;i<pts.length&&rem>0;i++){const d=seg[i-1];const u=Math.min(1,rem/d);const x=pts[i-1][0]+(pts[i][0]-pts[i-1][0])*u,y=pts[i-1][1]+(pts[i][1]-pts[i-1][1])*u;g.lineTo(x,y);head=[x,y];ang=Math.atan2(pts[i][1]-pts[i-1][1],pts[i][0]-pts[i-1][0]);rem-=d;}
+ g.stroke();g.restore();return head;}
+const DUR=+(new URLSearchParams(location.search).get('dur')||7);
+window.renderAt=(t)=>{
+ const u=t/DUR;
+ // camera: from Ionian overview to the Saranda/Ksamil strait
+ const k=ease(cl(u/0.9));
+ const cx=lerp(19.9,19.97,k), cy=lerp(39.66,39.76,k), sc=lerp(42000,88000,k);
+ function lerp(a,b,v){return a+(b-a)*v}
+ const proj=d3.geoMercator().center([cx,cy]).scale(sc).translate([W/2,H*0.36]).clipExtent([[-200,-200],[W+200,H+200]]);
+ const path=d3.geoPath(proj,g);
+ g.drawImage(sea,0,0);
+ // shallow-water glow along coasts
+ g.save();g.lineJoin='round';
+ for(const [w,a] of [[70,0.10],[40,0.14],[18,0.20]]){g.beginPath();path({type:'FeatureCollection',features:countries});g.strokeStyle=`rgba(140,240,240,${a})`;g.lineWidth=w;g.stroke();}
+ // land with soft shadow
+ g.shadowColor='rgba(0,40,70,0.35)';g.shadowBlur=40;g.shadowOffsetY=14;
+ g.beginPath();path({type:'FeatureCollection',features:countries});g.fillStyle='#f3ead7';g.fill();g.shadowColor='transparent';
+ // subtle relief tint: Albania slightly greener
+ g.beginPath();path(ALB);const lg=g.createLinearGradient(0,0,W,H);lg.addColorStop(0,'#e3e9cf');lg.addColorStop(1,'#d4e2c0');g.fillStyle=lg;g.fill();
+ g.beginPath();path(GRC);g.fillStyle='#efe6d2';g.fill();
+ g.beginPath();path(borders);g.setLineDash([10,10]);g.strokeStyle='rgba(150,120,170,0.8)';g.lineWidth=4;g.stroke();g.setLineDash([]);
+ g.beginPath();path({type:'FeatureCollection',features:countries});g.strokeStyle='rgba(255,255,255,0.9)';g.lineWidth=3;g.stroke();
+ g.restore();
+ const S=o=>proj(o);
+ const ko=S(P.korfu),sa=S(P.saranda),ks=S(P.ksamil);
+ // country labels
+ const la=cl((u-0.02)/0.1);
+ g.globalAlpha=la;label('ALBANIEN',...S([20.22,39.93]),46,'#5a6b3a','700',10);label('GRIECHENLAND',...S([20.3,39.6]),36,'#8a7a5a','700',8);
+ label('Korfu',ko[0]-140,ko[1]+10,48,'#1a2233');g.globalAlpha=1;
+ // ferry route Korfu -> Saranda (curved over the strait)
+ const fp=ease(cl((u-0.12)/0.4));
+ const ctrl=S([19.97,39.76]);const fpts=[];for(let i=0;i<=60;i++){const v=i/60;fpts.push([(1-v)*(1-v)*ko[0]+2*(1-v)*v*ctrl[0]+v*v*sa[0],(1-v)*(1-v)*ko[1]+2*(1-v)*v*ctrl[1]+v*v*sa[1]]);}
+ if(fp>0){g.save();g.globalAlpha=0.35;dashedProgress(fpts,fp,'#0a3d62',16,[]);g.restore();
+  const head=dashedProgress(fpts,fp,'#ffffff',9,[22,16]);
+  if(fp<1){g.save();g.fillStyle='#ff4fa3';g.shadowColor='rgba(0,0,0,0.3)';g.shadowBlur=12;g.beginPath();g.arc(head[0],head[1],30,0,7);g.fill();g.restore();drawIcon('ferry',head[0],head[1]);}}
+ pin(ko[0],ko[1],t,cl((u-0.03)/0.08));
+ // bus route Saranda -> Ksamil along coast
+ const bp=ease(cl((u-0.55)/0.3));
+ const bpts=[[20.005,39.875],[20.03,39.845],[20.04,39.81],[20.025,39.785],[20.003,39.768]].map(S);
+ pin(sa[0],sa[1],t,cl((u-0.5)/0.08));
+ if(fp>=1||u>0.52){label('Saranda',sa[0]+160,sa[1]-10,48,'#1a2233');}
+ if(bp>0){g.save();g.globalAlpha=0.35;dashedProgress(bpts,bp,'#7a2b55',16,[]);g.restore();const hb=dashedProgress(bpts,bp,'#ff4fa3',9,[]);
+  if(bp<1){g.save();g.fillStyle='#ff4fa3';g.beginPath();g.arc(hb[0],hb[1],30,0,7);g.fill();g.restore();drawIcon('bus',hb[0],hb[1]);}}
+ if(bp>=1){pin(ks[0],ks[1],t,1);const a=cl((u-0.86)/0.06);g.globalAlpha=a;label('Ksamil',ks[0]-150,ks[1]+8,58,'#ff2d8f');g.globalAlpha=1;}
+ // chips
+ chip(W/2,H*0.80,'ferry','Fähre ca. 1 Std.',cl((u-0.2)/0.06),0.9+0.1*eo(cl((u-0.2)/0.06)));
+ chip(W/2,H*0.80+110,'bus','Bus ca. 20 Min.',cl((u-0.6)/0.06),0.9+0.1*eo(cl((u-0.6)/0.06)));
+ // vignette
+ const vg=g.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,20,40,0.35)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+};
+window.ready=true;
+})();
+</script></body></html>
