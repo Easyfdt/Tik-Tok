@@ -13,9 +13,12 @@ const PS2 = await ladePS2(THREE);`);
   if (h.includes('function ctex(w, h, draw, rep) {')) must('function ctex(w, h, draw, rep) {', "function ctex(w, h, draw, rep) { const K = Math.max(w, h) <= 128 ? 4 : Math.max(w, h) <= 512 ? 2 : 1; const c = document.createElement('canvas'); c.width = w * K; c.height = h * K; const g = c.getContext('2d'); g.scale(K, K); draw(g, w, h); return canvasTex(c, rep); }\nfunction ctexAlt(w, h, draw, rep) {");
   if (h.includes('function ptex(w, h, fn, rep) { return ctex(w, h, ')) { must('function ptex(w, h, fn, rep) { return ctex(w, h, ', 'function ptex(w, h, fn, rep) { return ptexG(w, h, '); must('function ptex(', "function ptexG(w, h, draw, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return canvasTex(PS2.gross(c), rep); }\nfunction ptex("); }
   h = h.split('g.putImageData(id, 0, 0); return canvasTex(c, rep);').join('g.putImageData(id, 0, 0); return canvasTex(PS2.gross(c), rep);');
+  // Lichtkegel von Lampen: weich, schmales Ende an der Lampe
+  h = h.replace(/new THREE\.Mesh\(new THREE\.CylinderGeometry\((0\.0\d+), ([\d.]+), ([\d.]+), 10, 1, true\), new THREE\.MeshBasicMaterial\(\{ map: beamTex, transparent: true, opacity: ([\d.]+),[^}]*\}\)\);(\s*beam\.[^\n]*)/g, (_, a, b, l, op, rest) => `PS2.kegel(${a}, ${b}, ${l}, ${/rotation\.x = -Math/.test(rest) ? 0 : 1}, { opacity: ${op} });${rest}`);
   for (const [a, b] of EIGEN[page] || []) must(a, b);
   return h; };
 const EIGEN = {
+  'bahn.html': [['hoodUp: i % 5 === 2 });', 'hoodUp: i % 5 === 2 && i % 3 !== 1 });']],
   'hameln.html': [['r.userData = { a: rnd() * 6, d: rnd() }; RATS.add(r); }', 'r.userData = { a: rnd() * 6, d: rnd() }; { const K = new THREE.Group(); PS2.nager(K, M(null, 0x3a302a)); K.rotation.y = Math.PI / 2; r.children.forEach(c => c.visible = false); r.add(K); } RATS.add(r); }']],
   'frauholle.html': [['shoe: 0x2a2018, bun: true, apron: 0xe8e0d0 });', "shoe: 0x2a2018, haar: 'lang', longHair: true, apron: 0xe8e0d0 });"]],
   'lilie.html': [['0.15 + i * 0.06, 0, g); scene.add(g); return g; }', '0.15 + i * 0.06, 0, g); PS2.lilie(g); scene.add(g); return g; }'], ['wm, 0.06, 1.33, 0.44, HIND); }', 'wm, 0.06, 1.33, 0.44, HIND); PS2.hirschkuh(HIND, wm); }']],
