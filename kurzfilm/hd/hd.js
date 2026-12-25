@@ -185,7 +185,7 @@ export function installHD({ THREE, renderer, scene, cam, SHOT, TL, W, H, cfg = {
   const segs = [], _s1 = new V3(), _s2 = new V3(); const inClose = p => segs.some(([a, b, rr]) => { if (b.distanceToSquared(p) < rr * rr) return true; _s1.subVectors(b, a); const u = clamp(_s2.subVectors(p, a).dot(_s1) / Math.max(1e-6, _s1.lengthSq()), 0, 1); return _s2.copy(a).addScaledVector(_s1, u).distanceToSquared(p) < 0.2; });
   const cells = new Map(), CELL = { sprig: 999, grass: 13, leaf: 2, pebble: 2, debris: 2, ivy: 4 };
   function put(kind, p, nrm, s, color, owner, spin = R() * 6.28, alignUp = false) {
-    counts[kind] = counts[kind] || 0; if (counts[kind] >= CAP[kind]) return; const tr = owner && track.get(owner); if (tr && tr.moved && !['stain', 'crack'].includes(kind)) return;
+    counts[kind] = counts[kind] || 0; if (C.decals === 0 && (kind === 'stain' || kind === 'crack')) return; if (counts[kind] >= CAP[kind]) return; const tr = owner && track.get(owner); if (tr && tr.moved && !['stain', 'crack'].includes(kind)) return;
     if (C.nature === 0 && NAT.has(kind)) return; if (kind === 'splint' && C.litter < 1) return; if (C.litter < 1 && ['debris', 'paper'].includes(kind) && R() > C.litter) return;
     if (GROUND.has(kind)) { if (kind !== 'debris' && inClose(p)) return; const gx = Math.floor(p.x), gz = Math.floor(p.z); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const q of props.get((gx + i) + ',' + (gz + j)) || []) if (q.distanceToSquared(p) < (kind === 'grass' ? 0.16 : 0.3)) return; }
     const ck = kind + Math.floor(p.x / 0.7) + ',' + Math.floor(p.y / 0.7) + ',' + Math.floor(p.z / 0.7); const cn = cells.get(ck) || 0; if (cn >= (CELL[kind] || 1)) return; cells.set(ck, cn + 1); counts[kind]++;
