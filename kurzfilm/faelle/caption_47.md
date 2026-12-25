@@ -1,0 +1,17 @@
+Wo sind 100 Kilo Gold? 🪙
+📍 Berlin, Museumsinsel
+
+Eine einzige Münze. 100 Kilo schwer. Fast 4 Millionen Euro wert. Und die Diebe rollen sie einfach aus dem Museum.
+
+Sie kannten sogar das eine Fenster ohne Alarm. Aber woher?
+
+Drei Männer wurden verurteilt. Das Gold ist bis heute verschwunden.
+A: längst eingeschmolzen. B: noch ganz, irgendwo versteckt. Was glaubst du?
+
+❤️ Liken · 💬 Kommentieren · ➕ Folgen
+
+#truecrime #truecrimedeutsch #echterfall #berlin #goldmünze #mysterylost
+
+---
+Angepinnter Kommentar: Der Wachmann ahnt nichts. Aber hast du gesehen, wer hinter ihm steht? 👀
+Verstecktes Detail (nur für dich): die maskierte Gestalt im Fenster hinter dem Wachmann bei „Er ahnt nichts“

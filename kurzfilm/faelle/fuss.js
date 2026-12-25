@@ -31,7 +31,7 @@ function drawCaps(t) {   // TikTok-Untertitel: max. 4 Wörter, aktuelles Wort fa
 window.renderFrame = (f) => {
   const t = f / FPS; TT = t;
   const s = TL.shots.find(x => t >= x.t0 && t < x.t1) || TL.shots[TL.shots.length - 1];
-  SHOT[s.name](t - s.t0, Math.min(s.t1, TL.duration) - s.t0); schwenk(s, t);
+  SHOT[s.name](t - s.t0, Math.min(s.t1, TL.duration) - s.t0); if (typeof NACH !== 'undefined') NACH(); schwenk(s, t);
   renderer.render(scene, cam);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(renderer.domElement, 0, 0, W, H);

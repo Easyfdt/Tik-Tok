@@ -8,16 +8,18 @@ Stil: Film und Doku gemischt. Kurze Schnitte, schnelle Kamera mit ruhigem Auslau
 Grafik immer gleich: Bebas Neue, Weiß und ein Gelb, Marken kleben am Objekt, Zählwerk, 3D-Querschnitt.
 Vor dem Schreiben jeden Fall mit mindestens zwei Quellen prüfen.
 
-1. Wohin verschwanden die Räuber? (Berlin 1995, Tunnel) – fertig gebaut
-2. Wie kam er aus dem Gefängnis? (Willich 2008, Pappkarton)
-3. Warum mussten sie beide frei? (Berlin 2009, Zwillinge mit gleicher DNA)
-4. Wen jagte die Polizei jahrelang? (2009, die Spur kam vom Wattestäbchen)
-5. Wer vergiftete die Praline? (Worms 1954)
-6. Wie verschwand das Geld aus der Sandkiste? (Berlin, Erpresser der 90er)
-7. Wo sind 100 Kilo Gold? (Berlin 2017, Münze)
-8. Wer sprengte das Loch in die Gefängnismauer? (Celle 1978)
-9. Wie wurde ein Postbote Oberarzt? (Sachsen, 90er)
-10. Wie nahm ein Mann mit Uniform ein Rathaus ein? (Köpenick 1906)
+01 Wohin verschwanden die Räuber? (Berlin 1995)
+02 Warum lebt die Tote noch? (Braunschweig 1984 / Düsseldorf 2015) – neu
+03 Wie überlebt man diese Kiste? (Bayern 1976) – ersetzt die Zwillinge
+04 Warum fand sie niemand? (Heilbronn 2007)
+05 Für wen war die Praline? (Worms 1954)
+06 Wie wurde die Kiste leer? (Berlin 1993)
+07 Wo sind 100 Kilo Gold? (Berlin 2017)
+08 Wer sprengte die Mauer? (Celle 1978)
+09 Wer ist dieser Arzt? (Flensburg 1982 / Sachsen 1995)
+10 Mörderin oder Mutter? (Lübeck 1981) – ersetzt den Karton-Ausbruch
+11 Warum gehorchten alle? (Köpenick 1906)
+Regeln seit Akte 02: Schock im ersten Satz, nie Ort und Jahr zuerst; ein Mensch zum Mitfühlen; Stimme, Einblendung und Untertitel mit derselben Zahl; hell genug fürs Handy; Ausblick auf die nächste Akte; ein verstecktes Detail (siehe texte.py).
 Reserve: 5 Tonnen Nutella (Bad Hersfeld 2013), Tunnel Berlin 2013 (ungeklärt)
 
 ## Film 1, Entwurf

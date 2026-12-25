@@ -1,12 +1,17 @@
 Wohin verschwanden die Räuber? 🕳️
 📍 Berlin-Zehlendorf
 
-Juni 1995: Die Polizei umstellt eine Bank. 16 Geiseln, 17 Millionen Mark Forderung, dazu ein Hubschrauber. Nach mehr als 17 Stunden stürmt die Polizei. Alle Geiseln leben. Aber die Räuber sind weg.
+16 Geiseln sitzen in einer Bank fest. Draußen warten Scharfschützen. Die Räuber fordern 17 Millionen Mark und einen Hubschrauber.
 
-Unter dem Tresorraum lag ein Tunnel. Selbst gegraben, durch die Kanalisation, bis in eine gemietete Garage.
+Nach 17 Stunden stürmt die Polizei. Alle Geiseln leben. Aber von den Räubern fehlt jede Spur, denn der Hubschrauber war wohl nur Ablenkung.
 
-Ein großer Teil der Beute ist bis heute verschwunden. A: längst ausgegeben. B: noch irgendwo versteckt. Was glaubst du?
+Ein großer Teil der Beute ist bis heute verschwunden.
+A: längst ausgegeben. B: noch irgendwo versteckt. Was glaubst du?
 
 ❤️ Liken · 💬 Kommentieren · ➕ Folgen
 
-#truecrime #truecrimedeutsch #berlin #echterfall #mysterylost
+#truecrime #truecrimedeutsch #echterfall #berlin #tunnelraub #mysterylost
+
+---
+Angepinnter Kommentar: In einer Szene steht ein kleiner roter Hubschrauber. Wer hat ihn gesehen? 🚁
+Verstecktes Detail (nur für dich): roter Spielzeug-Hubschrauber im Regal der Garage
