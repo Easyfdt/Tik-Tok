@@ -86,3 +86,5 @@ const GRAFIK = {
 };
 function IMMER(t) { schluss(t, 'Ja, reicht', 'Niemals'); }
 PHA.userData.leer = 1;
+// Schlussbild: zurück zum eigenen Fall, keine Vorschau
+SHOT.ende = (u, D) => SHOT.frage(u, D);

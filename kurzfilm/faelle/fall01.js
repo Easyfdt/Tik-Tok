@@ -4,8 +4,8 @@ module.exports = { nn: 41, slug: 'der-tunnelraub', titel: 'Wohin verschwanden di
   zahlen: { sechzehn: '16', siebzehn: '17', 'fünf': '5', siebzig: '70', zweihundertsieben: '207' },
   shots: [['geiseln', ''], ['scharf', 'Scharfschützen'], ['halle_leer', 'Und trotzdem'], ['flug', 'plötzlich weg'], ['bank_weit', 'Berlin'], ['blau', 'Die Polizei umstellt'], ['front', 'Niemand kommt rein'], ['tuer', 'Niemand kommt raus'], ['nebenraum', 'Stell dir'], ['lauschen', 'Und du hörst'], ['wand', 'Klopfen'],
     ['raeuber', 'Die Räuber fordern'], ['heli', 'und einen Hubschrauber'], ['saecke', 'Über fünf'], ['still', 'Dann wird'], ['sturm2', 'Nach siebzehn'], ['frei', 'Alle Geiseln'], ['weg', 'Aber die'], ['keller', 'Die Antwort'], ['loch', 'Ein Loch'], ['schnitt', 'Siebzig'], ['kanal', 'Dazwischen'], ['garage', 'Und am Ende'], ['faecher', 'Zweihundertsieben'], ['heli2', 'Und der Hubschrauber'], ['kippe', 'Eine Zigarettenkippe'], ['tafel', 'die Ermittler'],
-    ['beute', 'Doch ein großer'], ['sack', 'bis heute verschwunden'], ['frage', 'Was glaubst'], ['geld', 'A'], ['wald', 'Oder B'], ['ende', 'Folg']],
-  marks: { A: 'A', B: 'Oder B', folg: 'Folg' },
+    ['beute', 'Doch ein großer'], ['sack', 'bis heute verschwunden'], ['frage', 'Was glaubst'], ['geld', 'A'], ['wald', 'Oder B'], ['ende', 'Das ist kein']],
+  marks: { A: 'A', B: 'Oder B', knopf: 'Folg Mystery' },
   ton({ S, marks, bed, one, hit, riser, at, TOTAL }) {
     bed('drone', 0, TOTAL, 0.45, ',lowpass=f=400'); bed('stadt', S('bank_weit').t0, S('nebenraum').t0, 0.35); bed('nacht', S('saecke').t0, S('sturm2').t0, 0.4); bed('room', S('nebenraum').t0, S('raeuber').t0, 0.5);
     hit(0.02, 0.7, 0.8); hit(S('halle_leer').t0, 0.72, 0.7); bed('heli', S('heli').t0, S('heli').t1, 0.5); hit(S('still').t0 + 0.1, 0.6, 0.6);

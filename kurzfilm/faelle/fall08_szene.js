@@ -76,3 +76,5 @@ const GRAFIK = {
   spitzel(u) { mk([-1.22 + u, 1.86, 1.7], 'Spitzel', '', u - 0.5, 70, -260); },
 };
 function IMMER(t) { schluss(t, 'Der Staat darf das', 'Niemals'); }
+// Schlussbild: zurück zum eigenen Fall, keine Vorschau
+SHOT.ende = (u, D) => SHOT.vierzig(u, D);

@@ -76,3 +76,5 @@ const GRAFIK = {
   weg(u) { ansage('Das Gold', 'verschwunden', u - 0.5, { kachel: 1 }); },
 };
 function IMMER(t) { schluss(t, 'Eingeschmolzen', 'Noch versteckt'); }
+// Schlussbild: zurück zum eigenen Fall, keine Vorschau
+SHOT.ende = (u, D) => SHOT.muenze(u, D);

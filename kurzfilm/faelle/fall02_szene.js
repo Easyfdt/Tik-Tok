@@ -92,3 +92,5 @@ const GRAFIK = {
   schweigt(u) { ansage('Grund', '?', u - 0.5, { px: 300 }); },
 };
 function IMMER(t) { schluss(t, 'Jeder darf gehen', 'Man muss sich melden'); }
+// Schlussbild: zurück zum eigenen Fall, keine Vorschau
+SHOT.ende = (u, D) => SHOT.haus(u, D);

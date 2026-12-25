@@ -80,3 +80,5 @@ const GRAFIK = {
   frei(u) { zaehl('Frei nach', 23, 'Jahren', u - 0.2, 0, { kachel: 1 }); },
 };
 function IMMER(t) { schluss(t, '23 Jahre reichen', 'Lebenslang'); }
+// Schlussbild: zurück zum eigenen Fall, keine Vorschau
+SHOT.ende = (u, D) => SHOT.schrank(u * 0.22, D);

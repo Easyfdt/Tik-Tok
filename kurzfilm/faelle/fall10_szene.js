@@ -73,3 +73,5 @@ const GRAFIK = {
 };
 function IMMER(t) { schluss(t, 'Ich verstehe sie', 'Falsch bleibt falsch'); }
 TV.userData.raum = null;
+// Schlussbild: zurück zum eigenen Fall, keine Vorschau
+SHOT.ende = (u, D) => SHOT.luebeck(u, D);

@@ -73,3 +73,5 @@ const GRAFIK = {
 };
 function IMMER(t) { schluss(t, 'Das Phantom', 'Der Fehler'); }
 SCH.userData.leer = 1;
+// Schlussbild: zurück zum eigenen Fall, keine Vorschau
+SHOT.ende = (u, D) => SHOT.karte1(u, D);

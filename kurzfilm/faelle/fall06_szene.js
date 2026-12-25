@@ -85,3 +85,5 @@ const GRAFIK = {
   haft(u) { zaehl('Urteil', 9, 'Jahre', u - 0.1, 0); },
 };
 function IMMER(t) { schluss(t, 'Ein Genie', 'Ein Verbrecher'); }
+// Schlussbild: zurück zum eigenen Fall, keine Vorschau
+SHOT.ende = (u, D) => SHOT.kiste(u, D);

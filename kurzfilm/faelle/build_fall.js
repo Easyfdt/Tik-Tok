@@ -25,6 +25,7 @@ const cl = s => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, ''); let ix = 0;
 const find = ph => { const q = ph.split(' ').map(cl); for (let i = ix; i < words.length; i++) if (q.every((x, k) => words[i + k] && cl(words[i + k][0]) === x)) { ix = i; return words[i][1]; } throw new Error('Anker fehlt: ' + ph); };
 const shots = C.shots.map(([name, ph], i) => ({ name, t0: i ? +(find(ph) - 0.1).toFixed(3) : 0 })); shots.forEach((s, i) => { s.t1 = shots[i + 1] ? shots[i + 1].t0 : TOTAL + 1; });
 const at = (ph, end) => { ix = 0; const t = find(ph); return end ? words[ix + ph.split(' ').length - 1][2] : t; }; const marks = {}; for (const k in C.marks || {}) marks[k] = at(...[].concat(C.marks[k]));
+marks.folg = shots[shots.length - 1].t0 + 0.1;
 // ---------- Untertitel ----------
 const subs = []; let cur = []; const flush = () => { if (cur.length) subs.push([cur[0][1], cur[cur.length - 1][2] + 0.35, cur.map(w => [C.zahlen?.[cl(w[0])] ? w[0].replace(/[A-Za-zÄÖÜäöüß]+/, C.zahlen[cl(w[0])]) : w[0], w[1]]), false]); cur = []; };
 words.forEach(w => { cur.push(w); if (/[.!?…,:]$/.test(w[0]) || cur.length >= 4) flush(); }); flush(); subs.forEach((s, i) => { if (subs[i + 1]) s[1] = Math.min(s[1], subs[i + 1][0]); });

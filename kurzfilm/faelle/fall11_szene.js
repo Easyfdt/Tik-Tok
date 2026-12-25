@@ -85,3 +85,5 @@ const GRAFIK = {
 };
 function IMMER(t) { schluss(t, 'Ja, sofort', 'Ich frage nach'); }
 ABT.userData.raum = null;
+// Schlussbild: zurück zum eigenen Fall, keine Vorschau
+SHOT.ende = (u, D) => { SHOT.bronze(u, D); cam.rotateX(0.2); };

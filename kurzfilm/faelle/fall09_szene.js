@@ -64,3 +64,5 @@ const GRAFIK = {
   best(u) { ansage('Sein Buch', 'Bestseller', u - 0.2, { kachel: 1 }); },
 };
 function IMMER(t) { schluss(t, 'Genialer Hochstapler', 'Ein Betrüger'); }
+// Schlussbild: zurück zum eigenen Fall, keine Vorschau
+SHOT.ende = (u, D) => SHOT.zeugnis(u, D);
