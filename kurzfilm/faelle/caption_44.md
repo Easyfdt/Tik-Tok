@@ -1,7 +1,9 @@
 Warum fand sie niemand? 🧬
-📍 Heilbronn
+📍 Heilbronn, Theresienwiese
 
-Ihre DNA war an 40 Tatorten, in Deutschland, Österreich und Frankreich. Die Zeitungen nannten sie das Phantom. Niemand hatte sie je gesehen.
+2007 wird auf der Theresienwiese in Heilbronn die Polizistin Michèle Kiesewetter erschossen. Am Streifenwagen: die DNA einer Unbekannten.
+
+Diese DNA war an 40 Tatorten, in Deutschland, Österreich und Frankreich. Die Zeitungen nannten sie das Phantom. Niemand hatte sie je gesehen.
 
 Dann taucht ihre DNA an einem Ort auf, an dem sie nicht sein kann. Und jemand stellt endlich die richtige Frage: Was war eigentlich an jedem Tatort dabei?
 

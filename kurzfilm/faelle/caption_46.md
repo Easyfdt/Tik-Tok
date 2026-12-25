@@ -1,9 +1,9 @@
 Wie wurde die Kiste leer? 📦
-📍 Berlin
+📍 Berlin, U-Bahnhof Britz-Süd
 
 Die Polizei bewacht eine Streusandkiste mit Lösegeld. Niemand geht hin. Und trotzdem ist sie plötzlich leer.
 
-Ein Kaufhaus-Erpresser hält Berlin in Atem. Er baut sich alles selbst, sogar einen kleinen Wagen auf Schienen. Rund 30 Übergaben gehen schief.
+Arno Funke, genannt Dagobert, erpresst Karstadt und hält die Polizei jahrelang in Atem. Er baut sich alles selbst, sogar einen kleinen Wagen auf Schienen. Rund 30 Übergaben gehen schief.
 
 Was war er für dich? A: Ein Genie. B: Ein Verbrecher.
 

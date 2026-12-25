@@ -467,7 +467,7 @@ const SHOT = {
   karte1(u, D) { karL(); NAD.forEach((q, i) => steck(q, KAR, ORTE40[i], u - 0.1 - i * 0.036)); gleit(u, D, [-1.0, 6.6, 7.2], [0.2, 5.6, 5.6], [0, 0, 0.7], [0.2, 0, 1.2], 54); },
   leer(u, D) { schL(); const p = schatten(steh(PHA, SCH, 0, -1.2, 0)); p.root.visible = u < 0.9; gleit(u, D, [0.2, 1.5, 2.0], [0, 1.5, 2.3], [0, 1.6, -1.2], null, 48); },
   heilbronn(u, D) { heiL(); const a = steh(PIN, HEI, -0.7, 1.0, 0.4), b = steh(POK, HEI, 0.4, 0.9, -0.5); a.R.sh.rotation.x = -0.5; a.R.el.rotation.x = -1.2; mimik(a, 0, 0.5); mimik(b, 0, 0.3); rein(u, D, [-5.5, 2.4, 9], [-2.4, 1.7, 5.4], [0, 1.5, 0], [0.0, 1.35, 0.6], 54); },
-  schuss(u, D) { heiL(); if (u < 1.35) { const a = steh(PIN, HEI, -0.7, 1.0, 0.1); mimik(a, 0, 0.45); a.blick = [0, 0]; nah(a, u, D, 0.35, 0.2, 1.15, 0.95, 40); } else { hemi.intensity *= 0.8; da(MUETZE, HEI, 0.2, 0, 1.4, 0.5); da(BLUM, HEI, -0.35, 0, 1.45, 0.4); gleit(u - 1.35, D - 1.35, [0.0, 0.75, 3.0], [-0.02, 0.62, 2.6], [-0.05, 0.05, 1.3], null, 42); } },
+  schuss(u, D) { heiL(); if (u < 3.3) { const a = steh(PIN, HEI, -0.7, 1.0, 0.1); mimik(a, 0, 0.45); a.blick = [0, 0]; nah(a, u, D, 0.35, 0.2, 1.15, 0.95, 40); } else { hemi.intensity *= 0.8; da(MUETZE, HEI, 0.2, 0, 1.4, 0.5); da(BLUM, HEI, -0.35, 0, 1.45, 0.4); gleit(u - 3.3, D - 3.3, [0.0, 0.75, 3.0], [-0.02, 0.62, 2.6], [-0.05, 0.05, 1.3], null, 42); } },
   kollege(u, D) { heiL(); lampe(0.6, 1.9, 0.6, 0x3a6cff, 6, 8); gleit(u, D, [3.8, 1.5, 4.4], [2.8, 1.35, 3.6], [0.6, 0.8, -0.3], null, 48); },
   spur(u, D) { heiL(); const p = steh(SPU, HEI, 0.62, 1.12, PI + 0.3); arme(p, -0.35, -0.4, -1.0, -0.55); p.head.rotation.x = 0.3; inHand(p, STAB, 'R', 0, -0.09, 0.03); STAB.scale.setScalar(1.6); STAB.rotation.x = 1.6; rein(u, D, [2.4, 1.8, 2.6], [1.75, 1.55, 1.9], [0.5, 1.2, 0.6], [0.5, 1.2, 0.6], 48); },
   computer(u, D) { labL(); rein(u, D, [0.9, 1.5, 1.2], [0.12, 1.12, 0.25], [0, 1.0, -0.75], [0.0, 1.05, -0.74], 48); },
@@ -494,6 +494,9 @@ const SHOT = {
 const GRAFIK = {
   karte1(u) { if (u > 0.2) { kachel(1090, 170, u); zeile('40 Tatorte', W / 2, 1225, 150, u - 0.2, GELB, 'center', 3); } },
   heilbronn(u) { ansage('Heilbronn', '25. April 2007', u - 0.2); },
+  schuss(u) { ansage('Polizistin', 'Michèle Kiesewetter', u - 1.5, { kachel: 1 }); },
+  arbeit(u) { ansage('Fabrik in', 'Oberfranken', u - 1.5, { kachel: 1 }); },
+  echt(u) { ansage('NSU', 'Mundlos und Böhnhardt', u - 3.2, { kachel: 1 }); },
   spur(u) { ansage('DNA-Spur', 'Unbekannte Frau', u - 1.3, { kachel: 1 }); },
   taten(u) { liste('Ihre Akte', [['Einbrüche', 0.05, 'x'], ['Überfälle', 0.75, 'x'], ['Morde', 1.45, 'x']], u); },
   laender(u) { liste('Tatorte in', [['Deutschland', 0.1, 'ok'], ['Österreich', 0.8, 'ok'], ['Frankreich', 1.5, 'ok']], u, { px: 78 }); },

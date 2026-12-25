@@ -74,6 +74,8 @@ const SHOT = {
 };
 const GRAFIK = {
   kaufhaus(u) { ansage('Berlin', '1993', u - 0.1, { px: 260 }); },
+  bombe(u) { ansage('Genannt Dagobert', 'Arno Funke', u - 0.2, { kachel: 1 }); },
+  geld(u) { ansage('U-Bahnhof', 'Britz-Süd', u - 1.9, { kachel: 1 }); },
   will(u) { ansage('Forderung', 'Über 1 Mio. DM', u - 0.25, { kachel: 1 }); },
   krank(u) { mk([-0.9, 0.95, -0.7], 'Lackdämpfe', '', u - 1.5, 20, 330); },
   unter(u) { mk([-0.05, -0.95, -0.5], 'Er', '', u - 0.35, 170, -60); },
@@ -81,7 +83,7 @@ const GRAFIK = {
   papier(u) { ansage('Beute', '0 DM', u - 0.3, { kachel: 1, px: 240 }); },
   echt(u) { ansage('Diesmal', '1,4 Mio. DM', u - 0.7, { kachel: 1 }); },
   dreissig(u) { kachel(158, 560, u); zaehl('Übergaben, rund', 30, '', u, 0, { ohne: 1 }); for (let i = 0; i < 30; i++) { const a = auf(u - 0.15 - i * 0.03, 0.2), x = 96 + (i % 10) * 98, y = 560 + Math.floor(i / 10) * 58; if (a <= 0) continue; ctx.globalAlpha = a; ctx.strokeStyle = GELB; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 15, y - 15); ctx.lineTo(x + 15, y + 15); ctx.moveTo(x + 15, y - 15); ctx.lineTo(x - 15, y + 15); ctx.stroke(); ctx.globalAlpha = 1; } },
-  zelle_t(u) { stempel('Gefasst', u - 1.0, 540, 330, 170); },
+  zelle_t(u) { ansage('Gefasst 1994', 'Johannisthal', u - 1.0, { kachel: 1 }); },
   haft(u) { zaehl('Urteil', 9, 'Jahre', u - 0.1, 0); },
 };
 function IMMER(t) { schluss(t, 'Ein Genie', 'Ein Verbrecher'); }
