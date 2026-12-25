@@ -8,7 +8,7 @@ Ganz Deutschland streitet über sie. Das Urteil: sechs Jahre, wegen Totschlags.
 Was denkst du? A: Ich kann sie verstehen. B: Falsch bleibt falsch.
 Bitte bleibt in den Kommentaren respektvoll.
 
-❤️ Liken · 💬 Kommentieren · ➕ Folgen
+Wenn du mehr echte Fälle willst, die richtig kurios sind, folg Mystery Lost.
 
 #truecrime #truecrimedeutsch #echterfall #lübeck #gerichtssaal #mysterylost
 

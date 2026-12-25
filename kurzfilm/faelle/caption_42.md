@@ -8,7 +8,7 @@ Warum lebt die Tote noch? 🚪
 Warum sie ging, hat sie der Polizei nicht gesagt.
 A: Jeder darf einfach gehen. B: Man muss sich melden. Was denkst du?
 
-❤️ Liken · 💬 Kommentieren · ➕ Folgen
+Wenn du mehr echte Fälle willst, die richtig kurios sind, folg Mystery Lost.
 
 #truecrime #truecrimedeutsch #echterfall #vermisst #braunschweig #mysterylost
 

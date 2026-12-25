@@ -7,7 +7,7 @@ Dann taucht ihre DNA an einem Ort auf, an dem sie nicht sein kann. Und jemand st
 
 Was ist schlimmer? A: Ein Phantom, das keiner sieht. B: Ein Fehler, den keiner sieht.
 
-❤️ Liken · 💬 Kommentieren · ➕ Folgen
+Wenn du mehr echte Fälle willst, die richtig kurios sind, folg Mystery Lost.
 
 #truecrime #truecrimedeutsch #echterfall #heilbronn #dna #mysterylost
 

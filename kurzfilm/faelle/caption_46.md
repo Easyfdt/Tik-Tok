@@ -7,7 +7,7 @@ Ein Kaufhaus-Erpresser hält Berlin in Atem. Er baut sich alles selbst, sogar ei
 
 Was war er für dich? A: Ein Genie. B: Ein Verbrecher.
 
-❤️ Liken · 💬 Kommentieren · ➕ Folgen
+Wenn du mehr echte Fälle willst, die richtig kurios sind, folg Mystery Lost.
 
 #truecrime #truecrimedeutsch #echterfall #berlin #neunziger #mysterylost
 

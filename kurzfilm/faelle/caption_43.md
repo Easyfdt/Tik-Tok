@@ -1,14 +1,14 @@
 Wie überlebt man diese Kiste? 📦
-📍 Bayern, Übergabe in München
+📍 Freising und München
 
 Er ist fast zwei Meter groß. Die Kiste, in der er gefangen liegt, misst keine eins fünfzig. Und sie hat eine Stromfalle, die auf Lärm reagiert.
 
-1976 wird ein Student entführt. Die Forderung: 21 Millionen Mark. Er überlebt schwer verletzt.
+1976 wird der Student Richard Oetker entführt, Sohn der bekannten Unternehmerfamilie. Die Forderung: 21 Millionen Mark. Er überlebt schwer verletzt.
 
 Am Ende verrät den Täter etwas, an das er nicht gedacht hat: seine eigene Stimme.
 15 Jahre Haft. Reicht das? A: Ja. B: Niemals.
 
-❤️ Liken · 💬 Kommentieren · ➕ Folgen
+Wenn du mehr echte Fälle willst, die richtig kurios sind, folg Mystery Lost.
 
 #truecrime #truecrimedeutsch #echterfall #bayern #münchen #mysterylost
 

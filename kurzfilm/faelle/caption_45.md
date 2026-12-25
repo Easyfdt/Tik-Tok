@@ -8,7 +8,7 @@ Worms, 1954. Die Ärzte stehen vor einem Rätsel, bis ein Professor auf etwas te
 Das Urteil: dreimal lebenslang. Nach 23 Jahren kam die Täterin frei.
 A: 23 Jahre sind genug. B: Lebenslang heißt lebenslang. Was findest du?
 
-❤️ Liken · 💬 Kommentieren · ➕ Folgen
+Wenn du mehr echte Fälle willst, die richtig kurios sind, folg Mystery Lost.
 
 #truecrime #truecrimedeutsch #echterfall #worms #kriminalfall #mysterylost
 

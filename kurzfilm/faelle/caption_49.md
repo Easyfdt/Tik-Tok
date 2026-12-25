@@ -7,7 +7,7 @@ Zeugnis gefälscht, Zulassung gefälscht. Man bietet ihm sogar einen Chefarztpos
 
 Was war er? A: Ein genialer Hochstapler. B: Ein gefährlicher Betrüger.
 
-❤️ Liken · 💬 Kommentieren · ➕ Folgen
+Wenn du mehr echte Fälle willst, die richtig kurios sind, folg Mystery Lost.
 
 #truecrime #truecrimedeutsch #echterfall #hochstapler #sachsen #mysterylost
 

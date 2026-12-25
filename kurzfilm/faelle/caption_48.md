@@ -7,7 +7,7 @@ Ein bisschen zu gut. Erst acht Jahre später finden Journalisten heraus, wer die
 
 Was denkst du? A: Der Staat darf so tricksen. B: Niemals.
 
-❤️ Liken · 💬 Kommentieren · ➕ Folgen
+Wenn du mehr echte Fälle willst, die richtig kurios sind, folg Mystery Lost.
 
 #truecrime #truecrimedeutsch #echterfall #celle #zeitgeschichte #mysterylost
 

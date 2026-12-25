@@ -8,7 +8,7 @@ Sie kannten sogar das eine Fenster ohne Alarm. Aber woher?
 Drei Männer wurden verurteilt. Das Gold ist bis heute verschwunden.
 A: längst eingeschmolzen. B: noch ganz, irgendwo versteckt. Was glaubst du?
 
-❤️ Liken · 💬 Kommentieren · ➕ Folgen
+Wenn du mehr echte Fälle willst, die richtig kurios sind, folg Mystery Lost.
 
 #truecrime #truecrimedeutsch #echterfall #berlin #goldmünze #mysterylost
 

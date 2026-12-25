@@ -1,14 +1,14 @@
 Wohin verschwanden die Räuber? 🕳️
 📍 Berlin-Zehlendorf
 
-16 Geiseln sitzen in einer Bank fest. Draußen warten Scharfschützen. Die Räuber fordern 17 Millionen Mark und einen Hubschrauber.
+16 Geiseln sitzen in einer Commerzbank fest. Draußen warten Scharfschützen. Die Räuber fordern 17 Millionen Mark und einen Hubschrauber.
 
 Nach 17 Stunden stürmt die Polizei. Alle Geiseln leben. Aber von den Räubern fehlt jede Spur, denn der Hubschrauber war wohl nur Ablenkung.
 
 Ein großer Teil der Beute ist bis heute verschwunden.
 A: längst ausgegeben. B: noch irgendwo versteckt. Was glaubst du?
 
-❤️ Liken · 💬 Kommentieren · ➕ Folgen
+Wenn du mehr echte Fälle willst, die richtig kurios sind, folg Mystery Lost.
 
 #truecrime #truecrimedeutsch #echterfall #berlin #tunnelraub #mysterylost
 
