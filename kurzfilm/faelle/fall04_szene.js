@@ -72,3 +72,4 @@ const GRAFIK = {
   jahre(u) { zaehl('Jagd', 2, 'Jahre', u - 0.2, 0, { kachel: 1 }); },
 };
 function IMMER(t) { schluss(t, 'Das Phantom', 'Der Fehler'); }
+SCH.userData.leer = 1;

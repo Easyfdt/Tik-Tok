@@ -1,4 +1,5 @@
 // ================= Akte 3: Die Kiste =================
+const JAHR = 1976; const WINTER = 1;
 const KIS = neu(), PAR = neu(), VIL = neu(), GAR = neu(), STA = neu(), WAL = neu(), PLA = neu(), WOH = neu(), SAA = neu(), WEG = neu(), PHA = neu();
 // Kiste 1,45 m × 0,70 m; vorn offen = Schnitt
 const kiste = (G, x, y, z, offen) => { const g = new THREE.Group(); g.position.set(x, y, z); G.add(g); const m = FM('holz', 3, 1, 0xd8ac7c); for (let i = 0; i < 4; i++) for (const s of offen ? [-1] : [-1, 1]) R5(1.45, 0.16, 0.03, 0.006, m, 0, 0.1 + i * 0.17, s * 0.36, g); for (let i = 0; i < 4; i++) for (const s of [-1, 1]) R5(0.03, 0.16, 0.7, 0.006, m, s * 0.74, 0.1 + i * 0.17, 0, g); box(1.48, 0.03, 0.74, m, 0, 0, 0, g); if (!offen) for (let i = 0; i < 4; i++) R5(1.47, 0.03, 0.17, 0.006, m, 0, 0.72, -0.27 + i * 0.18, g); else { R5(1.47, 0.03, 0.17, 0.006, m, 0, 0.72, -0.27, g); R5(1.48, 0.03, 0.03, 0.006, m, 0, 0.005, 0.36, g); } for (const s of [-0.45, 0.45]) R5(0.06, 0.74, 0.02, 0.006, MM.metall, s, 0.36, -0.385, g); return g; };
@@ -84,3 +85,4 @@ const GRAFIK = {
   gericht(u) { zaehl('Urteil', 15, 'Jahre', u - 0.2, 0, { kachel: 1 }); },
 };
 function IMMER(t) { schluss(t, 'Ja, reicht', 'Niemals'); }
+PHA.userData.leer = 1;

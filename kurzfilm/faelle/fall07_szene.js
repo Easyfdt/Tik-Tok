@@ -1,4 +1,5 @@
 // ================= Akte 7: Die Goldmünze =================
+const JAHR = 2017; const WINTER = 1;
 const MUS = neu(), GLE = neu(), INS = neu(), SAA = neu(), PLA = neu(), KEL = neu(), MAU = neu(), SCHM = neu();
 const SAND = FM('beton', 3, 2, 0xd0bc98), SANDD = FM('beton', 1, 1, 0xb8a484);
 // ---------- Museum an der Spree ----------

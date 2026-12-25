@@ -1,4 +1,5 @@
 // ================= Akte 11: Der falsche Hauptmann =================
+const JAHR = 1906;
 const WER = neu(), RAT = neu(), STR = neu(), ZEL = neu(), PLA = neu(), BAH = neu(), ABT = neu(), AMT = neu(), FLU = neu();
 // ---------- Schusterwerkstatt ----------
 raum(WER, { b: 4.6, t: 4.4, wand: 0xb89a70, bo: 'holz', bf: 0x9a7650, sockel: 1 }); tisch(WER, -1.15, -1.3, 1.6, 0.75, 0.74, DUNKELH); fenster(WER, -1.1, 1.65, -2.19, 1.2, 1.2, 0, TAGM); regal(WER, 1.45, -2.0, 0, 1.2, 1.9, 'leer', DUNKELH); haenge(WER, 0, 2.15, -0.6, 1, 0x3a4a40); stuhl(WER, -1.15, -0.55, PI, DUNKELH, 0x6a4a32);
@@ -83,3 +84,4 @@ const GRAFIK = {
   bronze(u) { ansage('Köpenick', 'Bis heute', u - 0.4); },
 };
 function IMMER(t) { schluss(t, 'Ja, sofort', 'Ich frage nach'); }
+ABT.userData.raum = null;

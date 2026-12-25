@@ -1,4 +1,5 @@
 // ================= Akte 8: Das Loch in der Mauer =================
+const JAHR = 1978;
 const MAU = neu(), KNA = neu(), ZEL = neu(), PLA = neu(), STR = neu(), RED = neu(), AMT = neu(), FLU = neu();
 // ---------- Mauer mit Loch ----------
 boden(60, 40, FM('erde', 20, 14, 0x74805a), 0, 0, 0, MAU); boden(60, 3, FM('beton', 20, 1, 0xa8a498), 0, 0.012, 7.2, MAU); mauer(MAU, 50, 5.4, 0); wachturm(MAU, 8, -4, 8); box(3, 3, 0.05, MM.schwarz, 0, 1.4, -1.6, MAU); const BRO = []; for (let i = 0; i < 46; i++) { const s = 0.03 + rnd() * rnd() * 0.17; const q = PS2.mesh(new THREE.DodecahedronGeometry(s, 0), FM('ziegel', 0.2, 0.2, 0xd8c4b4), MAU, (rnd() - 0.5) * 2.1, s * 0.6, 0.15 + rnd() * 1.5); q.rotation.set(rnd() * 3, rnd() * 3, 0); BRO.push(q); } for (const x of [-9, -5, 11]) baum(x, 10, 7, MAU, 0x34482c);
@@ -7,7 +8,7 @@ const qualm = (u, k = 1) => QU.forEach((s, i) => { s.visible = k > 0; const [a, 
 RESET.push(() => { qualm(0, 0); BRO.forEach(b => { b.visible = true; }); LOCHZ.visible = false; });
 const LOCHZ = new THREE.Group(); MAU.add(LOCHZ); { const q = plane(1.0, 1.0, FM('ziegel', 0.385, 0.385, 0xd8c4b4), 0, 0.85, 0.004, 0, LOCHZ); }
 // ---------- Gefängnis von außen (Tag) ----------
-boden(90, 60, FM('erde', 30, 20, 0x76865a), 0, 0, 0, KNA); boden(90, 6, FM('asphalt', 22, 1.5, 0xc0c0c0), 0, 0.012, 9, KNA); mauer(KNA, 70, 5); haus(KNA, -4, -7, 30, 13, 10, 0xc8a88c, { licht: 0, dh: 4 }); haus(KNA, 16, -9, 12, 11, 10, 0xc0a084, { licht: 0, dh: 3.4 }); wachturm(KNA, 6.5, -2.4, 8.5); for (const x of [-14, -9, 14]) baum(x, 4.5, 6, KNA, 0x4a6a34);
+boden(90, 60, FM('erde', 30, 20, 0x76865a), 0, 0, 0, KNA); boden(90, 6, FM('asphalt', 22, 1.5, 0xc0c0c0), 0, 0.012, 9, KNA); mauer(KNA, 70, 5); haus(KNA, -4, -7, 30, 13, 10, 0xc8a88c, { licht: 0, dh: 4, karg: 1 }); haus(KNA, 16, -9, 12, 11, 10, 0xc0a084, { licht: 0, dh: 3.4, karg: 1 }); wachturm(KNA, 6.5, -2.4, 8.5); for (const x of [-14, -9, 14]) baum(x, 4.5, 6, KNA, 0x4a6a34);
 zelle(ZEL); platte(PLA, 0x6a5444);
 // ---------- Straße mit Wagen ----------
 strasseB(STR); [[-14, 13, 9, 0xb8ac94], [0, 14, 10, 0xc4b698], [14.5, 13, 9, 0xb0a08c]].forEach(([x, b, h, f]) => haus(STR, x, 0, b, h, 8, f, { tuer: 2, licht: 0.2 })); laterne(STR, 3.4, 2.2, 1); const BENZ = ding(g => { const a = auto({ farbe: 0x9aa4ac }); g.add(a); });

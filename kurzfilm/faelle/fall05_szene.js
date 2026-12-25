@@ -1,4 +1,5 @@
 // ================= Akte 5: Die Praline =================
+const JAHR = 1954; const WINTER = 1;
 const KUE = neu(), STR = neu(), LAB = neu(), FRI = neu(), SAA = neu(), TOR = neu(), PLA = neu(), NAC = neu();
 // ---------- Küche 1954 ----------
 raum(KUE, { b: 5.4, t: 5, h: 2.7, wand: 0xd8c898, bo: 'fliese', bf: 0xc89a78, br: 1.3 }); const KT = tuer(KUE, 1.75, -2.49, 0, 0xc8b890); fenster(KUE, -1.55, 1.55, -2.49, 1.2, 1.2, 0, TAGM);
