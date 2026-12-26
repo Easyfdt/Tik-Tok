@@ -80,6 +80,7 @@ const GRAFIK = {
   verhoer(u) { stempel('Mord gestanden', u - 0.9, W / 2, 1160, 130); },
   tuer(u) { mk([-0.02, 1.35, -1.95], 'Die Tote', '', u - 0.9, 110, 420); },
   strasse(u, D) { ansage('Braunschweig', '26. Juli 1984', u - 0.2); }, praxis() {},
+  bus(u) { ansage('Vermisst', 'Petra P.', u - 0.2, { kachel: 1 }); },
   suche(u) { ansage('Suche', 'Keine Spur', u - 0.4); },
   verhoer2(u) { ansage('Verdächtiger', 'schon verurteilt', u - 0.4); },
   zurueck(u) { stempel('Widerrufen', u - 0.7, W / 2, 760, 170); },

@@ -1,9 +1,9 @@
 Wohin verschwanden die Räuber? 🕳️
 📍 Berlin-Zehlendorf
 
-16 Geiseln sitzen in einer Commerzbank fest. Draußen warten Scharfschützen. Die Räuber fordern 17 Millionen Mark und einen Hubschrauber.
+16 Geiseln sitzen in der Commerzbank in der Breisgauer Straße fest. Draußen warten Scharfschützen. Die Räuber fordern 17 Millionen Mark und einen Hubschrauber.
 
-Nach 17 Stunden stürmt die Polizei. Alle Geiseln leben. Aber von den Räubern fehlt jede Spur, denn der Hubschrauber war wohl nur Ablenkung.
+Nach 17 Stunden stürmt die Polizei. Alle Geiseln leben. Aber von den Räubern fehlt jede Spur, denn der Hubschrauber war wohl nur Ablenkung. Ihr Tunnel führte zu einer Garage in der Matterhornstraße.
 
 Ein großer Teil der Beute ist bis heute verschwunden.
 A: längst ausgegeben. B: noch irgendwo versteckt. Was glaubst du?

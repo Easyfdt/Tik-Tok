@@ -1,7 +1,7 @@
 Warum lebt die Tote noch? 🚪
 📍 Braunschweig und Düsseldorf
 
-1984 geht eine Studentin zum Zahnarzt und verschwindet. Ein Mann gesteht sogar den Mord. Fünf Jahre später wird sie amtlich für tot erklärt.
+1984 geht die Studentin Petra P. in Braunschweig zum Zahnarzt und verschwindet. Ein Mann gesteht sogar den Mord. Fünf Jahre später wird sie amtlich für tot erklärt.
 
 31 Jahre nach ihrem Verschwinden gibt es einen Einbruch in Düsseldorf. Die Polizei fragt die Mieterin nach ihrem Ausweis. Und dann sagt sie, wer sie wirklich ist.
 

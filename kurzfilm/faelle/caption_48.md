@@ -1,7 +1,7 @@
 Wer sprengte die Mauer? 💥
-📍 Celle
+📍 Celle, Niedersachsen
 
-1978 reißt eine Bombe ein Loch in eine Gefängnismauer. Alle glauben sofort: Hier sollte ein Terrorist befreit werden. Fluchtauto, falsche Pässe, Werkzeug, alles passt.
+1978 reißt eine Bombe ein Loch in die Gefängnismauer von Celle. Alle glauben sofort: Hier sollte der Terrorist Sigurd Debus befreit werden. Fluchtauto, falsche Pässe, Werkzeug, alles passt.
 
 Ein bisschen zu gut. Erst acht Jahre später finden Journalisten heraus, wer die Bombe wirklich gelegt hat.
 

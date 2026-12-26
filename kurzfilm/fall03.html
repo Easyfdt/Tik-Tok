@@ -502,6 +502,7 @@ const SHOT = {
 };
 const zart0 = k => { k = clamp(k, 0, 1); return k * k; };
 const GRAFIK = {
+  entf(u) { ansage('Entführt in Freising', 'Richard Oetker', u - 1.0, { kachel: 1 }); },
   masse(u) { if (u > 0.3) { ctx.fillStyle = 'rgba(9,10,12,0.74)'; ctx.beginPath(); ctx.roundRect(70, 1110, W - 140, 148, 18); ctx.fill(); zeile('Er 1,94 m', 110, 1220, 104, u - 0.3, HELL); zeile('Kiste 1,45 m', W - 110, 1220, 104, u - 1.0, GELB, 'right'); } },
   parkplatz(u) { ansage('Bayern', '14. Dezember 1976', u - 0.2, { kachel: 1 }); },
   summe(u) { zaehl('Forderung', 21, 'Mio. Mark', u - 0.2, 0, { kachel: 1 }); },
@@ -509,13 +510,13 @@ const GRAFIK = {
   falle(u) { mk([0.6, 1.0, -0.33], 'Stromfalle', '', u - 0.5, -60, -300); },
   sek(u, D) { kachel(190, 260, u); txt('Strom', 70, 262, 62, GELB, 'left', 3); txt('10 Sekunden', 64, 370, 130); ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fillRect(70, 400, W - 140, 16); ctx.fillStyle = '#ff5a46'; ctx.fillRect(70, 400, (W - 140) * clamp(u / D, 0, 1), 16); },
   ueberlebt(u) { ansage('Er', 'überlebt', u - 0.15); },
-  stachus(u) { ansage('München', 'unter der Erde', u - 0.3, { kachel: 1 }); },
+  stachus(u) { ansage('München', 'Unter dem Stachus', u - 0.3, { kachel: 1 }); },
   weg(u) { ansage('Lösegeld', 'weg', u - 0.4, { kachel: 1 }); },
   aussen(u) { mk([1.0, 1.05, -2.9], 'Von außen', 'nicht zu öffnen', u - 0.4, -60, 420); },
   frei(u) { zaehl('Nach', 47, 'Stunden frei', u - 0.2, 0); },
   band(u) { ansage('Beweis', 'seine Stimme', u - 0.6, { kachel: 1 }); },
   anruf(u) { ansage('Telefonansage', 'Wer kennt ihn?', u - 0.4, { kachel: 1 }); },
-  nachbar(u) { stempel('Erkannt', u - 0.5, W / 2, 1180, 140, -0.08, GELB); },
+  nachbar(u) { ansage('Die Stimme von', 'Dieter Zlof', u - 1.4, { kachel: 1 }); },
   gericht(u) { zaehl('Urteil', 15, 'Jahre', u - 0.2, 0, { kachel: 1 }); },
 };
 function IMMER(t) { schluss(t, 'Ja, reicht', 'Niemals'); }

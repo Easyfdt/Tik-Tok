@@ -54,7 +54,7 @@ const SHOT = {
   woher(u, D) { gleL(); FLU.forEach((f, i) => { f.rotation.y = (i ? 1 : -1) * 1.5; }); zoom(u, D, [0.2, 2.6, 4.8], [0, 3.2, 0.6], [0, 3.1, -3.4], [0, 3.6, -3.4], 48); },
   einer(u, D) { insT(); da(GOLD, INS, 0, 0.96, -1.2, 0); const p = steh(KOL, INS, 0.95, -0.4, -0.15); p.head.rotation.y = -0.6 + 0.5 * ease((u - 1) / 1.2); p.blick = [-0.2, 0]; gleit(u, D, [-0.7, 1.6, 2.5], [0.2, 1.55, 1.6], [0.6, 1.4, -0.6], [0.75, 1.45, -0.6], 48); },
   kollege(u, D) { insT(); const p = steh(WAE, INS, -0.27, 0.6, 0.45), q = steh(KOL, INS, 0.31, 0.6, -0.35); mimik(p, 0, 0.4); mimik(q, 0, 0.12); p.head.rotation.y = 0.35; q.blick = [0, 0]; rein(u, D, [0, 1.6, 4.0], [0.05, 1.56, 3.4], [0.02, 1.5, 0.6], [0.02, 1.52, 0.6], 44); },
-  urteil(u, D) { zeig(SAA, 1, 0, 0.008, 0x3a3226); saalL(); RI.forEach((q, i) => sitz(q, SAA, -1.35 + i * 1.35, -5.45, 0, 0.32)); ANG.forEach((q, i) => steh(q, SAA, -0.72 + i * 0.72, -1.15, PI)); rein(u, D, [1.9, 2.0, 2.0], [0.7, 1.95, 1.3], [0, 1.6, -5], null, 54); },
+  urteil(u, D) { zeig(SAA, 1, 0, 0.008, 0x3a3226); saalL(); RI.forEach((q, i) => sitz(q, SAA, -1.35 + i * 1.35, -5.45, 0, 0.32)); ANG.forEach((q, i) => steh(q, SAA, -0.72 + i * 0.72, -1.15, PI)); rein(u, D, [1.1, 2.1, 3.2], [0.25, 2.0, 2.6], [0, 1.6, -5], null, 54); },
   weg(u, D) { insL(0.75); VIT.visible = false; scherben(9); gleit(u, D, [0.6, 1.75, 1.6], [0.3, 1.6, 0.9], [0, 1.0, -1.2], null, 50); },
   saege(u, D) { plL(); da(STU, PLA, 0.06, 0.003, -0.05, 0.3); da(SAG, PLA, -0.04, 0.003, 0.4, 0.35); rein(u, D, [0.4, 1.35, 1.1], [0.1, 1.05, 0.75], [0, 0, 0.06], null, 48); },
   ring(u, D) { zeig(SCHM, 0.95, 0, 0.01, 0x1e2428); lampe(0, 1.8, -0.1, 0xffe0b0, 6, 6); lampe(-1.6, 1.8, 1.4, 0xe0ecff, 5, 7); lampe(1.5, 1.9, 1.2, 0xfff0dc, 5, 7); gleit(u, D, [-0.95, 1.3, 0.35], [0.05, 1.22, 0.05], [-0.75, 1.0, -0.6], [-0.25, 1.0, -0.6], 40); },
@@ -66,13 +66,14 @@ const SHOT = {
 };
 const AXT = ding(g => { zyl(0.017, 0.019, 0.62, FM('holz', 1, 1, 0xc08a50), 0, 0.2, 0, g, 12); R5(0.05, 0.11, 0.2, 0.012, MM.stahl, 0, 0.47, 0.05, g); });
 const GRAFIK = {
-  museum(u) { ansage('Berlin', 'März 2017', u - 0.1); },
+  museum(u) { ansage('Berlin, März 2017', 'Bode-Museum', u - 0.1); },
   wert(u) { ansage('Goldwert', 'Fast 4 Mio. €', u - 0.2, { kachel: 1 }); },
   alarm(u) { mk([0, 3.9, -3.4], 'Ohne Alarm', '', u - 0.1, 110, -330); },
   wache(u) { mk([-2.4 + u * 0.85, 1.75, 0.5], 'Wachmann', '', u - 0.35, 60, -240); },
+  einer(u) { ansage('Aufsicht', 'Denis W.', u - 1.2, { kachel: 1 }); },
   woher(u) { const a = auf(u - 0.5, 0.4); if (a > 0) { ctx.save(); ctx.globalAlpha = a; txt('?', W / 2, 560, 420, GELB, 'center'); ctx.restore(); } },
   kollege(u) { stempel('Insider', u - 0.35, 700, 400, 150); },
-  urteil(u) { ansage('Verurteilt', '3 Männer', u - 0.15, { kachel: 1 }); },
+  urteil(u) { liste('Verurteilt', [['Denis W.', 0.5, ''], ['Ahmed R.', 1.4, ''], ['Wissam R.', 2.3, '']], u, { px: 78 }); },
   weg(u) { ansage('Das Gold', 'verschwunden', u - 0.5, { kachel: 1 }); },
 };
 function IMMER(t) { schluss(t, 'Eingeschmolzen', 'Noch versteckt'); }

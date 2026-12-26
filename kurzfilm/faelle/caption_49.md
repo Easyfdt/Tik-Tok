@@ -1,7 +1,7 @@
 Wer ist dieser Arzt? 🩺
-📍 Sachsen und Flensburg
+📍 Zschadraß (Sachsen) und Flensburg
 
-Er ist Oberarzt in der Psychiatrie. Er schreibt Gutachten für Gerichte. Und eigentlich ist er Postbote.
+Er ist Oberarzt in der Psychiatrie. Er schreibt Gutachten für Gerichte. Und eigentlich ist er Postbote: Gert Postel.
 
 Zeugnis gefälscht, Zulassung gefälscht. Man bietet ihm sogar einen Chefarztposten an. Bis bei einem Familienbesuch zufällig sein Name fällt.
 

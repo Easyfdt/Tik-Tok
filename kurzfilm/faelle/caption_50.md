@@ -1,7 +1,7 @@
 Mörderin oder Mutter? ⚖️
 📍 Lübeck
 
-Lübeck, 1981. Eine Mutter sitzt im Gericht dem Mann gegenüber, der ihre Tochter getötet hat. Sie hört zu. Einen Tag. Zwei Tage. Am dritten Tag hat sie eine Pistole dabei.
+Lübeck, 1981. Marianne Bachmeier sitzt im Gericht dem Mann gegenüber, der ihre Tochter Anna getötet hat: Klaus Grabowski. Sie hört zu. Einen Tag. Zwei Tage. Am dritten Tag hat sie eine Pistole dabei.
 
 Ganz Deutschland streitet über sie. Das Urteil: sechs Jahre, wegen Totschlags.
 

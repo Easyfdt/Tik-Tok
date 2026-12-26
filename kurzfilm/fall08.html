@@ -498,12 +498,12 @@ const SHOT = {
   ende(u, D) { zeig(FLU, 1.0, 0, 0.008, 0x2a302c); lampe(0, 2.1, -1.4, 0xfff4e0, 7, 8); lampe(0, 2.2, 2.0, 0xe8f4ff, 6, 8); const k = Math.min(2.6, u * 0.75), p = geh(POST, FLU, 0, -3.2 + k, 0, 5, k < 2.6 ? 0.32 : 0.03); inHand(p, TASCH, 'L', 0, -0.2, 0); mimik(p, 0, 0.35); gleit(u, D, [0.5, 1.6, 3.2], [0.3, 1.6, 2.4], [0, 1.75, -1.6], [0, 1.85, -1.0], 48); },
 };
 const GRAFIK = {
-  gefaengnis(u) { ansage('Celle', 'Juli 1978', u - 0.1); },
-  mann(u) { mk([-0.45, 1.5, -0.4], 'Verurteilter Terrorist', '', u - 0.4, 60, -300); },
+  gefaengnis(u) { ansage('Celle, Niedersachsen', 'Juli 1978', u - 0.1); },
+  mann(u) { ansage('Verurteilter Terrorist', 'Sigurd Debus', u - 1.6, { kachel: 1 }); },
   mercedes(u) { mk([0.6, 1.2, 5.6], 'Gestohlen', '', u - 0.1, 60, -330); },
   zu(u) { stempel('Zu perfekt', u - 0.1, 540, 420, 170); },
   nein(u) { stempel('Abgelehnt', u - 0.1, 540, 860, 190); },
-  leer(u) { ansage('April 1981', 'Er stirbt', u - 0.5, { kachel: 1 }); },
+  leer(u) { ansage('Hamburg, April 1981', 'Er stirbt', u - 0.5, { kachel: 1 }); },
   presse(u) { ansage('Enttarnt', '1986', u - 0.1, { kachel: 1, px: 240 }); },
   gestellt(u) { liste('Alles gestellt', [['Das Auto', 0, 'x'], ['Die Pässe', 0.55, 'x'], ['Das Werkzeug', 1.15, 'x']], u - 0.05); },
   vierzig(u) { mass([-0.2, 0.6, 0.02], [0.2, 0.6, 0.02], '40 cm', u - 0.9, 0, 130); },

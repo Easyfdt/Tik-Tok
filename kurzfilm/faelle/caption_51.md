@@ -1,7 +1,7 @@
 Warum gehorchten alle? 🎖️
 📍 Berlin-Köpenick
 
-1906 zieht sich ein Schuster eine gebrauchte Uniform an. Stunden später verhaftet er einen Bürgermeister. Und alle gehorchen.
+1906 zieht sich der Schuster Wilhelm Voigt eine gebrauchte Uniform an. Stunden später verhaftet er Georg Langerhans, den Bürgermeister von Köpenick. Und alle gehorchen.
 
 Soldaten folgen ihm, die Polizei sperrt für ihn die Straße, und die Stadtkasse nimmt er gegen Quittung mit. Kein Mensch fragt, wer er eigentlich ist.
 

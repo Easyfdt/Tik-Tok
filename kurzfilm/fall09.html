@@ -489,11 +489,12 @@ const SHOT = {
   ende(u, D) { zeig(GER, 0.95, 0, 0.01, 0x2a2418); lampe(0, 2.4, -1.6, 0xffe4b8, 6, 8); lampe(0.6, 2.0, 1.6, 0xe8ecf4, 5, 7); const k = Math.min(2.2, u * 0.7), p = geh(MAMA, GER, -0.25, 0.6 - k, PI, 5, k < 2.2 ? 0.3 : 0.03); inHand(p, PIST, 'R', 0, -0.1, 0.03); gleit(u, D, [0.9, 1.3, 2.9], [0.75, 1.25, 1.6], [0.02, 1.5, -0.8], [0.02, 1.45, -1.2], 48); },
 };
 const GRAFIK = {
-  sachsen(u) { ansage('Zschadraß, Sachsen', '1995', u - 0.1); },
+  sachsen(u) { ansage('Sachsen, 1995', 'Zschadraß', u - 0.1); },
   zeugnis(u) { stempel('Gefälscht', u - 0.65, 540, 860, 190); }, zulassung(u) { stempel('Gefälscht', u - 0.65, 540, 860, 190); },
-  dabei(u) { ansage('Flensburg', '1982', u - 1.4, { kachel: 1 }); },
+  dabei(u) { ansage('Flensburg, 1982', '„Dr. Bartholdy“', u - 1.9, { kachel: 1 }); },
   bewaehrung(u) { ansage('Strafe', 'Auf Bewährung', u - 0.3, { kachel: 1 }); },
   chef(u) { ansage('Angebot', 'Chefarzt', u - 0.5, { kachel: 1 }); },
+  hand(u) { ansage('Festgenommen', 'Gert Postel', u - 0.4, { kachel: 1 }); },
   haft(u) { ansage('Urteil', '4 Jahre Haft', u - 0.1, { kachel: 1 }); },
   best(u) { ansage('Sein Buch', 'Bestseller', u - 0.2, { kachel: 1 }); },
 };

@@ -62,8 +62,11 @@ const SHOT = {
 const K1 = KAL('1'), K2 = KAL('2'), SAEB = ding(g => { const m = GL(0x6a7078, 90), s = zyl(0.016, 0.012, 0.82, m, 0, 0.05, 0, g, 10); s.rotation.x = 0.12; const b = zyl(0.018, 0.018, 0.13, GL(0xc8a040, 90), 0, 0.52, 0.055, g, 10); const t = PS2.mesh(new THREE.TorusGeometry(0.05, 0.007, 6, 16, PI), GL(0xc8a040, 90), g, 0, 0.52, 0.07); t.rotation.set(0, PI / 2, 0); });
 const zelL = () => { zeig(ZEL, 0.95, 0, 0.01, 0x2a2c28); lampe(0, 2.2, 0.4, 0xf4f0e0, 6, 7); }, studio = () => { zeig(TV, 1.1, 0, 0.004, 0x2c3850); window.__hell = 0.78; lampe(-1.2, 2.6, 1.4, 0xfff0dc, 9, 8); lampe(1.4, 2.4, 1.6, 0xfff0dc, 9, 8); lampe(0, 2.4, -1.8, 0x90b0f0, 5, 5); const p = sitz(MAM95, TV, 0.95, -0.9, -0.55), q = sitz(MOD, TV, -0.75, -0.9, 0.65); arme(q, -0.6, -0.9, -0.8, -0.7); p.blick = [0.3, 0]; };
 const GRAFIK = {
+  angekl(u) { ansage('Angeklagt', 'Klaus Grabowski', u - 0.7, { kachel: 1 }); },
+  hoert(u) { ansage('Die Mutter', 'Marianne Bachmeier', u - 0.5, { kachel: 1 }); },
+  grab(u) { ansage('Lübeck', 'Burgtorfriedhof', u - 0.8, { kachel: 1 }); },
   luebeck(u) { ansage('Lübeck', 'März 1981', u - 0.1); },
-  tochter(u) { ansage('Ihre Tochter', '7 Jahre alt', u - 0.5, { kachel: 1 }); },
+  tochter(u) { ansage('Ihre Tochter', 'Anna, 7', u - 0.5, { kachel: 1 }); },
   acht(u) { ansage('Schüsse', '8', u - 0.05, { kachel: 1, px: 240 }); },
   dritt(u) { ansage('Verhandlung', 'Tag 3', u - 0.1, { kachel: 1 }); },
   urteil(u) { ansage('Urteil', '6 Jahre', u - 0.4, { kachel: 1 }); },

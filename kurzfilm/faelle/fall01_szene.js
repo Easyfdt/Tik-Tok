@@ -160,6 +160,8 @@ SHOT.beute(0, 1); // Säcke anlegen, bevor der Look die Szene einliest
 
 // ================= Grafik (Doku) =================
 const GRAFIK = {
+  blau(u) { ansage('Berlin-Zehlendorf', 'Breisgauer Straße', u - 1.6, { kachel: 1 }); },
+  garage(u) { ansage('Garage', 'Matterhornstraße', u - 1.8, { kachel: 1 }); },
   raeuber(u) { ansage('Lösegeld-Forderung', '17 Mio. DM', u - 0.25); },
   heli(u) { marke([479.6, HELI.position.y + 0.4, 0.8], 'Fluchtplan', 'laut Forderung', u - 0.1, -120, -380); },
   saecke(u) { zart(0.6); marke([101.9 - 100, 0.5, 1.7], 'Über 5 Mio. DM', 'in schwarzen Säcken', u - 0.45, -140, -640); },

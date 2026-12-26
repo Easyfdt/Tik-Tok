@@ -73,6 +73,8 @@ const SHOT = {
 const box0 = new THREE.Group(); RAT.add(box0); R5(0.9, 0.3, 0.8, 0.02, FM('beton', 0.5, 0.3, 0xa8a094), 0.1, 0.16, 3.6, box0); RESET.push(() => { box0.visible = false; });
 const zelL = () => { zeig(ZEL, 0.95, 0, 0.01, 0x2a2c28); lampe(0, 2.2, 0.4, 0xf4f0e0, 6, 7); };
 const GRAFIK = {
+  neu(u) { ansage('Der Schuster', 'Wilhelm Voigt', u - 0.3, { kachel: 1 }); },
+  strasse(u) { ansage('Berlin', 'Plötzensee', u - 0.2, { kachel: 1 }); },
   berlin(u) { ansage('Berlin', '1906', u - 0.1); },
   dort(u) { stempel('Wismar: raus', u - 0.1, 540, 760, 150); }, hier(u) { stempel('Wismar: raus', 9, 540, 760, 150); stempel('Berlin: raus', u - 0.1, 540, 1060, 150); },
   befehl(u) { ansage('Der Befehl', '„Mitkommen!“', u - 0.4, { kachel: 1 }); },
