@@ -501,6 +501,10 @@ const GRAFIK = {
 function IMMER(t) { schluss(t, 'Genialer Hochstapler', 'Ein Betrüger'); }
 // Schlussbild: zurück zum eigenen Fall, keine Vorschau
 SHOT.ende = (u, D) => SHOT.zeugnis(u, D);
+// ---------- Schock-Anfang: Blick aus dem Krankenbett, der Arzt trägt Postmütze und Posttasche ----------
+const ARZP = mensch(0, HH, 0, 0xf0f4f4, 0x33363e, { stoff: 'jacke', cap: 0x22406a }); { const t = TASCH.clone(true); t.visible = true; t.position.set(-0.2, -0.16, 0.2); t.rotation.y = -0.2; t.scale.setScalar(0.55); ARZP.chest.add(t); const sch = (s, w, h, bg, fg) => M(textT(256, Math.round(256 * h / w), c => { const H = 256 * h / w; c.fillStyle = bg; c.fillRect(0, 0, 256, H); c.fillStyle = fg; c.font = `700 ${Math.round(H * 0.6)}px "DejaVu Sans", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 128, H * 0.54, 236); })); plane(0.15, 0.045, sch('OBERARZT', 0.15, 0.045, '#f4f4ec', '#1c4a5a'), 0.09, -0.09, 0.225, 0, ARZP.chest); plane(0.11, 0.036, sch('POST', 0.11, 0.036, '#ffcc00', '#111111'), 0, 0.092, 0.132, 0, ARZP.head); }
+SHOT.arzt = (u, D) => { fluL(); lampe(0.3, 1.1, 0.2, 0xfff0dc, 3.4, 4); const p = steh(ARZP, FLU, 0, -1.2, 0); p.chest.rotation.x = lerp(0.42, 0.6, AUS(u / D)); p.head.rotation.x = 0.12; p.blick = [0, 0]; mimik(p, 0, 0.8); arme(p, -0.7, -0.6, -0.7, -0.6, 0.1, 0.1); rein(u, D, [0.08, 1.12, -0.22], [0.05, 1.15, -0.29], [0, 1.68, -0.9], [0, 1.61, -0.87], 62); };
+SHOT.post = (u, D) => { strL(); lampe(0.6, 1.2, 4.2, 0xfff0dc, 5, 5); const p = steh(POST, STR, 0.6, 2.4, 0); inHand(p, TASCH, 'L', 0.1, -0.2, 0.12); mimik(p, 0, 0.6); p.blick = [0, 0]; p.chest.rotation.x = 0.3 * (1 - ease(u / 0.8)); rein(u, D, [0.7, 1.35, 3.7], [0.75, 1.45, 4.9], [0.6, 1.84, 2.6], [0.6, 1.62, 2.4], 52); };
 // ================= Detail-Schicht: stattet jede Szene vor dem ersten Bild aus =================
 { const EP = typeof JAHR !== 'undefined' ? JAHR : 1985, KALT = typeof WINTER !== 'undefined'; let zs = 991; const R = () => (zs = (zs * 16807) % 2147483647) / 2147483647, RR = (a, b) => a + R() * (b - a), aus = a => a[Math.floor(R() * a.length)];
   const ICH = new Set(ALLP.map(p => p.root)); const FEST = new Set(DINGE);
