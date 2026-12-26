@@ -1,4 +1,4 @@
-Wer ist dieser Arzt? 🩺
+Arzt oder Postbote? 🩺
 📍 Zschadraß (Sachsen) und Flensburg
 
 Er ist Oberarzt in der Psychiatrie. Er schreibt Gutachten für Gerichte. Und eigentlich ist er Postbote: Gert Postel.

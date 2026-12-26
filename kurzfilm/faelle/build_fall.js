@@ -29,7 +29,7 @@ marks.folg = shots[shots.length - 1].t0 + 0.1;
 // ---------- Untertitel ----------
 const subs = []; let cur = []; const flush = () => { if (cur.length) subs.push([cur[0][1], cur[cur.length - 1][2] + 0.35, cur.map(w => [C.zahlen?.[cl(w[0])] ? w[0].replace(/[A-Za-zÄÖÜäöüß]+/, C.zahlen[cl(w[0])]) : w[0], w[1]]), false]); cur = []; };
 words.forEach(w => { cur.push(w); if (/[.!?…,:]$/.test(w[0]) || cur.length >= 4) flush(); }); flush(); subs.forEach((s, i) => { if (subs[i + 1]) s[1] = Math.min(s[1], subs[i + 1][0]); });
-const tl = { duration: TOTAL, shots, subs, marks, title: [0, at(...[].concat(C.titelBis)), C.titelZeilen, C.akte], wisch: C.wisch || {} };
+const tl = { duration: TOTAL, shots, subs, marks, title: [C.titelVon ?? 0, at(...[].concat(C.titelBis)), C.titelZeilen, C.akte], wisch: C.wisch || {} };
 const NAME = `${C.nn}-${C.slug}`; fs.writeFileSync(path.join(KF, NAME + '.timeline.json'), JSON.stringify(tl, null, 1));
 fs.writeFileSync(path.join(KF, `fall${NR}.html`), fs.readFileSync(path.join(__dirname, 'kopf.html'), 'utf8') + fs.readFileSync(path.join(__dirname, 'baukasten.js'), 'utf8') + fs.readFileSync(path.join(__dirname, 'film.js'), 'utf8') + fs.readFileSync(path.join(__dirname, 'orte.js'), 'utf8') + fs.readFileSync(path.join(__dirname, `fall${NR}_szene.js`), 'utf8') + fs.readFileSync(path.join(__dirname, 'detail.js'), 'utf8') + fs.readFileSync(path.join(__dirname, 'fuss.js'), 'utf8'));
 console.log(`Länge ${TOTAL.toFixed(2)} s, ${shots.length} Einstellungen`); shots.forEach(s => console.log(`  ${s.name.padEnd(12)} ${s.t0.toFixed(2)}  ${(Math.min(s.t1, TOTAL) - s.t0).toFixed(1)} s`));
