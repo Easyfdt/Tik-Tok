@@ -1,5 +1,5 @@
 Wie überlebt man diese Kiste? 📦
-📍 Bayern, Übergabe in München
+📍 Freising und München
 
 Er ist fast zwei Meter groß. Die Kiste, in der er gefangen liegt, misst keine eins fünfzig. Und sie hat eine Stromfalle, die auf Lärm reagiert.
 
