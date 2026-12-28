@@ -22,3 +22,5 @@ Kein Blut, kein Flackern, kein Wackeln, keine Blitze. Tote nur angedeutet (Umris
 | 26 | Gisela Werler, Hamburg | Sie raubt 19 Banken aus. Und bleibt höflich. | Elegante Frau lächelt am Schalter, senkt die Sonnenbrille, Pistole | „Höflich“ belegen; Zahl der Banken |
 
 Gestrichen: Tunnelraub Steglitz (zu ähnlich zu Akte 01), Phantom von Heilbronn (ist Akte 04).
+
+Ab Akte 14 gelten zusätzlich die Regeln am Ende von PLAN.md (echte Körperhaltung, etwa alle 30 s ein eingewobenes „Folg Mystery Lost“).
