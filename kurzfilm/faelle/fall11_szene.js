@@ -89,3 +89,7 @@ function IMMER(t) { schluss(t, 'Ja, sofort', 'Ich frage nach'); }
 ABT.userData.raum = null;
 // Schlussbild: zurück zum eigenen Fall, keine Vorschau
 SHOT.ende = (u, D) => { SHOT.bronze(u, D); cam.rotateX(0.2); };
+// ---------- Schock-Anfang: Gewehre von allen Seiten auf den Bürgermeister, davor der Rücken des falschen Hauptmanns ----------
+const BAJ = [0, 1, 2, 3].map(() => { const g = GEWE(); const b = PS2.mesh(new THREE.ConeGeometry(0.014, 0.3, 8), MM.chrom, g, 0, 1.18, 0.008); return g; });
+const zielt = (g, G, a, b) => { da(g, G, ...a); g.quaternion.setFromUnitVectors(V(0, 1, 0), V(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize()); };
+SHOT.haken = (u, D) => { amtL(); lampe(0.3, 1.9, 1.0, 0xfff0e0, 5, 5); const b = steh(BGM, AMT, 0, -1.35, 0.05); mimik(b, 1); b.blick = [0, 0]; for (const [a, s] of [[b.L, 1], [b.R, -1]]) { a.sh.rotation.set(-0.15, 0, s * 1.25); a.el.rotation.set(0, 0, s * 1.55); } const k = 0.12 * AUS(u / 0.5); [[-0.62, 1.12, 0.12], [0.62, 1.16, 0.08], [-0.42, 1.3, 0.42], [0.44, 1.28, 0.4]].forEach((a, i) => { const z = [a[0] < 0 ? -0.1 : 0.1, i < 2 ? 1.3 : 1.42, -1.2]; const q = a.map((v, j) => v + (z[j] - v) * k); zielt(BAJ[i], AMT, q, z); }); rein(u, D, [0.1, 1.55, 1.5], [0.06, 1.56, 1.1], [0, 1.62, -1.35], null, 46); };

@@ -512,6 +512,8 @@ function IMMER(t) { schluss(t, 'Ich verstehe sie', 'Falsch bleibt falsch'); }
 TV.userData.raum = null;
 // Schlussbild: zurück zum eigenen Fall, keine Vorschau
 SHOT.ende = (u, D) => SHOT.luebeck(u, D);
+// ---------- Schock-Anfang: Er schaut ahnungslos nach vorn, hinter ihm hebt sie die Pistole ----------
+SHOT.haken = (u, D) => { salL(); RIC.forEach(p => { p.root.visible = false; }); const t = steh(TAET, SAL, 0.05, -2.72, PI + 0.1); t.blick = [0.1, -0.1]; mimik(t, 0.25); const k = 0.94 + 0.06 * ease(u / 0.9), p = steh(MAMA, SAL, 0.62, -1.15, PI + 0.22); arme(p, 0.05, -0.1, -1.63 * k, -0.06); pist(p); mimik(p, 0.55); p.blick = [0, 0]; lampe(0.9, 2.1, -2.6, 0xfff0e0, 6, 6); lampe(-0.9, 1.9, -3.2, 0xe4ecf8, 3, 5); rein(u, D, [0.36, 1.66, -4.5], [0.36, 1.66, -4.2], [0.36, 1.74, -1.2], null, 44); };
 // ================= Detail-Schicht: stattet jede Szene vor dem ersten Bild aus =================
 { const EP = typeof JAHR !== 'undefined' ? JAHR : 1985, KALT = typeof WINTER !== 'undefined'; let zs = 991; const R = () => (zs = (zs * 16807) % 2147483647) / 2147483647, RR = (a, b) => a + R() * (b - a), aus = a => a[Math.floor(R() * a.length)];
   const ICH = new Set(ALLP.map(p => p.root)); const FEST = new Set(DINGE);
