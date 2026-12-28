@@ -6,7 +6,7 @@ Kein Blut, kein Flackern, kein Wackeln, keine Blitze. Tote nur angedeutet (Umris
 | Akte | Fall, Ort | Erster Satz | Erstes Bild | Vor dem Text noch prüfen |
 |---|---|---|---|---|
 | 12 | Rudolf Rupp, Neuburg/Donau | Sie gestehen: Wir haben ihn an die Hunde verfüttert. Dann finden sie seine Leiche. Am Stück. | Mercedes am Kran, Umriss hinter der Scheibe | fertig; „am Steuer“ war nicht belegt und ist gestrichen |
-| 13 | Hinterkaifeck, Bayern | Die Spuren führen zum Hof. Keine führt zurück. | Fußspuren im Schnee bis zur Tür, im Dachfenster eine Gestalt | Vieh gefüttert? Quellen widersprechen sich |
+| 13 | Hinterkaifeck, Oberbayern | Im Schnee führen Spuren zu seinem Haus. Keine führt wieder weg. | Fußspuren bis zur Tür, im Dachfenster eine Gestalt | fertig |
 | 14 | KaDeWe-Zwillinge, Berlin | Die Polizei hat seine DNA. Und muss ihn laufen lassen. | Zwei völlig gleiche Gesichter drehen sich gleichzeitig zur Kamera | Beutesumme; Namen nur als Hassan und Abbas O., nie verurteilt |
 | 15 | YOGTZE, Günther Stoll, A45 Hagen | Er schreibt ein Wort auf. Stunden später stirbt er. | Hand streicht YOG'TZE durch, dahinter Autowrack im Scheinwerferlicht | Seit 2025 als Unfall abgeschlossen, das muss ins Ende |
 | 16 | Manfred Genditzki, Rottach-Egern | 13 Jahre Haft. Für einen Mord, den es nie gab. | Zellentür fällt zu, im Türspalt nur eine Badewanne | Formulierung des Freispruchs |
